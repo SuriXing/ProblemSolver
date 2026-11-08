@@ -24,13 +24,39 @@ export interface Reply {
   replyTime: string;
 }
 
-// Storage key
-const STORAGE_KEY = 'problemSolver_userData';
+// Storage key. Renamed from 'problemSolver_userData' when the brand became
+// Anon Cafe — the LEGACY key is only read during migration below, never written.
+const STORAGE_KEY = 'anonCafe_userData';
+const LEGACY_STORAGE_KEY = 'problemSolver_userData';
+
+/**
+ * Carry data written under the old key over to the new one, once.
+ *
+ * People who saved access codes on this browser before the rename would
+ * otherwise open "My Posts" and find it empty, because the codes live in
+ * localStorage under the old name. We copy (not move) so that a half-finished
+ * migration can be retried, and we only do it when the new key has nothing
+ * in it yet.
+ */
+function migrateLegacyStorage(): void {
+  try {
+    const current = localStorage.getItem(STORAGE_KEY);
+    const legacy = localStorage.getItem(LEGACY_STORAGE_KEY);
+    if (current || !legacy) return;
+
+    localStorage.setItem(STORAGE_KEY, legacy);
+    console.log('StorageSystem: Migrated stored access codes from the old key');
+  } catch (error) {
+    console.error('StorageSystem: Legacy storage migration failed:', error);
+  }
+}
 
 /**
  * Initialize the storage system
  */
 function init(): void {
+  migrateLegacyStorage();
+
   // Create storage if it doesn't exist
   if (!localStorage.getItem(STORAGE_KEY)) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({}));
@@ -366,7 +392,7 @@ const StorageSystem = {
  */
 function getLocalData(): UserData[] {
   try {
-    const storedData = localStorage.getItem('problemSolver_userData');
+    const storedData = localStorage.getItem(STORAGE_KEY);
     if (storedData) {
       const parsedData = JSON.parse(storedData);
       if (Array.isArray(parsedData)) {
@@ -397,7 +423,7 @@ function incrementLocalViewCount(accessCode: string): void {
       return item;
     });
     
-    localStorage.setItem('problemSolver_userData', JSON.stringify(updatedData));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedData));
   } catch (error) {
     console.error('Error incrementing local view count:', error);
   }
@@ -422,7 +448,7 @@ function addLocalReply(accessCode: string, reply: Reply): void {
       return item;
     });
     
-    localStorage.setItem('problemSolver_userData', JSON.stringify(updatedData));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedData));
   } catch (error) {
     console.error('Error adding local reply:', error);
   }

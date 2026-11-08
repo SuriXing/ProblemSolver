@@ -4,7 +4,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCrown } from '@fortawesome/free-solid-svg-icons';
 import '../../styles/LandingPage.css';
 
-const ProblemSolverIcon: React.FC = () => (
+const AnonCafeIcon: React.FC = () => (
   <svg viewBox="0 0 24 24" fill="none" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
     <path d="M9 18h6M10 22h4" strokeWidth="1.5" stroke="currentColor" />
     <path d="M9 18c-1.5-1.5-3-3.5-3-6a6 6 0 1 1 12 0c0 2.5-1.5 4.5-3 6" stroke="currentColor" />
@@ -84,13 +84,13 @@ const LandingPage: React.FC = () => {
         <div className="landing-cards">
           <div
             className={`landing-card card-ps ${step >= 4 ? 'visible' : ''}`}
-            onClick={() => navigate('/problem-solver')}
+            onClick={() => navigate('/')}
             role="button"
             tabIndex={0}
-            onKeyDown={(e) => e.key === 'Enter' && navigate('/problem-solver')}
+            onKeyDown={(e) => e.key === 'Enter' && navigate('/')}
           >
             <div className="landing-icon-box icon-ps">
-              <ProblemSolverIcon />
+              <AnonCafeIcon />
             </div>
             <div className="landing-card-name">Anon Cafe</div>
             <div className="landing-card-desc">Drop your worry in</div>

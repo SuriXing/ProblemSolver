@@ -1,5 +1,5 @@
 import { useState, Suspense, useEffect, lazy } from 'react';
-import { HashRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { HashRouter, Routes, Route } from 'react-router-dom';
 import './i18n'; // Import i18n setup
 import { IS_PROD } from './utils/environment';
 import { TranslationProvider } from './context/TranslationContext';
@@ -64,7 +64,6 @@ function App() {
               <Routes>
                 <Route path="/" element={<HomePage />} />
                 <Route path="/landing" element={<LandingPage />} />
-                <Route path="/problem-solver" element={<Navigate to="/" replace />} />
                 <Route path="/help" element={<HelpPage />} />
                 <Route path="/help/:accessCode" element={<HelpDetailPage />} />
                 <Route path="/help-success" element={<HelpSuccessPage />} />

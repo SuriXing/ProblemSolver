@@ -53,7 +53,7 @@ describe('SessionStorageAdapter', () => {
       SessionStorageAdapter.get('ttlKey');
 
       // Item should be removed
-      expect(sessionStorage.getItem('worry-solver-session-ttlKey')).toBeNull();
+      expect(sessionStorage.getItem('anon-cafe-session-ttlKey')).toBeNull();
     });
 
     it('does not expire when no TTL is set', () => {

@@ -50,12 +50,12 @@ describe('LandingPage', () => {
     expect(screen.getByText('Mentor Table')).toBeInTheDocument();
   });
 
-  it('navigates to /problem-solver on Anon Cafe card click', () => {
+  it('navigates to / on Anon Cafe card click', () => {
     render(<MemoryRouter><LandingPage /></MemoryRouter>);
     act(() => { vi.advanceTimersByTime(1200); });
 
     fireEvent.click(screen.getByText('Anon Cafe'));
-    expect(mockNavigate).toHaveBeenCalledWith('/problem-solver');
+    expect(mockNavigate).toHaveBeenCalledWith('/');
   });
 
   it('opens configured Mentor Table external URL in new tab on card click', () => {

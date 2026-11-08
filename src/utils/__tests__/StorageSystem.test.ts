@@ -28,7 +28,7 @@ describe('StorageSystem', () => {
     it('stores data to localStorage and returns true', () => {
       const result = StorageSystem.storeData('CODE-1', makeDummyUserData());
       expect(result).toBe(true);
-      const stored = JSON.parse(localStorage.getItem('problemSolver_userData')!);
+      const stored = JSON.parse(localStorage.getItem('anonCafe_userData')!);
       expect(stored).toHaveLength(1);
       expect(stored[0].accessCode).toBe('CODE-1');
     });
@@ -41,7 +41,7 @@ describe('StorageSystem', () => {
     it('appends to existing data', () => {
       StorageSystem.storeData('CODE-1', makeDummyUserData({ accessCode: 'CODE-1' }));
       StorageSystem.storeData('CODE-2', makeDummyUserData({ accessCode: 'CODE-2' }));
-      const stored = JSON.parse(localStorage.getItem('problemSolver_userData')!);
+      const stored = JSON.parse(localStorage.getItem('anonCafe_userData')!);
       expect(stored).toHaveLength(2);
     });
 
@@ -49,7 +49,7 @@ describe('StorageSystem', () => {
       const data = makeDummyUserData();
       data.timestamp = '';
       StorageSystem.storeData('CODE-1', data);
-      const stored = JSON.parse(localStorage.getItem('problemSolver_userData')!);
+      const stored = JSON.parse(localStorage.getItem('anonCafe_userData')!);
       expect(stored[0].timestamp).toBeTruthy();
     });
   });
@@ -57,7 +57,7 @@ describe('StorageSystem', () => {
   describe('retrieveData', () => {
     it('resolves with matching data when found', async () => {
       localStorage.setItem(
-        'problemSolver_userData',
+        'anonCafe_userData',
         JSON.stringify([makeDummyUserData({ accessCode: 'FIND-ME' })])
       );
       const result = await StorageSystem.retrieveData('FIND-ME');
@@ -66,7 +66,7 @@ describe('StorageSystem', () => {
     });
 
     it('resolves with null when not found', async () => {
-      localStorage.setItem('problemSolver_userData', JSON.stringify([]));
+      localStorage.setItem('anonCafe_userData', JSON.stringify([]));
       const result = await StorageSystem.retrieveData('NOPE');
       expect(result).toBeNull();
     });
@@ -81,7 +81,7 @@ describe('StorageSystem', () => {
     it('removes data and re-initializes', () => {
       StorageSystem.storeData('CODE', makeDummyUserData());
       StorageSystem.clearAllData();
-      const stored = JSON.parse(localStorage.getItem('problemSolver_userData')!);
+      const stored = JSON.parse(localStorage.getItem('anonCafe_userData')!);
       expect(stored).toEqual({});
     });
   });
@@ -196,7 +196,7 @@ describe('StorageSystem', () => {
     it('falls back to localStorage on supabase error', async () => {
       const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
       localStorage.setItem(
-        'problemSolver_userData',
+        'anonCafe_userData',
         JSON.stringify([makeDummyUserData()])
       );
       supabaseMock.from.mockReturnValue(
@@ -209,7 +209,7 @@ describe('StorageSystem', () => {
 
     it('falls back to localStorage when supabase returns empty', async () => {
       localStorage.setItem(
-        'problemSolver_userData',
+        'anonCafe_userData',
         JSON.stringify([makeDummyUserData()])
       );
       supabaseMock.from.mockReturnValue(
@@ -234,14 +234,14 @@ describe('StorageSystem', () => {
     it('falls back to localStorage on fetch error', async () => {
       const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
       localStorage.setItem(
-        'problemSolver_userData',
+        'anonCafe_userData',
         JSON.stringify([makeDummyUserData({ accessCode: 'CODE', views: 3 })])
       );
       supabaseMock.from.mockReturnValue(
         createQueryBuilder({ data: null, error: { message: 'fail' } })
       );
       await StorageSystem.incrementViewCount('CODE');
-      const stored = JSON.parse(localStorage.getItem('problemSolver_userData')!);
+      const stored = JSON.parse(localStorage.getItem('anonCafe_userData')!);
       expect(stored[0].views).toBe(4);
       consoleSpy.mockRestore();
     });
@@ -262,7 +262,7 @@ describe('StorageSystem', () => {
     it('falls back to localStorage on fetch error', async () => {
       const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
       localStorage.setItem(
-        'problemSolver_userData',
+        'anonCafe_userData',
         JSON.stringify([makeDummyUserData({ accessCode: 'CODE', replies: [] })])
       );
       supabaseMock.from.mockReturnValue(
@@ -270,9 +270,45 @@ describe('StorageSystem', () => {
       );
       const reply = { replyText: 'hi', replierName: 'User', replyTime: 'now' };
       await StorageSystem.addReply('CODE', reply);
-      const stored = JSON.parse(localStorage.getItem('problemSolver_userData')!);
+      const stored = JSON.parse(localStorage.getItem('anonCafe_userData')!);
       expect(stored[0].replies).toHaveLength(1);
       consoleSpy.mockRestore();
     });
+  });
+});
+
+describe('legacy storage key migration', () => {
+  it('carries data saved under the old key over to the new one', async () => {
+    vi.resetModules();
+    localStorage.clear();
+    localStorage.setItem(
+      'problemSolver_userData',
+      JSON.stringify([{ accessCode: 'OLD-1' }])
+    );
+
+    await import('../StorageSystem');
+
+    const migrated = JSON.parse(localStorage.getItem('anonCafe_userData')!);
+    expect(migrated).toHaveLength(1);
+    expect(migrated[0].accessCode).toBe('OLD-1');
+  });
+
+  it('never overwrites data already saved under the new key', async () => {
+    vi.resetModules();
+    localStorage.clear();
+    localStorage.setItem(
+      'anonCafe_userData',
+      JSON.stringify([{ accessCode: 'NEW-1' }])
+    );
+    localStorage.setItem(
+      'problemSolver_userData',
+      JSON.stringify([{ accessCode: 'OLD-1' }])
+    );
+
+    await import('../StorageSystem');
+
+    const data = JSON.parse(localStorage.getItem('anonCafe_userData')!);
+    expect(data).toHaveLength(1);
+    expect(data[0].accessCode).toBe('NEW-1');
   });
 });

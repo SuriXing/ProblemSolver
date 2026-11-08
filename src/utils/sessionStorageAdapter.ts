@@ -6,7 +6,10 @@ export {};
 
 import { Post } from '../types/post';
 
-const SESSION_PREFIX = 'worry-solver-session-';
+// Session keys are ephemeral (they carry short-lived UI state and expire on
+// their own), so renaming the prefix costs nothing — a stale entry written
+// under the old name simply ages out instead of being read.
+const SESSION_PREFIX = 'anon-cafe-session-';
 
 export class SessionStorageAdapter {
   /**
