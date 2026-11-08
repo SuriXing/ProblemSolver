@@ -1,5 +1,5 @@
 /**
- * StorageSystem for Worry Solver
+ * StorageSystem for Anon Cafe
  * Handles storing and retrieving user data by access code
  */
 

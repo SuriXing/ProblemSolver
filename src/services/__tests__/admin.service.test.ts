@@ -30,7 +30,7 @@ const fakeReply = {
 
 const fakeUser = {
   id: 'uuid-admin-001',
-  email: 'admin@problem-solver.com',
+  email: 'admin@anoncafe.life',
   created_at: '2025-01-01T00:00:00Z',
 };
 
@@ -118,13 +118,13 @@ describe('AdminService.login', () => {
       error: null,
     });
 
-    const result = await AdminService.login('admin@problem-solver.com', 'correct-horse');
+    const result = await AdminService.login('admin@anoncafe.life', 'correct-horse');
     expect(result.success).toBe(true);
     expect(result.admin).toBeDefined();
-    expect(result.admin!.email).toBe('admin@problem-solver.com');
+    expect(result.admin!.email).toBe('admin@anoncafe.life');
     expect(result.admin!.role).toBe('super_admin');
     expect(supabaseMock.auth.signInWithPassword).toHaveBeenCalledWith({
-      email: 'admin@problem-solver.com',
+      email: 'admin@anoncafe.life',
       password: 'correct-horse',
     });
     // Sync session hint stored for router
@@ -137,7 +137,7 @@ describe('AdminService.login', () => {
       error: { message: 'Invalid login credentials' },
     });
 
-    const result = await AdminService.login('admin@problem-solver.com', 'wrong');
+    const result = await AdminService.login('admin@anoncafe.life', 'wrong');
     expect(result.success).toBe(false);
     expect(result.error).toBe('Invalid login credentials');
     expect(result.admin).toBeUndefined();
@@ -149,7 +149,7 @@ describe('AdminService.login', () => {
       error: null,
     });
 
-    const result = await AdminService.login('admin@problem-solver.com', 'anything');
+    const result = await AdminService.login('admin@anoncafe.life', 'anything');
     expect(result.success).toBe(false);
   });
 
@@ -269,10 +269,10 @@ describe('AdminService.getCurrentAdmin', () => {
       data: { user: fakeUser, session: { access_token: 'jwt' } },
       error: null,
     });
-    await AdminService.login('admin@problem-solver.com', 'pw');
+    await AdminService.login('admin@anoncafe.life', 'pw');
     const admin = AdminService.getCurrentAdmin();
     expect(admin).not.toBeNull();
-    expect(admin!.email).toBe('admin@problem-solver.com');
+    expect(admin!.email).toBe('admin@anoncafe.life');
   });
 
   it('returns null when sessionStorage has invalid JSON', () => {

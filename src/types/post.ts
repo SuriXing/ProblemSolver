@@ -12,7 +12,7 @@ export interface Post {
   replies?: Reply[];
   isResolved?: boolean;
   
-  // Additional properties from the original Problem_solver
+  // Additional properties from the original Anon Cafe
   userId?: string;
   confessionText?: string;
   selectedTags?: string[];

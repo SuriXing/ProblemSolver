@@ -69,7 +69,7 @@ describe('AdminLoginPage', () => {
 
     render(<MemoryRouter><NavigationLockProvider><AdminLoginPage /></NavigationLockProvider></MemoryRouter>);
 
-    fireEvent.change(screen.getByPlaceholderText('adminEmailPlaceholder'), { target: { value: 'admin@problem-solver.com' } });
+    fireEvent.change(screen.getByPlaceholderText('adminEmailPlaceholder'), { target: { value: 'admin@anoncafe.life' } });
     fireEvent.change(screen.getByPlaceholderText('adminPasswordPlaceholder'), { target: { value: 'admin123' } });
 
     const loginBtn = screen.getByRole('button', { name: /adminLoginButton/ });
@@ -85,7 +85,7 @@ describe('AdminLoginPage', () => {
 
     render(<MemoryRouter><NavigationLockProvider><AdminLoginPage /></NavigationLockProvider></MemoryRouter>);
 
-    fireEvent.change(screen.getByPlaceholderText('adminEmailPlaceholder'), { target: { value: 'admin@problem-solver.com' } });
+    fireEvent.change(screen.getByPlaceholderText('adminEmailPlaceholder'), { target: { value: 'admin@anoncafe.life' } });
     fireEvent.change(screen.getByPlaceholderText('adminPasswordPlaceholder'), { target: { value: 'wrong' } });
 
     fireEvent.click(screen.getByRole('button', { name: /adminLoginButton/ }));
@@ -100,7 +100,7 @@ describe('AdminLoginPage', () => {
 
     render(<MemoryRouter><NavigationLockProvider><AdminLoginPage /></NavigationLockProvider></MemoryRouter>);
 
-    fireEvent.change(screen.getByPlaceholderText('adminEmailPlaceholder'), { target: { value: 'admin@problem-solver.com' } });
+    fireEvent.change(screen.getByPlaceholderText('adminEmailPlaceholder'), { target: { value: 'admin@anoncafe.life' } });
     fireEvent.change(screen.getByPlaceholderText('adminPasswordPlaceholder'), { target: { value: 'pass' } });
 
     fireEvent.click(screen.getByRole('button', { name: /adminLoginButton/ }));
