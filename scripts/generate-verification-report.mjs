@@ -153,7 +153,7 @@ const html = `<!DOCTYPE html>
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Verification Report — ProblemSolver</title>
+<title>Verification Report — Anon Cafe</title>
 <style>
   :root {
     --bg: #0b0f1a;
@@ -272,7 +272,7 @@ const html = `<!DOCTYPE html>
 <div class="container">
   <header>
     <h1>Verification Report</h1>
-    <div class="subtitle">ProblemSolver · end-to-end verification · generated ${now}</div>
+    <div class="subtitle">Anon Cafe · end-to-end verification · generated ${now}</div>
   </header>
 
   <div class="banner">
