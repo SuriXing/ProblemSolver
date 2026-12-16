@@ -3,9 +3,10 @@ import { createInterior } from './interior.js';
 // All distances in island metres, +z faces the dock. No network assets.
 const outside = [
   ['shop', '杂货铺 · 写信与圆桌', 3.15, 0.62, 2.55, 6.5, -2.9],
-  ['milkbox', '牛奶箱 · 盲评', 7.16, -0.87, 6.51, 2.05, -1.85],
+  ['milkbox', '牛奶箱 · 写信 / 盲评', 7.16, -0.87, 6.51, 2.05, -1.85],
   ['beach', '拾漂流瓶', -6.5, 4.25, -6.65, 1.58, 4.84],
   ['lighthouse', '灯塔 · 取信', -8.85, -0.72, -9.6, 6.7, -2.65],
+  ['lookout', '看海', 5, 4.37, 4.94, 1.2, 5.12],
 ];
 const PI = Math.PI,
   { sin, cos, hypot } = Math,
@@ -74,7 +75,7 @@ export function mountIsland(container, onEnter, resume = null) {
     list.className = 'ni-list';
     list.innerHTML = '<p>当前设备无法显示 3D 海岛。请选择想去的地方。</p>';
     root.append(list);
-    for (const [id, name] of outside) {
+    for (const [id, name] of [...outside, ['round', 'Mentor Table'], ['write', '柜台写信']]) {
       const b = document.createElement('button');
       b.type = 'button';
       b.textContent = name;
@@ -825,6 +826,7 @@ export function mountIsland(container, onEnter, resume = null) {
       milkbox: 'letter',
       beach: 'bottle',
       lighthouse: 'light',
+      lookout: 'water',
     }[id];
     if (id !== 'exit') sound(effect);
     burst(pos.x, 1, pos.z);
@@ -993,9 +995,19 @@ export function mountIsland(container, onEnter, resume = null) {
     if (moved) return;
     ray.setFromCamera(new T.Vector2((x / screenW) * 2 - 1, 1 - (y / screenH) * 2), camera);
     if (ray.ray.intersectPlane(plane, v3)) {
-      const p = places.find(
-        ([id, , , , c, h, d]) => hypot(v3.x - c, v3.z - d + h * 0.55) < (id === 'shop' ? 2.65 : 1.85),
-      );
+      // The table top and its chair are solid. Hit the top in screen space,
+      // but route the avatar to the clear patch of floor in front of it.
+      const tableTop = inside && new T.Vector3(2.58, 1.16, 0.03).project(camera);
+      const hitTable =
+        inside &&
+        Math.hypot(((tableTop.x + 1) * screenW) / 2 - x, (((1 - tableTop.y) * screenH) / 2 - y) * 1.5) <
+          (screenW * 1.43) / (camera.right - camera.left);
+      const p = hitTable
+        ? places.find(([id]) => id === 'round')
+        : places.find(
+            ([id, , , , c, h, d]) =>
+              hypot(v3.x - c, v3.z - d + h * 0.55) < (id === 'shop' ? 2.65 : 1.85),
+          );
       if (p) navigate(p[2], p[3], p[0]);
       else navigate(v3.x, v3.z);
     }
@@ -1180,7 +1192,8 @@ export function mountIsland(container, onEnter, resume = null) {
     ring.position.y = 0.155 + 0.03 * sin(3 * t);
     let prevNear = near;
     near =
-      places.find(([, , x, z]) => hypot(x - pos.x, z - pos.z) < (inside ? 0.88 : 1.46))?.[0] || null;
+      places.find(([, , x, z]) => hypot(x - pos.x, z - pos.z) < (inside ? 0.98 : 1.55))?.[0] ||
+      (inside && hypot(pos.x - 2.581, pos.z - 0.033) < 2.68 ? 'round' : null);
     root.dataset.near = near || '';
     if (near && near !== prevNear && !goal && !transition && time - nearTime > 1000) {
       nearTime = time;
@@ -1272,6 +1285,10 @@ export function mountIsland(container, onEnter, resume = null) {
       const p = v3.set(c, h, d).project(camera);
       let u = (p.x + 1) * screenW * 0.5,
         v = (1 - p.y) * screenH * 0.5 - 13;
+      if (id === 'lookout' && screenW >= 540) {
+        u += 44;
+        v -= 8;
+      }
       if (id === 'exit') {
         u += screenW < 540 ? 62 : 103;
         v += screenW < 540 ? 55 : 78;
@@ -1282,7 +1299,7 @@ export function mountIsland(container, onEnter, resume = null) {
         if (id === 'round') v -= 8;
       }
       if (screenW < 540 && !zoom && !inside) {
-        v += [-31, 64, 15, -14][i];
+        v += [-36, 26, 15, -14, 54][i];
       }
       el.hidden = zoom && (u < 20 || v < 24 || v > screenH - 48 || u > screenW - 20);
       el.style.left = clamp(u, el.offsetWidth / 2 + 4, screenW - el.offsetWidth / 2 - 4) + 'px';

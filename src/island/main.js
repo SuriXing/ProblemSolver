@@ -29,7 +29,7 @@ const destinations = {
     '清晨回信',
     '研究演练',
     '一份烦恼，三封回信。',
-    '这里是独立的研究演练，不是私人信箱。选一道虚构题，比较三封模拟回信。',
+    '在这里写一封信，或另外打开三封回信的演练。',
     'mail',
   ],
 };
@@ -42,16 +42,18 @@ const rehearsal = '离线演练 · 模拟回信，非研究数据';
 const note = (i) => `<p class="scenario" lang="en">${stories[i].text}</p>`;
 const letter = (text) => `<div class="letter" lang="en"><p>${text}</p></div>`;
 function render(html, moveFocus = true) {
-  stage.innerHTML = html;
+  const surface = document.getElementById('stationPanel') || stage;
+  surface.innerHTML = html;
+  surface.scrollTop = 0;
   document.querySelector('nav [data-page=island]').textContent =
     lastWorld?.inside && ui.page !== 'island' ? '回店内' : '夜信岛';
   $('night').setAttribute(
     'aria-pressed',
-    !['classic', 'island', 'beach', 'lighthouse'].includes(ui.page),
+    !['classic', 'island', 'beach', 'lighthouse', 'lookout'].includes(ui.page),
   );
   document
     .querySelector('nav [data-page=island]')
-    .setAttribute('aria-pressed', ['island', 'beach', 'lighthouse'].includes(ui.page));
+    .setAttribute('aria-pressed', ['island', 'beach', 'lighthouse', 'lookout'].includes(ui.page));
 
   if (moveFocus) {
     window.scrollTo(0, 0);
@@ -69,7 +71,7 @@ function dialog(title, content, actions) {
 function info() {
   dialog(
     '一间离线的小店',
-    '在夜信岛上轻点地标，或用方向键行走、E 互动。进入杂货铺后可以在室内走动，按 Esc 或选出口离开。声音可随时关闭；盲评期间始终静音。<br><br>这里的故事、回信和圆桌台词都是预写的虚构样例。没有真人通信、实时 AI 或研究采集，也不是心理咨询。请不要填写真实隐私。<br><br>草稿和评分仅在本页暂存。离开流程清空；主动下载的演练分数留在设备上。写信是把信放入瓶中，拾瓶是读别人留下的信。只有标明愿收回信的瓶子可以试回一次，灯塔预览回信，牛奶箱只做研究。经典咖啡馆是独立的 2D 版本。',
+    '在夜信岛上轻点地标，或用方向键行走、E 互动。进入杂货铺后可以在室内走动，按 Esc 或选出口离开。声音可随时关闭；盲评期间始终静音。<br><br>这里的故事、回信和圆桌台词都是预写的虚构样例。没有真人通信、实时 AI 或研究采集，也不是心理咨询。请不要填写真实隐私。<br><br>草稿和评分仅在本页暂存。离开流程清空；主动下载的演练分数留在设备上。写信是把信放入瓶中，拾瓶是读别人留下的信。只有标明愿收回信的瓶子可以试回一次，灯塔预览回信，牛奶箱可以写信，也可另外进入独立的研究演练。海边长椅可以坐下看海。经典咖啡馆是独立的 2D 版本。',
     btn('我知道了', 'dismiss'),
   );
 }
@@ -80,6 +82,8 @@ function street(page) {
       go('走进小岛', 'island', 'solid') +
       go('写信投瓶', 'write') +
       go('海滩拾瓶', 'beach') +
+      go('Mentor Table', 'round', 'textlink') +
+      go('看海', 'lookout', 'textlink') +
       go('牛奶箱盲评', 'milkbox', 'textlink'),
     table: go('听一场圆桌', 'round', 'solid') + go('安静坐一会儿', 'quiet'),
     milkbox: go('打开牛奶箱', 'choose', 'solid') + go('回到店门口', 'shop'),
@@ -100,7 +104,7 @@ function street(page) {
 function writing(mode) {
   const helping = mode === 'help';
   render(`<section class="wrap"><div class="between">${go('‹ 返回', '' + ui.returnTo, 'textlink')}<span class="notice">本地草稿 · 不保存、不发送</span></div><h1 class="heading">${helping ? '试着回一封信' : '写一封漂流瓶来信'}</h1>
-    <div class="write"><div><img class="postcard" src="${helping ? mail : table}" alt="">${helping ? '<small>虚构来信 / 友情</small>' + note(0) : '<h3>先写信，再选瓶签。</h3><p>投瓶时可以选「只读」或「愿收一封回信」。也可以不投，直接清空。</p>'}<p class="fine">请使用虚构情境，不输入姓名、学校、账号或私人经历。信不会被圆桌或牛奶箱读取。</p></div>
+    <div class="write"><div><img class="postcard" src="${helping ? mail : table}" alt="">${helping ? '<small>虚构来信 / 友情</small>' + note(0) : '<h3>先写信，再选瓶签。</h3><p>投瓶时可以选「只读」或「愿收一封回信」。也可以不投，直接清空。</p>'}<p class="fine">请使用虚构情境，不输入姓名、学校、账号或私人经历。文字不会交给圆桌，也不会进入研究演练。</p></div>
     <div><div class="paper"><label for="draft">${helping ? '给这位同学：' : '给深夜还亮着灯的小店：'}</label><textarea id="draft" maxlength="600" rows="6" autocomplete="off" spellcheck="false" autocorrect="off" placeholder="在这里试写，或放进一段示例……"></textarea><div class="between">${btn('放入示例', 'fill', 'textlink')}<small id="count"></small></div></div>
     <div class="bar">${btn('折起信纸', 'fold')}${go('不发，清空离开', ui.returnTo, 'outline')}</div><p id="hint" class="status" role="status"></p></div></div></section>`);
   const draft = $('draft');
@@ -124,9 +128,12 @@ function folded() {
   $('copy').textContent = ui.draft;
 }
 function round() {
-  render(
-    `<section class="wrap"><div class="between">${go(lastWorld?.inside ? '‹ 回到店内' : '‹ 窗边圆桌', lastWorld?.inside ? 'island' : 'table', 'textlink')}<small class="notice">预写角色示范 · 不调用 AI，不读取草稿</small></div><h1 class="heading">这张圆桌，留几个位置？</h1><div class="columns"><div><img class="postcard" src="${table}" alt="圆桌边的两把空椅子"><div class="strip" id="topics">${stories.map((a, i) => btn(a.name, 'topic' + i, '')).join('')}</div><p id="roundStory" lang="en" class="scenario"></p></div><div><div class="strip" id="voices">${['听一位', '听三位'].map((n, i) => btn(n, 'voice' + i, '')).join('')}</div><div class="paper" id="responses" aria-live="polite"></div><div class="bar">${go('收起声音', 'quiet', 'outline')}${go('去研究盲评', 'milkbox', 'textlink')}</div></div></div></section>`,
-  );
+  render(`<section class="stationSheet"><div class="between">${go(lastWorld?.inside ? '‹ 回到店内' : '‹ 回到岛上', 'island', 'textlink')}<small>模拟 AI · 不读取草稿</small></div>
+    <h1>Mentor Table</h1><p>坐下来，选一封虚构来信。你想听几个角度？</p>
+    <div class="strip" id="topics">${stories.map((a, i) => btn(a.name, 'topic' + i, '')).join('')}</div>
+    <p id="roundStory" lang="en" class="scenario"></p>
+    <div class="strip" id="voices">${['听一位', '听三位'].map((n, i) => btn(n, 'voice' + i, '')).join('')}</div>
+    <div id="responses" aria-live="polite"></div><div class="bar">${go('安静坐一会儿', 'quiet')}${go('去写信', 'write', 'textlink')}${btn('打开 Mentor Table 原站 ↗', 'mentorSite', 'textlink')}</div></section>`);
   updateTable();
 }
 function updateTable() {
@@ -143,9 +150,55 @@ function updateTable() {
     .join('');
 }
 
+let releaseStation;
+const views = {
+  milkbox: 'milkbox',
+  choose: 'milkbox',
+  write: 'write',
+  round: 'round',
+  table: 'round',
+  quiet: 'round',
+  lighthouse: 'lighthouse',
+  lookout: 'lookout',
+  beach: 'beach',
+};
+function setupStation(next) {
+  const kind = views[next];
+  if (!kind) return;
+  stage.innerHTML = `<div class="station" data-kind="${kind}"><div id="liveSet" aria-hidden="true"></div><div id="stationPanel"></div></div>`;
+  const host = $('liveSet');
+  import('./station.js')
+    .then(({ mountStation }) => {
+      if (host.isConnected) releaseStation = mountStation(host, kind);
+    })
+    .catch(() => {
+      if (host.isConnected) host.classList.add('fallback');
+    });
+}
+function milkbox() {
+  render(`<section class="stationSheet"><div class="between">${go('‹ 回到岛上', 'island', 'textlink')}<small>牛奶箱 · 本机草稿</small></div>
+ <h1>写给夜信杂货铺</h1><p>今晚想留下什么？可以只写给自己。</p>
+ <label for="milkNote" class="srOnly">信纸正文</label><textarea spellcheck="false" autocomplete="off" id="milkNote" rows="5" maxlength="600" placeholder="亲爱的店主，"></textarea>
+ <small>离线试写，离开即清空。请勿写真实隐私。</small>
+ <div class="bar">${btn('折好，选择瓶签', 'sealMilk')}${btn('清空信纸', 'cleanMilk', 'textlink')}</div><p id="milkHint" role="status"></p>
+ <div class="labDoor"><strong>三封回信，一份烦恼</strong><p>另选一道虚构题，不会使用上面的文字。</p>${go('打开牛奶箱盲评', 'choose', 'outline')}</div></section>`);
+}
+function readingLight() {
+  render(
+    `<section class="stationSheet"><div class="between">${go('‹ 回到岛上', 'island', 'textlink')}<small>灯塔信箱 · 模拟体验</small></div><h1>灯亮着，慢慢等。</h1><p>选择「愿收一封回信」后，可以在这里取信。这里不连接真人。</p><div class="beacon"><div class="strip">${btn('等信', 'empty', '')}${btn('拆开示例信', 'received', '')}</div><div class="paper" id="beaconState" aria-live="polite"></div></div><div class="bar">${go('去海边看海', 'lookout')}${go('去拾瓶', 'beach', 'textlink')}</div></section>`,
+  );
+  beacon(false);
+}
+function lookout() {
+  render(
+    `<section class="lookoutControls"><h1>看海</h1>${go('起身回岛', 'island', 'outline')}</section>`,
+  );
+}
 let disposeWorld,
   lastWorld = null;
 function unmountWorld() {
+  releaseStation?.();
+  releaseStation = null;
   if (typeof disposeWorld === 'function') disposeWorld();
   disposeWorld = null;
 }
@@ -170,7 +223,7 @@ async function showIsland() {
     if (!mount.isConnected) return;
     mount.replaceChildren();
   }
-  mount.innerHTML = `<div class="fallbackIsland"><div><h1>夜信岛</h1><p>立体场景暂不可用，仍可以直接前往各个地点。</p><div class="bar">${go('夜信杂货铺', 'shop')}${go('窗边圆桌', 'table')}${go('牛奶箱', 'milkbox')}${go('漂流瓶海滩', 'beach')}${go('灯塔', 'lighthouse')}</div></div></div>`;
+  mount.innerHTML = `<div class="fallbackIsland"><div><h1>夜信岛</h1><p>立体场景暂不可用，仍可以直接前往各个地点。</p><div class="bar">${go('夜信杂货铺', 'shop')}${go('Mentor Table', 'round') + go('看海', 'lookout')}${go('牛奶箱', 'milkbox')}${go('漂流瓶海滩', 'beach')}${go('灯塔', 'lighthouse')}</div></div></div>`;
 }
 const bottles = [
   {
@@ -228,12 +281,6 @@ function respondBottle(preview = false) {
     $('replyText').value = ui.replyDraft;
     $('replyText').focus();
   }
-}
-function lighthouse() {
-  render(
-    `<section class="wrap"><div class="between">${go('‹ 回到岛上', 'island', 'textlink')}<span class="notice">灯塔信箱 · 仅演示</span></div><div class="write beacon"><div><img class="postcard" src="${coast}" alt="灯塔的光扫过海面"></div><div><h1 class="heading">等信的时候</h1><p>只有选择「愿收一封回信」的写信人才会在这里取信。不保证有人回应。以下是示例，不是刚才那封信的回复。</p><div class="strip">${btn('还没有信', 'empty', '')}${btn('看一封示例回信', 'received', '')}</div><div class="paper" id="beaconState" aria-live="polite"></div><div class="bar">${go('读一个相似的故事', 'beach')}${go('去圆桌', 'round', 'textlink')}</div></div></div></section>`,
-  );
-  beacon(false);
 }
 function beacon(show) {
   $('beaconState').textContent = show
@@ -437,6 +484,7 @@ function visit(next, updateURL = true) {
       'island',
       'beach',
       'lighthouse',
+      'lookout',
       'write',
       'quiet',
       'round',
@@ -457,9 +505,14 @@ function visit(next, updateURL = true) {
   ui.roundTopic = 0;
   if (box.open) box.close();
   if (updateURL && location.hash !== '#' + next) location.hash = next;
+  stage.replaceChildren();
+  setupStation(next);
   if (next === 'island') showIsland();
+  else if (next === 'lookout') lookout();
+  else if (next === 'milkbox') milkbox();
+  else if (next === 'table') round();
   else if (next === 'beach') beach();
-  else if (next === 'lighthouse') lighthouse();
+  else if (next === 'lighthouse') readingLight();
   else if (Object.hasOwn(destinations, next)) street(next);
   else if (next === 'write' || next === 'help') {
     ui.returnTo =
@@ -477,11 +530,48 @@ document.addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (!b) return;
   if (b.dataset.page) {
+    if (ui.page === 'milkbox' && $('milkNote')?.value.trim()) {
+      dialog(
+        '离开这张信纸？',
+        '未投出的文字会清空，不会出现在盲评中。',
+        btn('继续写', 'dismiss', 'outline') + btn('清空并离开', 'leave-' + b.dataset.page),
+      );
+      return;
+    }
     visit(b.dataset.page);
     return;
   }
   const a = b.dataset.action;
   if (!a) return;
+  if (a === 'mentorSite') {
+    dialog(
+      '离开夜信岛？',
+      '原站是独立的在线服务。本站不会传递你的草稿或评分。',
+      btn('留在这里', 'dismiss', 'outline') +
+        '<a class="solid" href="https://mentor-table.vercel.app/" target="_blank" rel="noopener noreferrer">前往原站 ↗</a>',
+    );
+    return;
+  }
+  if (a.startsWith('leave-')) {
+    visit(a.slice(6));
+    return;
+  }
+  if (a === 'cleanMilk') {
+    $('milkNote').value = '';
+    $('milkHint').textContent = '信纸已清空。';
+    return;
+  }
+  if (a === 'sealMilk') {
+    if (!$('milkNote').value.trim()) {
+      $('milkHint').textContent = '先写一句，或直接离开。';
+      $('milkNote').focus();
+      return;
+    }
+    ui.draft = $('milkNote').value;
+    ui.returnTo = 'island';
+    intent();
+    return;
+  }
   if (handleShore(a)) return;
   if (a === 'dismiss') box.close();
   if (a === 'fill') {
@@ -498,7 +588,13 @@ document.addEventListener('click', (e) => {
     fill();
   }
   if (a === 'fold') folded();
-  if (a === 'edit') writing(ui.page);
+  if (a === 'edit') {
+    if (ui.page === 'milkbox') {
+      milkbox();
+      $('milkNote').value = ui.draft;
+      ui.draft = '';
+    } else writing(ui.page);
+  }
   if (a === 'release') {
     ui.draft = '';
     render(
@@ -548,10 +644,18 @@ document.addEventListener('keydown', (e) => {
   if (
     e.code === 'Escape' &&
     !box.open &&
-    ['round', 'table', 'beach', 'milkbox', 'lighthouse', 'quiet'].includes(ui.page)
+    ['round', 'table', 'beach', 'write', 'milkbox', 'lighthouse', 'quiet', 'lookout'].includes(ui.page)
   ) {
     e.preventDefault();
     e.stopPropagation();
+    if ($('milkNote')?.value.trim() || ui.draft || $('replyText')?.value.trim() || ui.replyDraft) {
+      dialog(
+        '离开这张信纸？',
+        '离开后文字会清空。',
+        btn('继续写', 'dismiss', 'outline') + btn('清空并离开', 'leave-island'),
+      );
+      return;
+    }
     visit('island');
   }
 });

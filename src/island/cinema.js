@@ -42,7 +42,9 @@ function setAmbience(next, old) {
   blind = next === 'choose';
   const zone = blind
     ? 'research'
-    : { write: 'interior', help: 'interior', round: 'table', classic: 'quiet' }[next] || next;
+    : { lookout: 'beach', write: 'interior', help: 'interior', round: 'table', classic: 'quiet' }[
+        next
+      ] || next;
   score?.setScene(zone);
   audioLabel();
   if (old && old !== 'island' && next !== old && !blind) {

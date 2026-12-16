@@ -1,0 +1,342 @@
+/* A desk in front of the scene. The mobile layout keeps the set above the paper. */
+.station {
+  position: relative;
+  isolation: isolate;
+  min-height: calc(100dvh - 76px);
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 34px 5vw;
+  background: #0b1a2a;
+}
+#liveSet {
+  position: fixed;
+  inset: 76px 0 0;
+  z-index: -1;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 22% 38%, #384c56, #101d2a 76%);
+}
+#liveSet canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: arrive 0.6s ease-out both;
+}
+@keyframes arrive {
+  from {
+    opacity: 0.25;
+    transform: scale(1.03);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.station:not([data-kind='lookout']) #liveSet:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 30%, #08152533 48%, #08112282);
+}
+#stationPanel {
+  width: min(48vw, 640px);
+  min-width: 0;
+  position: relative;
+}
+.station:not([data-kind='lookout']) #stationPanel {
+  background: #0a1828f5;
+  border: 1px solid #fff0d22e;
+  box-shadow: 0 24px 90px #0006;
+  border-radius: 10px;
+  padding: clamp(18px, 2.3vw, 36px);
+}
+#stationPanel .wrap,
+#stationPanel .scene {
+  width: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  overflow: visible;
+}
+#stationPanel .art,
+#stationPanel .shade,
+#stationPanel .postcard {
+  display: none;
+}
+#stationPanel .shoreCard {
+  padding: 0;
+  border: 0;
+  width: 100%;
+  background: none;
+}
+#stationPanel h1 {
+  font-size: clamp(26px, 2.5vw, 38px);
+  margin: 12px 0 14px;
+}
+#stationPanel .strip {
+  margin: 16px 0;
+  gap: 8px;
+}
+#stationPanel .scenario {
+  font: 18px/1.48 var(--serif);
+}
+#stationPanel .beacon {
+  display: block;
+  margin-top: 0;
+}
+#stationPanel .write {
+  display: block;
+  margin-top: 10px;
+}
+#stationPanel .write h3,
+#stationPanel .write h3 + p {
+  display: none;
+}
+#stationPanel .write .paper {
+  margin-top: 14px;
+  padding: 20px;
+}
+#stationPanel .write textarea,
+#milkNote {
+  padding: 5px 0;
+  min-height: 160px;
+  border-radius: 0;
+  border: none;
+  border-bottom: 1px solid #887d6a;
+  font: 19px/32px var(--serif);
+  background: repeating-linear-gradient(transparent 0 31px, #81715942 31px 32px);
+  background-position: 0 5px;
+}
+#stationPanel textarea:focus-visible {
+  outline: 2px solid #b27737;
+  outline-offset: 4px;
+}
+#stationPanel #responses {
+  border-top: 1px solid #ffffff29;
+  padding-top: 12px;
+  line-height: 1.7;
+}
+#responses p small {
+  color: #eac48a;
+}
+#stationPanel .options .option {
+  display: block;
+  padding: 12px 0;
+}
+#stationPanel .option strong,
+#stationPanel .option span {
+  display: block;
+}
+#stationPanel .option::after {
+  display: none;
+}
+#stationPanel .rest .sceneText {
+  margin: 0;
+  padding: 0;
+}
+#stationPanel .study .columns {
+  display: block;
+}
+#stationPanel .study .paper {
+  padding: 17px;
+  margin-bottom: 14px;
+}
+#stationPanel .study .letter {
+  font-size: 17px;
+}
+#stationPanel .grade {
+  padding: 5px 0;
+}
+#stationPanel .grade legend {
+  font-size: 13px;
+}
+#stationPanel .scores span {
+  min-height: 38px;
+  height: 38px;
+}
+#stationPanel .summary small {
+  display: block;
+  white-space: normal;
+}
+body[data-view='choose'] .station #stationPanel {
+  width: min(76vw, 1070px);
+}
+body[data-view='choose'] #stationPanel .study .columns {
+  display: flex;
+  gap: 20px;
+}
+body[data-view='choose'] #stationPanel .study .columns > div {
+  flex: 1;
+}
+body[data-view='milkbox'] .station #stationPanel {
+  background: #fff2d8;
+  color: #39291e;
+  border: 1px solid #b49770;
+  box-shadow:
+    0 22px 64px #0006,
+    inset 0 0 50px #cf9f5830;
+}
+body[data-view='milkbox'] .station #stationPanel :is(small, .textlink, .notice, .fine, summary) {
+  color: #6e452d;
+}
+body[data-view='milkbox'] .station #stationPanel :is(.textlink, .option) {
+  border-color: #bda27a;
+  text-decoration-color: currentColor;
+}
+body[data-view='milkbox'] .station #stationPanel .option :is(strong, span) {
+  color: #482c20;
+}
+body[data-view='milkbox'] .station #stationPanel .option:hover {
+  background: #efdfc4;
+}
+body[data-view='milkbox'] .station #stationPanel .solid {
+  background: #6b3928;
+  color: #fff7e7;
+}
+body[data-view='milkbox'] .station #stationPanel .outline {
+  border-color: #866045;
+  color: #543626;
+  background: transparent;
+}
+body[data-view='milkbox'] .station #stationPanel :focus-visible {
+  outline-color: #6b3928;
+}
+body[data-view='milkbox'] .station #stationPanel .bar {
+  margin: 12px 0;
+}
+#milkHint {
+  color: #90321f;
+}
+.labDoor {
+  border-top: 1px dashed #94744b;
+  margin-top: 18px;
+  padding-top: 15px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 10px;
+}
+.labDoor button {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: center;
+}
+.labDoor p {
+  font-size: 14px;
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.station[data-kind='lookout'] {
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+}
+.station[data-kind='lookout'] #stationPanel {
+  width: auto;
+}
+.lookoutControls {
+  display: flex;
+  align-items: center;
+  padding: 24px;
+  gap: 22px;
+  text-shadow: 0 2px 5px #000;
+}
+.lookoutControls h1 {
+  font-weight: 400;
+  letter-spacing: 0.16em;
+}
+#liveSet.fallback:before,
+#liveSet:not(:has(canvas)):before {
+  content: '夜信岛';
+  position: absolute;
+  left: 12%;
+  top: 42%;
+  font: 32px var(--serif);
+  color: #ffebc1;
+}
+.station[data-kind='lookout'] #liveSet {
+  background: linear-gradient(#14233a, #315271 55%, #385f72 55.5%, #09192b);
+}
+@media (max-width: 790px) {
+  .station {
+    min-height: calc(100dvh - 76px);
+    padding: 0;
+    display: block;
+  }
+  .station:not([data-kind='lookout']) #liveSet {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: clamp(185px, 34svh, 350px);
+  }
+  .station:not([data-kind='lookout']) #liveSet:after {
+    background: linear-gradient(transparent 74%, #07172a66);
+  }
+  .station #stationPanel,
+  body[data-view='choose'] .station #stationPanel {
+    width: 100%;
+  }
+  .station:not([data-kind='lookout']) #stationPanel {
+    border-radius: 0;
+    padding: 16px 5% 26px;
+    border: none;
+  }
+  body[data-view='choose'] #stationPanel .study .columns {
+    display: block;
+  }
+  .station[data-kind='lookout'] {
+    display: flex;
+  }
+  .labDoor {
+    display: block;
+  }
+  .labDoor button {
+    margin-top: 10px;
+  }
+  #stationPanel .between {
+    gap: 2px;
+  }
+  .stationSheet h1 {
+    margin-top: 5px;
+  }
+  #stationPanel .strip button {
+    padding: 8px 12px;
+  }
+}
+@media (max-width: 740px) {
+  .station {
+    min-height: calc(100dvh - 64px);
+  }
+  #liveSet {
+    top: 64px;
+  }
+}
+
+@media (max-width: 790px) {
+  body[data-view='milkbox'] #milkNote {
+    min-height: 96px;
+    height: 96px;
+  }
+  body[data-view='milkbox'] .labDoor {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  body[data-view='milkbox'] .labDoor p {
+    order: 3;
+    width: 100%;
+  }
+  body[data-view='milkbox'] .labDoor button {
+    margin: 0;
+  }
+  body[data-view='milkbox'] #stationPanel .bar {
+    margin: 6px 0;
+  }
+}
