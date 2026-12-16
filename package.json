@@ -25,7 +25,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "dev:island": "vite --host 127.0.0.1 --port 3173 --strictPort --open /island/",
+    "dev:island": "vite --host 127.0.0.1 --port 3173 --open /island/",
     "build": "tsc --noEmit && vite build",
     "type-check": "tsc --noEmit && tsc --noEmit -p tsconfig.api.json",
     "preview": "vite preview --host --strictPort --port 5001",
