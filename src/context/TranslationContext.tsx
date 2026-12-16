@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useCallback, useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { SupportedLanguages } from '../types/i18n.types';
+import { savedLanguage, rememberLanguage } from '../utils/languagePreference';
 import { withLocalSuffix } from '../utils/environmentLabel';
 
 interface TranslationContextType {
@@ -16,16 +17,16 @@ export const TranslationProvider: React.FC<{ children: React.ReactNode }> = ({ c
 
   useEffect(() => {
     // 初始化时从 localStorage 读取语言设置
-    const savedLanguage = localStorage.getItem('language');
-    if (savedLanguage && isSupportedLanguage(savedLanguage)) {
-      i18n.changeLanguage(savedLanguage);
+    const preference = savedLanguage();
+    if (preference) {
+      i18n.changeLanguage(preference);
     }
   }, [i18n]);
 
   const changeLanguage = useCallback(async (lang: SupportedLanguages) => {
     try {
       await i18n.changeLanguage(lang);
-      localStorage.setItem('language', lang);
+      rememberLanguage(lang);
       document.documentElement.lang = lang;
 
       // 更新页面标题和描述
@@ -43,9 +44,9 @@ export const TranslationProvider: React.FC<{ children: React.ReactNode }> = ({ c
   }, [i18n]);
 
   const getCurrentLanguage = useCallback((): SupportedLanguages => {
-    const savedLanguage = localStorage.getItem('language');
-    if (savedLanguage && isSupportedLanguage(savedLanguage)) {
-      return savedLanguage;
+    const preference = savedLanguage();
+    if (preference) {
+      return preference;
     }
     return 'zh-CN';
   }, []);
@@ -68,8 +69,3 @@ export const useTranslationContext = () => {
   }
   return context;
 };
-
-// Type guard for supported languages
-function isSupportedLanguage(lang: string): lang is SupportedLanguages {
-  return ['zh-CN', 'en', 'ja', 'ko', 'es'].includes(lang);
-}

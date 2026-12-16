@@ -3,6 +3,7 @@ import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import HttpBackend from 'i18next-http-backend';
 import { getCurrentLanguage } from './utils/translationHelper';
+import { rememberLanguage } from './utils/languagePreference';
 import { withLocalSuffix } from './utils/environmentLabel';
 import type { InitOptions, Module } from 'i18next';
 
@@ -76,7 +77,7 @@ i18nInstance.init(options);
 // 监听语言切换事件
 i18nInstance.on('languageChanged', (lng: string) => {
   document.documentElement.lang = lng;
-  localStorage.setItem('language', lng);
+  rememberLanguage(lng);
   
   // 更新页面标题和描述
   const siteNameTranslation = i18nInstance.t('siteName');
