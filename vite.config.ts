@@ -9,7 +9,18 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
   
   return {
-    plugins: [react()],
+    plugins: [
+      react({ exclude: /src\/island\// }),
+      {
+        name: 'island-dev-socket',
+        apply: 'serve' as const,
+        // Production has no connect permissions. Development permits only Vite's
+        // same-origin client, including when the preferred port is already taken.
+        transformIndexHtml(html: string) {
+          return html.replace("connect-src 'none';", "connect-src 'self';");
+        },
+      },
+    ],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, './src'),
