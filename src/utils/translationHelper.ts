@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import i18next, { TOptions } from 'i18next';
 
 const FALLBACK_LANGUAGES = ['en', 'zh-CN'] as const;
-type SupportedLanguages = 'zh-CN' | 'en' | 'ja' | 'ko' | 'es';
+export { getCurrentLanguage } from './languagePreference';
 
 /**
  * A helper function to properly type translations with parameter support
@@ -40,40 +40,6 @@ export const useTypeSafeTranslation = () => {
   
   return { t: typeSafeT, i18n };
 };
-
-/**
- * Get current language from localStorage or navigator
- */
-export function getCurrentLanguage(): SupportedLanguages {
-  const savedLanguage = localStorage.getItem('language');
-  if (savedLanguage && isSupportedLanguage(savedLanguage)) {
-    return savedLanguage as SupportedLanguages;
-  }
-
-  // Try to detect from browser
-  // English is the product default: a zh browser falls through to the map
-  // below and lands on 'en', like any unsupported language. Chinese is one
-  // click away in the switcher — only a saved choice wins by default.
-  const browserLang = navigator.language;
-
-  // Map browser language codes to our supported languages
-  const languageMap: Record<string, SupportedLanguages> = {
-    'ja': 'ja',
-    'ko': 'ko',
-    'es': 'es',
-    'en': 'en'
-  };
-
-  const baseLang = browserLang.split('-')[0] ?? '';
-  return languageMap[baseLang] || 'en';
-}
-
-/**
- * Type guard for supported languages
- */
-function isSupportedLanguage(lang: string): lang is SupportedLanguages {
-  return ['zh-CN', 'en', 'ja', 'ko', 'es'].includes(lang);
-}
 
 /**
  * Direct translate function for non-hook contexts
