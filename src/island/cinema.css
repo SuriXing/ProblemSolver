@@ -1,0 +1,279 @@
+.utilities {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+#sound {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: #ffdaa2;
+  font-size: 14px;
+  white-space: nowrap;
+}
+#sound::before {
+  content: '';
+  height: 16px;
+  width: 18px;
+  background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 4px);
+  clip-path: polygon(
+    0 35%,
+    18% 35%,
+    18% 17%,
+    38% 17%,
+    38% 0,
+    60% 0,
+    60% 25%,
+    79% 25%,
+    79% 38%,
+    100% 38%,
+    100% 62%,
+    79% 62%,
+    79% 75%,
+    60% 75%,
+    60% 100%,
+    38% 100%,
+    38% 83%,
+    18% 83%,
+    18% 65%,
+    0 65%
+  );
+}
+#sound[aria-pressed='false']::before {
+  height: 6px;
+}
+#sound:disabled {
+  color: #afbdcb;
+  cursor: default;
+}
+.ni-world::after,
+.ni-curtain {
+  inset: 0;
+  position: absolute;
+  pointer-events: none;
+}
+.ni-world::after {
+  content: '';
+  background: radial-gradient(ellipse at 50% 46%, transparent 48%, #08192b38 76%, #03091799 110%);
+  z-index: 1;
+}
+.ni-world[data-room='interior']::after {
+  background: radial-gradient(ellipse at 50% 50%, transparent 49%, #08091855 82%, #080818c9 106%);
+}
+.ni-world .ni-tools,
+.ni-world .ni-pin,
+.ni-world .ni-help,
+.ni-world .ni-action,
+.ni-stick {
+  z-index: 2;
+  transition:
+    opacity 0.19s,
+    background-color 0.25s;
+}
+.ni-world .ni-pin {
+  background: #0c1729ce;
+  border-color: #f8dea957;
+  color: #fff2d8;
+  letter-spacing: 0.04em;
+}
+.ni-world .ni-pin.ni-here {
+  color: #291c18;
+  background: #ffdd91;
+  box-shadow: 0 0 22px #ffc46670;
+}
+.ni-world.ni-scene-cut :is(.ni-tools, .ni-help, .ni-pin, .ni-action) {
+  opacity: 0;
+  pointer-events: none;
+}
+.ni-curtain {
+  opacity: 0;
+  background: #080f1a;
+  z-index: 5;
+}
+.ni-chapter {
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  left: 25px;
+  top: 22px;
+  text-shadow: 0 1px 8px #01020a;
+  letter-spacing: 0.12em;
+  font: 14px Georgia;
+  color: #fff2d4;
+  z-index: 2;
+}
+.ni-chapter b {
+  display: block;
+  font: 600 26px var(--serif);
+  margin-bottom: 5px;
+  letter-spacing: 0.14em;
+}
+.ni-world[data-room='interior'] .ni-chapter {
+  top: 64px;
+}
+.ac-glint {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9;
+}
+.ac-glint i {
+  position: absolute;
+  border-radius: 50%;
+  width: 5px;
+  height: 5px;
+  box-shadow: 0 0 10px #ffbb57;
+  background: #ffe4a1;
+  animation: scatter 0.82s ease-out both;
+}
+.ac-glint i:nth-child(odd) {
+  background: #fbf6d8;
+  width: 3px;
+  height: 3px;
+}
+.ac-glint i:nth-child(3n) {
+  animation-delay: 0.07s;
+}
+@keyframes scatter {
+  from {
+    opacity: 0;
+    transform: rotate(var(--theta)) translateY(12px);
+  }
+  25% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: rotate(var(--theta)) translateY(var(--r)) scale(0.25);
+  }
+}
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: perspective(600px) rotateX(-12deg) translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+body:not([data-view='choose']) .paper,
+.shoreCard,
+.sceneText {
+  animation: unfold 0.52s ease-out both;
+}
+body:not([data-view='choose']) #responses p {
+  animation: appear 0.42s ease-out both;
+}
+.scene .art {
+  animation: ac-pan 10s ease-out both;
+}
+.scene {
+  overflow: hidden;
+}
+@keyframes ac-pan {
+  from {
+    transform: scale(1.06);
+    opacity: 0.56;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@media (max-width: 740px) {
+  .utilities {
+    gap: 8px;
+  }
+  #sound {
+    font-size: 12px;
+  }
+  .ni-chapter {
+    top: 15px;
+    left: 13px;
+    font-size: 11px;
+    letter-spacing: 0.025em;
+  }
+  .ni-chapter b {
+    font-size: 20px;
+  }
+}
+@media (max-width: 510px) {
+  header {
+    padding-inline: 8px;
+    gap: 4px;
+  }
+  nav button {
+    font-size: 12px;
+    padding: 0 5px;
+  }
+  #info {
+    font-size: 0;
+  }
+  #info:after {
+    content: '说明';
+    font-size: 12px;
+  }
+  #sound {
+    gap: 3px;
+  }
+  #sound::before {
+    display: none;
+  }
+  .utilities {
+    gap: 6px;
+  }
+  #logo {
+    font-size: 16px;
+  }
+}
+@media (max-width: 365px) {
+  nav button {
+    padding: 0 3px;
+    font-size: 11px;
+  }
+  #logo {
+    font-size: 14px;
+  }
+  .utilities {
+    gap: 4px;
+  }
+  #sound,
+  #info:after {
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ni-chapter {
+    display: none;
+  }
+  .ac-glint {
+    display: none;
+  }
+}
+.ni-world[data-room='interior'] .ni-pin[data-island-place='exit']::after,
+.ni-world[data-room='interior'] .ni-pin[data-island-place='exit']::before {
+  display: none;
+}
+.ni-world.ni-scene-cut::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  box-shadow:
+    inset 0 4vh #040813,
+    inset 0 -4vh #040813;
+  animation: letterbox 0.42s ease-out both;
+}
+@keyframes letterbox {
+  from {
+    box-shadow:
+      inset 0 0 #040813,
+      inset 0 0 #040813;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ni-world.ni-scene-cut::before {
+    display: none;
+  }
+}

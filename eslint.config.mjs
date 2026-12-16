@@ -15,6 +15,10 @@ const localPlugin = {
 export default [
   { ignores: ['dist/**', 'node_modules/**', 'coverage/**', '**/*.cjs', 'public/**'] },
   js.configs.recommended,
+  {
+    files: ['src/island/**/*.js'],
+    languageOptions: { globals: globals.browser, ecmaVersion: 2022 },
+  },
   ...tseslint.configs.recommended,
   {
     files: ['src/**/*.{ts,tsx}'],

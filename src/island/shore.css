@@ -1,0 +1,214 @@
+#islandMount {
+  height: calc(100dvh - 76px);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.fallbackIsland {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 5%;
+  background:
+    linear-gradient(#08162791, #071424bd),
+    url(./assets/shore.jpg) center/cover;
+}
+.focusSheet {
+  max-width: 810px;
+}
+.focusSheet details {
+  margin: 20px 0;
+  padding: 14px 0;
+  border-block: 1px solid var(--edge);
+}
+.focusSheet summary {
+  cursor: pointer;
+  color: var(--gold);
+}
+.focusSheet h3 {
+  margin: 22px 0 8px;
+}
+.focusSheet .letter {
+  font-size: 17px;
+}
+.focusSheet textarea {
+  min-height: 130px;
+  margin-bottom: 8px;
+}
+.beacon {
+  align-items: center;
+  margin-top: 7vh;
+}
+.beacon .postcard {
+  object-position: 14% center;
+  aspect-ratio: 4/5;
+}
+.shore {
+  justify-content: center;
+  align-items: flex-end;
+}
+.shore .shade {
+  background: linear-gradient(90deg, transparent 20%, #07142444 60%, #071424f0);
+}
+.shoreCard {
+  width: min(100%, 435px);
+  background: #091729ef;
+  border: 1px solid #b4d2d745;
+  padding: 32px;
+  border-radius: 8px;
+}
+.shoreCard h1 {
+  margin: 15px 0;
+  font-size: 34px;
+}
+.shoreCard p {
+  font: 21px/1.85 var(--serif);
+}
+.shoreCard .bar {
+  gap: 9px;
+}
+.shoreCard .bar button {
+  padding-inline: 14px;
+}
+.shoreCard small {
+  color: var(--gold);
+}
+@media (max-width: 740px) {
+  #islandMount {
+    height: calc(100dvh - 64px);
+  }
+  .shore {
+    justify-content: flex-end;
+    align-items: center;
+    padding-top: 30vh;
+  }
+  .shoreCard {
+    padding: 18px;
+  }
+  .shoreCard h1 {
+    font-size: 26px;
+  }
+  .shoreCard p {
+    font-size: 18px;
+  }
+  .shore .art {
+    height: 58%;
+    object-position: 34% center;
+  }
+  .shore .shade {
+    background: linear-gradient(transparent 10%, #071424 60%);
+  }
+  .beacon {
+    margin-top: 12px;
+  }
+  .beacon .postcard {
+    display: block;
+    aspect-ratio: 2.4;
+    object-position: 0 30%;
+  }
+  nav button {
+    padding-inline: 8px;
+  }
+  #logo {
+    font-size: 19px;
+  }
+  header {
+    padding-inline: 12px;
+    gap: 5px;
+  }
+}
+@media (max-width: 455px) {
+  #info {
+    font-size: 12px;
+  }
+  nav button {
+    padding-inline: 5px;
+    font-size: 12px;
+  }
+  #logo {
+    font-size: 17px;
+  }
+  header {
+    padding-inline: 7px;
+  }
+}
+@media (max-width: 365px) {
+  #info {
+    font-size: 0;
+  }
+  #info:after {
+    content: '说明';
+    font-size: 12px;
+  }
+  nav button {
+    padding-inline: 4px;
+  }
+  #logo {
+    font-size: 16px;
+  }
+}
+.shore .shoreCard {
+  width: min(100%, 488px);
+  padding: 26px;
+}
+.shoreCard .bottleLabel,
+.seaList {
+  margin-top: 18px;
+  border-top: 1px solid #536073;
+}
+.bottleLabel {
+  padding-top: 15px;
+}
+.bottleLabel strong,
+.seaList small {
+  color: var(--gold);
+}
+.bottleLabel small {
+  display: block;
+  color: var(--hint);
+}
+.seaList button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 0;
+  border-bottom: 1px solid #536073;
+}
+.seaList button:hover {
+  color: var(--gold);
+}
+.seaList small {
+  font-size: 13px;
+}
+.answerHint {
+  margin: 20px 0;
+}
+.focusSheet textarea {
+  background: #fffaf0;
+  color: #162235;
+}
+.focusSheet summary {
+  color: var(--gold);
+}
+@media (max-width: 740px) {
+  .shore {
+    padding-top: 20vh;
+  }
+  .shore .shoreCard {
+    padding: 17px;
+  }
+  .seaList button {
+    display: grid;
+    gap: 0;
+    padding: 8px 0;
+  }
+  .shore .bar {
+    gap: 8px;
+  }
+  .shore .shoreCard p {
+    font-size: 17px;
+  }
+}

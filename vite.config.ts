@@ -47,6 +47,7 @@ export default defineConfig(({ mode }) => {
       rollupOptions: {
         input: {
           main: path.resolve(__dirname, 'index.html'),
+          island: path.resolve(__dirname, 'island/index.html'),
         },
         output: {
           inlineDynamicImports: false,
