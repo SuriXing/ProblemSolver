@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { languages } from '../../utils/languagePreference';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -16,14 +17,6 @@ const Header: React.FC = () => {
   const [langOpen, setLangOpen] = useState(false);
   const instructionRef = useRef<HTMLDivElement>(null);
   const languageRef = useRef<HTMLDivElement>(null);
-
-  const languages = [
-    { code: 'zh-CN' as SupportedLanguages, name: '中文' },
-    { code: 'en' as SupportedLanguages, name: 'English' },
-    { code: 'ja' as SupportedLanguages, name: '日本語' },
-    { code: 'ko' as SupportedLanguages, name: '한국어' },
-    { code: 'es' as SupportedLanguages, name: 'Español' }
-  ] as const;
 
   const handleLanguageChange = async (languageCode: SupportedLanguages) => {
     await changeLanguage(languageCode);
