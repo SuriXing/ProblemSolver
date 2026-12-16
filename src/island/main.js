@@ -101,11 +101,10 @@ function street(page) {
     <div class="fine">本地模拟 · 不连真人 <br>草稿不上传 · 评分可自选导出</div></div>
   </section>`);
 }
-function writing(mode) {
-  const helping = mode === 'help';
-  render(`<section class="wrap"><div class="between">${go('‹ 返回', '' + ui.returnTo, 'textlink')}<span class="notice">本地草稿 · 不保存、不发送</span></div><h1 class="heading">${helping ? '试着回一封信' : '写一封漂流瓶来信'}</h1>
-    <div class="write"><div><img class="postcard" src="${helping ? mail : table}" alt="">${helping ? '<small>虚构来信 / 友情</small>' + note(0) : '<h3>先写信，再选瓶签。</h3><p>投瓶时可以选「只读」或「愿收一封回信」。也可以不投，直接清空。</p>'}<p class="fine">请使用虚构情境，不输入姓名、学校、账号或私人经历。文字不会交给圆桌，也不会进入研究演练。</p></div>
-    <div><div class="paper"><label for="draft">${helping ? '给这位同学：' : '给深夜还亮着灯的小店：'}</label><textarea id="draft" maxlength="600" rows="6" autocomplete="off" spellcheck="false" autocorrect="off" placeholder="在这里试写，或放进一段示例……"></textarea><div class="between">${btn('放入示例', 'fill', 'textlink')}<small id="count"></small></div></div>
+function writing() {
+  render(`<section class="wrap"><div class="between">${go('‹ 返回', '' + ui.returnTo, 'textlink')}<span class="notice">本地草稿 · 不保存、不发送</span></div><h1 class="heading">写一封漂流瓶来信</h1>
+    <div class="write"><div><p class="fine">请使用虚构情境，不输入姓名、学校、账号或私人经历。文字不会交给圆桌，也不会进入研究演练。</p></div>
+    <div><div class="paper"><label for="draft">给深夜还亮着灯的小店：</label><textarea id="draft" maxlength="600" rows="6" autocomplete="off" spellcheck="false" autocorrect="off" placeholder="在这里试写，或放进一段示例……"></textarea><div class="between">${btn('放入示例', 'fill', 'textlink')}<small id="count"></small></div></div>
     <div class="bar">${btn('折起信纸', 'fold')}${go('不发，清空离开', ui.returnTo, 'outline')}</div><p id="hint" class="status" role="status"></p></div></div></section>`);
   const draft = $('draft');
   draft.value = ui.draft;
@@ -123,7 +122,7 @@ function folded() {
     return;
   }
   render(
-    `<section class="wrap"><p class="notice">只有预览 · 不会寄出</p><h1 class="heading">看一眼，再决定。</h1><div class="paper folded"><p id="copy"></p></div><div class="bar">${btn('继续改写', 'edit', 'outline')}${go('不发，清空离开', ui.returnTo, 'outline')}${ui.page === 'help' ? btn('模拟投递', 'release') : btn('选择瓶签', 'intent')}</div><p class="fine rule">确认模拟投递或离开后会清空正文。没有人会收到这封信。</p></section>`,
+    `<section class="wrap"><p class="notice">只有预览 · 不会寄出</p><h1 class="heading">看一眼，再决定。</h1><div class="paper folded"><p id="copy"></p></div><div class="bar">${btn('继续改写', 'edit', 'outline')}${go('不发，清空离开', ui.returnTo, 'outline')}${btn('选择瓶签', 'intent')}</div><p class="fine rule">确认模拟投递或离开后会清空正文。没有人会收到这封信。</p></section>`,
   );
   $('copy').textContent = ui.draft;
 }
@@ -514,10 +513,9 @@ function visit(next, updateURL = true) {
   else if (next === 'beach') beach();
   else if (next === 'lighthouse') readingLight();
   else if (Object.hasOwn(destinations, next)) street(next);
-  else if (next === 'write' || next === 'help') {
-    ui.returnTo =
-      old === 'classic' || next === 'help' ? 'classic' : old === 'island' ? 'island' : 'shop';
-    writing(next);
+  else if (next === 'write') {
+    ui.returnTo = old === 'island' ? 'island' : 'shop';
+    writing();
   } else if (next === 'round') round();
   else if (next === 'quiet')
     render(
@@ -593,13 +591,7 @@ document.addEventListener('click', (e) => {
       milkbox();
       $('milkNote').value = ui.draft;
       ui.draft = '';
-    } else writing(ui.page);
-  }
-  if (a === 'release') {
-    ui.draft = '';
-    render(
-      `<section class="wrap"><p class="notice">演示完成 · 正文已清空</p><h1 class="heading">让这封信停在这里。</h1><p>没有人收到这封信。牛奶箱里的练习回信与刚才的草稿无关。</p><div class="bar">${go('返回', ui.returnTo, 'solid')}${go('试读模拟回信', 'milkbox')}</div></section>`,
-    );
+    } else writing();
   }
   if (a.startsWith('voice')) {
     ui.voice = +a.slice(-1);
@@ -633,10 +625,7 @@ document.addEventListener('click', (e) => {
   }
 });
 function fill() {
-  $('draft').value =
-    ui.page === 'help'
-      ? '你很在意这段友谊，看到合照觉得难受很正常。照片没有告诉我们所有的事。'
-      : stories[0].text;
+  $('draft').value = stories[0].text;
   $('draft').oninput();
   $('draft').focus();
 }
