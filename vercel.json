@@ -2,6 +2,8 @@
   "buildCommand": "vite build",
   "outputDirectory": "dist",
   "rewrites": [
+    { "source": "/island", "destination": "/island/index.html" },
+    { "source": "/island/", "destination": "/island/index.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
