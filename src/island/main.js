@@ -5,34 +5,12 @@ import shop from './assets/shop.jpg';
 import table from './assets/table.jpg';
 import mail from './assets/mail.jpg';
 import coast from './assets/shore.jpg';
-const images = { shop, table, mail };
+const images = { shop, table, milkbox: mail };
 
 const $ = (id) => document.getElementById(id);
 const stage = $('stage'),
   box = $('box');
-const destinations = {
-  shop: [
-    '午夜投信',
-    '店门口',
-    '夜信杂货铺',
-    '写信装进漂流瓶，或去海滩读一封。是否接收回信，由写信人决定。',
-    'shop',
-  ],
-  table: [
-    '窗边圆桌',
-    'Mentor Table',
-    '坐在窗边，听一听。',
-    '选一个虚构故事，听一位、三位，或者只是安静地坐一会儿。',
-    'table',
-  ],
-  milkbox: [
-    '清晨回信',
-    '研究演练',
-    '一份烦恼，三封回信。',
-    '在这里写一封信，或另外打开三封回信的演练。',
-    'mail',
-  ],
-};
+const destinations = ['shop', 'table', 'milkbox'];
 const ui = { page: '', returnTo: 'shop', roundTopic: 0, voice: 0, draft: '', exercise: null };
 const btn = (text, action, cls = 'solid') =>
   `<button class="${cls}" data-action="${action}">${text}</button>`;
@@ -75,31 +53,23 @@ function info() {
     btn('我知道了', 'dismiss'),
   );
 }
-function street(page) {
-  const data = destinations[page];
-  const actions = {
-    shop:
-      go('走进小岛', 'island', 'solid') +
-      go('写信投瓶', 'write') +
-      go('海滩拾瓶', 'beach') +
-      go('Mentor Table', 'round', 'textlink') +
-      go('看海', 'lookout', 'textlink') +
-      go('牛奶箱盲评', 'milkbox', 'textlink'),
-    table: go('听一场圆桌', 'round', 'solid') + go('安静坐一会儿', 'quiet'),
-    milkbox: go('打开牛奶箱', 'choose', 'solid') + go('回到店门口', 'shop'),
-  }[page];
-  render(`<section class="scene scene--${data[4]}">
-    <img class="art" src="${images[data[4]]}" alt="${['海边旧店亮着灯，身穿黄色雨衣的孩子站在红色投信口前。', '一盏台灯照着木桌上的信纸和一只萤火虫。', '后巷的牛奶箱里有一封系着蓝花的信。'][Object.keys(destinations).indexOf(page)]}"><div class="shade"></div>
-    <div class="sceneText"><p class="kicker" lang="en">${{ shop: 'Letters after midnight', table: 'Mentor Table', milkbox: 'Three Letters, One Worry' }[page]}</p><h1>${data[2]}</h1><p>${data[3]}</p>
-    <div class="coverActions">${actions}</div></div>
-    <div class="stageFoot">${Object.entries(destinations)
-      .map(
-        ([id, t]) =>
-          `<button data-page="${id}" class="sceneLink" ${page === id ? 'aria-current="page"' : ''}><img src="${images[t[4]]}" alt=""><span><small>${t[1]}</small>${t[0]}</span></button>`,
-      )
-      .join('')}
-    <div class="fine">本地模拟 · 不连真人 <br>草稿不上传 · 评分可自选导出</div></div>
-  </section>`);
+function street() {
+  const actions =
+    go('走进小岛', 'island', 'solid') +
+    go('写信投瓶', 'write') +
+    go('海滩拾瓶', 'beach') +
+    go('Mentor Table', 'round', 'textlink') +
+    go('看海', 'lookout', 'textlink') +
+    go('牛奶箱盲评', 'milkbox', 'textlink');
+  const links = [
+    ['shop', '店门口', '午夜投信'],
+    ['table', 'Mentor Table', '窗边圆桌'],
+    ['milkbox', '研究演练', '清晨回信'],
+  ];
+  render(`<section class="scene scene--shop"><img class="art" src="${shop}" alt="海边旧店亮着灯，身穿黄色雨衣的孩子站在红色投信口前。"><div class="shade"></div>
+ <div class="sceneText"><p class="kicker">Letters after midnight</p><h1>夜信杂货铺</h1><p>写信装进漂流瓶，或去海滩读一封。是否接收回信，由写信人决定。</p><div class="coverActions">${actions}</div></div>
+ <div class="stageFoot">${links.map(([id, place, label]) => `<button data-page="${id}" class="sceneLink" ${id === 'shop' ? 'aria-current="page"' : ''}><img src="${images[id]}" alt=""><span><small>${place}</small>${label}</span></button>`).join('')}
+ <div class="fine">本地模拟 · 不连真人 <br>草稿不上传 · 评分可自选导出</div></div></section>`);
 }
 function writing() {
   render(`<section class="wrap"><div class="between">${go('‹ 返回', '' + ui.returnTo, 'textlink')}<span class="notice">本地草稿 · 不保存、不发送</span></div><h1 class="heading">写一封漂流瓶来信</h1>
@@ -488,7 +458,7 @@ function visit(next, updateURL = true) {
       'quiet',
       'round',
       'choose',
-      ...Object.keys(destinations),
+      ...destinations,
     ].includes(next)
   )
     next = 'shop';
@@ -512,7 +482,7 @@ function visit(next, updateURL = true) {
   else if (next === 'table') round();
   else if (next === 'beach') beach();
   else if (next === 'lighthouse') readingLight();
-  else if (Object.hasOwn(destinations, next)) street(next);
+  else if (next === 'shop') street();
   else if (next === 'write') {
     ui.returnTo = old === 'island' ? 'island' : 'shop';
     writing();
