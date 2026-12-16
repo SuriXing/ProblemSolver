@@ -79,6 +79,7 @@ export function mountIsland(container, onEnter, resume = null) {
       const b = document.createElement('button');
       b.type = 'button';
       b.textContent = name;
+      b.dataset.islandPlace = id;
       b.onclick = () => onEnter(id);
       list.append(b);
     }

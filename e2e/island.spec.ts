@@ -72,7 +72,7 @@ test('no WebGL: functional room list', async ({ page }) => {
     HTMLCanvasElement.prototype.getContext = () => null;
   });
   await page.goto('/island/');
-  await page.locator('.ni-list button').filter({ hasText: '盲评' }).click();
+  await page.locator('.ni-list [data-island-place=milkbox]').click();
   await expect(page.locator('[data-page=choose]')).toBeVisible();
 });
 
