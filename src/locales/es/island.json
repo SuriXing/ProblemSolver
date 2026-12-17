@@ -178,5 +178,23 @@
     "F": "Amplié la foto tres veces buscando en sus caras si yo sobraba. Al dejar el móvil entendí que echaba de menos volver a casa los tres juntos.",
     "P": "Papá vio la nota y dijo que no me había esforzado. Alisé tres hojas arrugadas. No quería discutir. Solo quería que supiera cuánto deseaba hacerlo bien.",
     "S": "Volví a fallar el mismo ejercicio. Creí haber perdido la semana. Vi que el primer día ni siquiera sabía empezar. Ahora sé por qué paso preguntar."
+  },
+  "beach": {
+    "read": "Solo lectura",
+    "sent": "Ya respondiste",
+    "invited": "Acepta una respuesta",
+    "intro": "Mira la etiqueta antes de responder. Hay quien solo quiere que le escuchen.",
+    "closed": "Basta con leer. No se pidió respuesta.",
+    "ended": "Ya respondiste en esta visita. Aquí termina el intercambio.",
+    "optional": "Imagina que recogen tu respuesta en el faro. Puedes contestar una vez o solo leer.",
+    "image": "Una botella con una carta en el muelle",
+    "notice": "Cartas ficticias · Sin envíos reales",
+    "title": "Una carta del mar",
+    "reply": "Practicar respuesta",
+    "return": "Dejarla en la playa",
+    "drift": "Elegir al azar",
+    "room": "Interior",
+    "island": "Volver a la isla",
+    "write": "Escribir mi carta"
   }
 }

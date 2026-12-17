@@ -178,5 +178,23 @@
     "F": "I zoomed in three times to see if their faces could tell me I didn’t belong. I put my phone down and realized I just missed the three of us walking home.",
     "P": "Dad looked at my grade and said I hadn’t tried. I smoothed out three crumpled pages of notes. I didn’t want to argue. I just wanted him to know how much I wanted to do well.",
     "S": "I missed the same problem again. I thought I’d wasted the week. Then I found my first draft. I couldn’t even start back then. Today I know which step to ask about."
+  },
+  "beach": {
+    "read": "Read only",
+    "sent": "Already answered",
+    "invited": "One reply welcome",
+    "intro": "Read the label before replying. Some writers just want to be heard.",
+    "closed": "Just reading is enough. No reply requested.",
+    "ended": "You’ve already replied in this visit. No further messages.",
+    "optional": "Imagine the writer collecting your reply at the lighthouse. Try one reply or just read.",
+    "image": "A bottle with a letter by the dock",
+    "notice": "Fictional bottles · No real delivery",
+    "title": "A letter from the sea",
+    "reply": "Try a reply",
+    "return": "Put it back",
+    "drift": "Surprise me",
+    "room": "Inside",
+    "island": "Back to island",
+    "write": "Write my own"
   }
 }

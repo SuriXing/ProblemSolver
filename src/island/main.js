@@ -232,14 +232,14 @@ function themeOf(txt) {
 }
 const returned = new Set(); // Only simulated bottle IDs for this visit; never store the text.
 const bottleLabel = (i) =>
-  !bottleTopics[i].accept ? '只读，不收回信' : returned.has(i) ? '已试回，旅程结束' : '愿收一封回信';
+  !bottleTopics[i].accept ? t('beach.read') : returned.has(i) ? t('beach.sent') : t('beach.invited');
 function beach(i = -1) {
   const b = readBottle(i);
   ui.bottle = i;
   ui.replyDraft = '';
-  const intro = '写信的人把信装进漂流瓶，你在这里捡起它。瓶签写着对方是否愿意收一封回信。';
+  const intro = t('beach.intro');
   const body = b
-    ? `<p>${b.body}</p><div class="bottleLabel"><strong>${bottleLabel(i)}</strong><small>${!b.accept ? '读到这里就好，写信人没有邀请回信。' : returned.has(i) ? '这只瓶子本次已试回过，不能继续聊天。' : '可自愿回一次，写信人会在灯塔取信。也可以只读。'}</small></div>`
+    ? `<p>${b.body}</p><div class="bottleLabel"><strong>${bottleLabel(i)}</strong><small>${!b.accept ? t('beach.closed') : returned.has(i) ? t('beach.ended') : t('beach.optional')}</small></div>`
     : `<p>${intro}</p>`;
   const options = b
     ? ''
@@ -251,7 +251,7 @@ function beach(i = -1) {
         )
         .join('')}</div>`;
   render(
-    `<section class="scene shore"><img class="art" src="${coast}" alt="码头边装着信的玻璃瓶"><div class="shade"></div><div class="shoreCard"><small>海滩拾瓶 / 虚构信件 · 不会真的寄出</small><h1>${b ? b.title : '读一封海上的信'}</h1>${body}${options}<div class="bar">${b?.accept && !returned.has(i) ? btn('试回一封', 'bottleReply') : ''}${b ? btn('放回海边', 'seaList', 'outline') : btn('随手捡一封', 'drift')}${go(lastWorld?.inside ? '回店内' : '回岛上', 'island', 'textlink')}${go('我也想投瓶', 'write', 'textlink')}</div></div></section>`,
+    `<section class="scene shore"><img class="art" src="${coast}" alt="${t('beach.image')}"><div class="shade"></div><div class="shoreCard"><small>${t('beach.notice')}</small><h1>${b ? b.title : t('beach.title')}</h1>${body}${options}<div class="bar">${b?.accept && !returned.has(i) ? btn(t('beach.reply'), 'bottleReply') : ''}${b ? btn(t('beach.return'), 'seaList', 'outline') : btn(t('beach.drift'), 'drift')}${go(lastWorld?.inside ? t('beach.room') : t('beach.island'), 'island', 'textlink')}${go(t('beach.write'), 'write', 'textlink')}</div></div></section>`,
   );
 }
 function respondBottle(preview = false) {
@@ -277,7 +277,11 @@ function intent() {
   render(
     `<section class="wrap focusSheet"><small class="notice">写信投瓶 / 离线模拟，不传给任何人</small><h1 class="heading">想让捡到瓶子的人怎么做？</h1><p>两种瓶签都允许别人读信。区别只在能不能回信。</p><div class="options">${[
       ['read', '只想被听见', '捡到的人只能读。不会收到回信。'],
-      ['wait', '愿收一封回信', '捡到的人可以匿名回一次。到灯塔取信，不交换联系方式，也不保证有人回。'],
+      [
+        'wait',
+        t('beach.invited'),
+        '捡到的人可以匿名回一次。到灯塔取信，不交换联系方式，也不保证有人回。',
+      ],
     ]
       .map(
         ([k, t, d]) =>
@@ -296,7 +300,7 @@ function handleShore(a) {
   if (a === 'tag-read' || a === 'tag-wait') {
     const yes = a === 'tag-wait';
     dialog(
-      yes ? '愿意接收一封回信' : '只读，不收回信',
+      yes ? '愿意接收一封回信' : t('beach.read'),
       yes
         ? '捡瓶人可以读信并回一次。这里仅演示流程，不会真的发送或收到回复。确认后清空正文。'
         : '捡瓶人只读，不能回信。此处仅为模拟，确认后清空正文。',
@@ -309,7 +313,7 @@ function handleShore(a) {
     box.close();
     ui.draft = '';
     render(
-      `<section class="wrap focusSheet"><small class="notice">投瓶演示完成 · 正文已清空，没有发出</small><h1 class="heading">${yes ? '愿收一封回信' : '只想被听见'}</h1><p>${yes ? '捡到这只瓶子的人可以回一封信。去灯塔看看取信的样子，或继续散步。' : '写信到这里就结束了。捡瓶人只能阅读，不会给你回信。'}</p><div class="bar">${yes ? go('去灯塔看示例', 'lighthouse', 'solid') : ''}${go('去捡一只瓶子', 'beach')}${go('回岛上', 'island', 'textlink')}</div></section>`,
+      `<section class="wrap focusSheet"><small class="notice">投瓶演示完成 · 正文已清空，没有发出</small><h1 class="heading">${yes ? t('beach.invited') : '只想被听见'}</h1><p>${yes ? '捡到这只瓶子的人可以回一封信。去灯塔看看取信的样子，或继续散步。' : '写信到这里就结束了。捡瓶人只能阅读，不会给你回信。'}</p><div class="bar">${yes ? go('去灯塔看示例', 'lighthouse', 'solid') : ''}${go('去捡一只瓶子', 'beach')}${go(t('beach.island'), 'island', 'textlink')}</div></section>`,
     );
     return true;
   }
