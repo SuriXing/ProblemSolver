@@ -129,5 +129,34 @@
     "Fnote": "Mis dos mejores amigos salieron sin mí. Vi su foto y temo que me estén reemplazando.",
     "Pnote": "En casa vieron mi nota y pensaron que no me esforcé. Me duele porque lo intenté y no sé cómo explicarlo.",
     "Snote": "Estudié mucho para el examen de mates y me salió mal. Me preocupa no mejorar aunque siga practicando."
+  },
+  "voices": {
+    "F0": "Quizá al ver la foto te preguntaste si aún hay sitio para ti en esa amistad.",
+    "F1": "La foto muestra que salieron, pero no explica por qué no te invitaron.",
+    "F2": "Puedes preguntarle a uno cómo surgió el plan, si te apetece. No tiene que ser hoy.",
+    "P0": "Una mala nota ya duele. Que no vean tu esfuerzo duele más.",
+    "P1": "La nota y el trabajo de preparación se pueden hablar por separado.",
+    "P2": "Podrías elegir un ejercicio que repetiste mucho y hablar cuando ambos quieran escuchar.",
+    "S0": "Es frustrante dedicarle tanto tiempo y no ver avances.",
+    "S1": "Este examen muestra qué te costó ese día, no cómo irá el siguiente.",
+    "S2": "Si tienes energía, elige un error y busca el primer paso que te costó."
+  },
+  "mentor": {
+    "listener": "Quien escucha",
+    "analyst": "Analista",
+    "questioner": "Quien pregunta",
+    "back": "‹ Volver a la tienda",
+    "mock": "Voces simuladas · No leen tu borrador",
+    "intro": "Siéntate y elige una carta ficticia. ¿Cuántas opiniones quieres leer?",
+    "one": "Una voz",
+    "three": "Tres voces",
+    "quiet": "Un rato de calma",
+    "write": "Escribir",
+    "site": "Mentor Table en línea ↗",
+    "rest": "No tienes que decir nada.",
+    "view": "Una mesa junto al mar iluminado por la luna",
+    "window": "Volver a la mesa",
+    "shop": "Entrada de la tienda",
+    "unknown": "No encontré ese tema. Elige una historia; la primera trata de amistad."
   }
 }

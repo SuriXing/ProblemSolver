@@ -129,5 +129,34 @@
     "Fnote": "My two best friends went out without me. I saw their photo and now I’m scared I’m being replaced.",
     "Pnote": "My parent saw my low grade and assumed I didn’t try. I feel hurt because I did, and I don’t know how to explain it.",
     "Snote": "I studied hard for a math test but did poorly. Now I’m worried that even if I keep practicing, I won’t improve."
+  },
+  "voices": {
+    "F0": "Maybe that photo made you wonder if there’s still a place for you in this friendship.",
+    "F1": "A photo shows they went out. It doesn’t tell us why they didn’t invite you.",
+    "F2": "You could ask one of them how the plan came up, if you want. It doesn’t have to be today.",
+    "P0": "A rough grade already hurts. Having your hard work go unnoticed makes it sting more.",
+    "P1": "The score and the work you put in are two things you can talk about separately.",
+    "P2": "Maybe pick a problem you practiced a lot and talk when you’re both ready to listen.",
+    "S0": "It’s discouraging to spend so much time on something and not see progress.",
+    "S1": "This test shows which questions tripped you up that day, not how the next one will go.",
+    "S2": "If you have the energy, choose one mistake and find the first step that felt tricky."
+  },
+  "mentor": {
+    "listener": "Listener",
+    "analyst": "Analyst",
+    "questioner": "Questioner",
+    "back": "‹ Back inside",
+    "mock": "Scripted voices · No draft access",
+    "intro": "Take a seat. Choose a fictional letter. How many views would you like?",
+    "one": "One voice",
+    "three": "Three voices",
+    "quiet": "Sit quietly",
+    "write": "Write a note",
+    "site": "Mentor Table online ↗",
+    "rest": "You don’t have to say a word.",
+    "view": "Moonlight on the sea beside a quiet table",
+    "window": "Return to table",
+    "shop": "Shop entrance",
+    "unknown": "No topic matched. Choose a story; the first example is about friendship."
   }
 }

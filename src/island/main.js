@@ -103,12 +103,12 @@ function folded() {
   $('copy').textContent = ui.draft;
 }
 function round() {
-  render(`<section class="stationSheet"><div class="between">${go(lastWorld?.inside ? '‹ 回到店内' : t('milk.back'), 'island', 'textlink')}<small>模拟 AI · 不读取草稿</small></div>
-    <h1>Mentor Table</h1><p>坐下来，选一封虚构来信。你想听几个角度？</p>
+  render(`<section class="stationSheet"><div class="between">${go(lastWorld?.inside ? t('mentor.back') : t('milk.back'), 'island', 'textlink')}<small>${t('mentor.mock')}</small></div>
+    <h1>Mentor Table</h1><p>${t('mentor.intro')}</p>
     <div class="strip" id="topics">${stories.map((a, i) => btn(t('topics.' + a.id), 'topic' + i, '')).join('')}</div>
     <p id="roundStory" class="scenario"></p>
-    <div class="strip" id="voices">${['听一位', '听三位'].map((n, i) => btn(n, 'voice' + i, '')).join('')}</div>
-    <div id="responses" aria-live="polite"></div><div class="bar">${go('安静坐一会儿', 'quiet')}${go('去写信', 'write', 'textlink')}${btn('打开 Mentor Table 原站 ↗', 'mentorSite', 'textlink')}</div></section>`);
+    <div class="strip" id="voices">${[t('mentor.one'), t('mentor.three')].map((n, i) => btn(n, 'voice' + i, '')).join('')}</div>
+    <div id="responses" aria-live="polite"></div><div class="bar">${go(t('mentor.quiet'), 'quiet')}${go(t('mentor.write'), 'write', 'textlink')}${btn(t('mentor.site'), 'mentorSite', 'textlink')}</div></section>`);
   updateTable();
 }
 function updateTable() {
@@ -119,9 +119,9 @@ function updateTable() {
     Array.from($(parent).children).forEach((b, i) => b.setAttribute('aria-pressed', i === active));
   const story = stories[ui.roundTopic];
   $('roundStory').textContent = t('topics.' + story.id + 'note');
-  $('responses').innerHTML = story.table
+  $('responses').innerHTML = ['listener', 'analyst', 'questioner']
     .slice(0, ui.voice ? 3 : 1)
-    .map((t, j) => `<p><small>${['倾听者', '分析者', '提问者'][j]} / 模拟 AI</small><br>${t}</p>`)
+    .map((key, j) => `<p><small>${t('mentor.' + key)}</small><br>${t('voices.' + story.id + j)}</p>`)
     .join('');
 }
 
@@ -361,7 +361,7 @@ function handleShore(a) {
     if (match >= 0) {
       ui.roundTopic = match;
       updateTable();
-    } else $('roundStory').textContent = '没有匹配到主题。请任选一个虚构情境；下方默认展示友情示例。';
+    } else $('roundStory').textContent = t('mentor.unknown');
     return true;
   }
   return false;
@@ -495,7 +495,7 @@ function visit(next, updateURL = true) {
   } else if (next === 'round') round();
   else if (next === 'quiet')
     render(
-      `<section class="scene scene--table rest"><img class="art" alt="窗边安静的木桌，窗外海面映着月光" src="${table}"><div class="shade"></div><div class="sceneText"><h1>可以什么都不说。</h1><div class="bar">${go('回到窗边', 'table')}${go('回店门口', 'shop', 'textlink')}</div></div></section>`,
+      `<section class="scene scene--table rest"><img class="art" alt="${t('mentor.view')}" src="${table}"><div class="shade"></div><div class="sceneText"><h1>${t('mentor.rest')}</h1><div class="bar">${go(t('mentor.window'), 'table')}${go(t('mentor.shop'), 'shop', 'textlink')}</div></div></section>`,
     );
   else choose();
 }
