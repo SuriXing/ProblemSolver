@@ -102,5 +102,21 @@
     "external": "Mentor Table is a separate online service. Your draft and scores stay here.",
     "stay": "Stay here",
     "open": "Open Mentor Table ↗"
+  },
+  "milk": {
+    "back": "‹ Island",
+    "label": "Milk box · Local draft",
+    "title": "A note for the shop",
+    "hint": "What would you leave here tonight? You can write just for yourself.",
+    "body": "Letter text",
+    "placeholder": "Dear shopkeeper,",
+    "privacy": "Practice only. Your text clears on exit. No personal details.",
+    "fold": "Fold and label",
+    "clear": "Clear",
+    "cleared": "Letter cleared.",
+    "empty": "Write a line first or return to the island.",
+    "name": "Three Letters, One Worry",
+    "notice": "Choose a fictional note. Your draft is never used. The study letters are in English.",
+    "start": "Try blind ratings"
   }
 }

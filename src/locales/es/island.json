@@ -102,5 +102,21 @@
     "external": "Mentor Table es otro servicio en línea. No compartimos tus borradores ni puntuaciones.",
     "stay": "Quedarme",
     "open": "Abrir Mentor Table ↗"
+  },
+  "milk": {
+    "back": "‹ Isla",
+    "label": "Buzón de leche · Borrador",
+    "title": "Una nota para la tienda",
+    "hint": "¿Qué dejarías aquí esta noche? Puedes escribir solo para ti.",
+    "body": "Texto de la carta",
+    "placeholder": "Hola, ¿qué tal?",
+    "privacy": "Solo para practicar. Evita datos personales. El texto se borra al salir.",
+    "fold": "Doblar y etiquetar",
+    "clear": "Borrar",
+    "cleared": "Carta borrada.",
+    "empty": "Escribe algo o vuelve a la isla.",
+    "name": "Tres cartas, una preocupación",
+    "notice": "Elige una nota ficticia. No usamos tu borrador. Las cartas están en inglés.",
+    "start": "Evaluar a ciegas"
   }
 }

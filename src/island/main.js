@@ -103,7 +103,7 @@ function folded() {
   $('copy').textContent = ui.draft;
 }
 function round() {
-  render(`<section class="stationSheet"><div class="between">${go(lastWorld?.inside ? '‹ 回到店内' : '‹ 回到岛上', 'island', 'textlink')}<small>模拟 AI · 不读取草稿</small></div>
+  render(`<section class="stationSheet"><div class="between">${go(lastWorld?.inside ? '‹ 回到店内' : t('milk.back'), 'island', 'textlink')}<small>模拟 AI · 不读取草稿</small></div>
     <h1>Mentor Table</h1><p>坐下来，选一封虚构来信。你想听几个角度？</p>
     <div class="strip" id="topics">${stories.map((a, i) => btn(a.name, 'topic' + i, '')).join('')}</div>
     <p id="roundStory" lang="en" class="scenario"></p>
@@ -151,16 +151,16 @@ function setupStation(next) {
     });
 }
 function milkbox() {
-  render(`<section class="stationSheet"><div class="between">${go('‹ 回到岛上', 'island', 'textlink')}<small>牛奶箱 · 本机草稿</small></div>
- <h1>写给夜信杂货铺</h1><p>今晚想留下什么？可以只写给自己。</p>
- <label for="milkNote" class="srOnly">信纸正文</label><textarea spellcheck="false" autocomplete="off" id="milkNote" rows="5" maxlength="600" placeholder="亲爱的店主，"></textarea>
- <small>离线试写，离开即清空。请勿写真实隐私。</small>
- <div class="bar">${btn('折好，选择瓶签', 'sealMilk')}${btn('清空信纸', 'cleanMilk', 'textlink')}</div><p id="milkHint" role="status"></p>
- <div class="labDoor"><strong>三封回信，一份烦恼</strong><p>另选一道虚构题，不会使用上面的文字。</p>${go('打开牛奶箱盲评', 'choose', 'outline')}</div></section>`);
+  render(`<section class="stationSheet"><div class="between">${go(t('milk.back'), 'island', 'textlink')}<small>${t('milk.label')}</small></div>
+ <h1>${t('milk.title')}</h1><p>${t('milk.hint')}</p>
+ <label for="milkNote" class="srOnly">${t('milk.body')}</label><textarea spellcheck="false" autocomplete="off" id="milkNote" rows="5" maxlength="600" placeholder="${t('milk.placeholder')}"></textarea>
+ <small>${t('milk.privacy')}</small>
+ <div class="bar">${btn(t('milk.fold'), 'sealMilk')}${btn(t('milk.clear'), 'cleanMilk', 'textlink')}</div><p id="milkHint" role="status"></p>
+ <div class="labDoor"><strong>${t('milk.name')}</strong><p>${t('milk.notice')}</p>${go(t('milk.start'), 'choose', 'outline')}</div></section>`);
 }
 function readingLight() {
   render(
-    `<section class="stationSheet"><div class="between">${go('‹ 回到岛上', 'island', 'textlink')}<small>灯塔信箱 · 模拟体验</small></div><h1>灯亮着，慢慢等。</h1><p>选择「愿收一封回信」后，可以在这里取信。这里不连接真人。</p><div class="beacon"><div class="strip">${btn('等信', 'empty', '')}${btn('拆开示例信', 'received', '')}</div><div class="paper" id="beaconState" aria-live="polite"></div></div><div class="bar">${go('去海边看海', 'lookout')}${go('去拾瓶', 'beach', 'textlink')}</div></section>`,
+    `<section class="stationSheet"><div class="between">${go(t('milk.back'), 'island', 'textlink')}<small>灯塔信箱 · 模拟体验</small></div><h1>灯亮着，慢慢等。</h1><p>选择「愿收一封回信」后，可以在这里取信。这里不连接真人。</p><div class="beacon"><div class="strip">${btn('等信', 'empty', '')}${btn('拆开示例信', 'received', '')}</div><div class="paper" id="beaconState" aria-live="polite"></div></div><div class="bar">${go('去海边看海', 'lookout')}${go('去拾瓶', 'beach', 'textlink')}</div></section>`,
   );
   beacon(false);
 }
@@ -533,12 +533,12 @@ document.addEventListener('click', (e) => {
   }
   if (a === 'cleanMilk') {
     $('milkNote').value = '';
-    $('milkHint').textContent = '信纸已清空。';
+    $('milkHint').textContent = t('milk.cleared');
     return;
   }
   if (a === 'sealMilk') {
     if (!$('milkNote').value.trim()) {
-      $('milkHint').textContent = '先写一句，或直接离开。';
+      $('milkHint').textContent = t('milk.empty');
       $('milkNote').focus();
       return;
     }
