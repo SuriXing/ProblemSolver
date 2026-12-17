@@ -118,5 +118,16 @@
     "name": "Tres cartas, una preocupación",
     "notice": "Elige una nota ficticia. No usamos tu borrador. Las cartas están en inglés.",
     "start": "Evaluar a ciegas"
+  },
+  "topics": {
+    "F": "Amistad",
+    "P": "Familia",
+    "S": "Estudios",
+    "Ftitle": "Una foto sin mí",
+    "Ptitle": "El esfuerzo que no se ve",
+    "Stitle": "El examen de mates",
+    "Fnote": "Mis dos mejores amigos salieron sin mí. Vi su foto y temo que me estén reemplazando.",
+    "Pnote": "En casa vieron mi nota y pensaron que no me esforcé. Me duele porque lo intenté y no sé cómo explicarlo.",
+    "Snote": "Estudié mucho para el examen de mates y me salió mal. Me preocupa no mejorar aunque siga practicando."
   }
 }

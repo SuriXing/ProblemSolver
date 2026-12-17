@@ -105,8 +105,8 @@ function folded() {
 function round() {
   render(`<section class="stationSheet"><div class="between">${go(lastWorld?.inside ? '‹ 回到店内' : t('milk.back'), 'island', 'textlink')}<small>模拟 AI · 不读取草稿</small></div>
     <h1>Mentor Table</h1><p>坐下来，选一封虚构来信。你想听几个角度？</p>
-    <div class="strip" id="topics">${stories.map((a, i) => btn(a.name, 'topic' + i, '')).join('')}</div>
-    <p id="roundStory" lang="en" class="scenario"></p>
+    <div class="strip" id="topics">${stories.map((a, i) => btn(t('topics.' + a.id), 'topic' + i, '')).join('')}</div>
+    <p id="roundStory" class="scenario"></p>
     <div class="strip" id="voices">${['听一位', '听三位'].map((n, i) => btn(n, 'voice' + i, '')).join('')}</div>
     <div id="responses" aria-live="polite"></div><div class="bar">${go('安静坐一会儿', 'quiet')}${go('去写信', 'write', 'textlink')}${btn('打开 Mentor Table 原站 ↗', 'mentorSite', 'textlink')}</div></section>`);
   updateTable();
@@ -118,7 +118,7 @@ function updateTable() {
   ])
     Array.from($(parent).children).forEach((b, i) => b.setAttribute('aria-pressed', i === active));
   const story = stories[ui.roundTopic];
-  $('roundStory').textContent = story.text;
+  $('roundStory').textContent = t('topics.' + story.id + 'note');
   $('responses').innerHTML = story.table
     .slice(0, ui.voice ? 3 : 1)
     .map((t, j) => `<p><small>${['倾听者', '分析者', '提问者'][j]} / 模拟 AI</small><br>${t}</p>`)
@@ -372,7 +372,7 @@ function choose() {
   render(`<section class="wrap"><div class="between">${go('‹ 返回后巷', 'milkbox', 'textlink')}<span class="notice">${rehearsal}</span></div><h1 class="heading" lang="en">Three Letters, One Worry</h1>
  <p>选一个容易代入的情境，不必说原因。读三封信，每封按五项打分。可跳过或退出，锁分后再揭晓。</p>
  <p class="fine">同龄人、单个助手、三角色综合各有一种模拟风格。没有真人作者，也不实时调用 AI。每个情境在本页内独立轮换六种顺序；刷新重置。</p>
- <div class="options">${stories.map((t, i) => `<button class="option" data-action="story${i}"><strong>${t.name} / ${t.subtitle}</strong><span lang="en">${t.text}</span></button>`).join('')}</div></section>`);
+ <div class="options">${stories.map((story, i) => `<button class="option" data-action="story${i}"><strong>${t('topics.' + story.id)} / ${t('topics.' + story.id + 'title')}</strong><span lang="en">${story.text}</span></button>`).join('')}</div></section>`);
 }
 function start(topic) {
   ui.exercise = { topic, order: nextOrder(topic), scores: [[], [], []], index: 0, phase: 'reading' };
@@ -602,7 +602,7 @@ document.addEventListener('click', (e) => {
   }
 });
 function fill() {
-  $('draft').value = stories[0].text;
+  $('draft').value = t('topics.Fnote');
   $('draft').oninput();
   $('draft').focus();
 }

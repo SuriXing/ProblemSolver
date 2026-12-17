@@ -118,5 +118,16 @@
     "name": "Three Letters, One Worry",
     "notice": "Choose a fictional note. Your draft is never used. The study letters are in English.",
     "start": "Try blind ratings"
+  },
+  "topics": {
+    "F": "Friends",
+    "P": "Family",
+    "S": "School",
+    "Ftitle": "A photo without me",
+    "Ptitle": "The work behind a grade",
+    "Stitle": "The math test",
+    "Fnote": "My two best friends went out without me. I saw their photo and now I’m scared I’m being replaced.",
+    "Pnote": "My parent saw my low grade and assumed I didn’t try. I feel hurt because I did, and I don’t know how to explain it.",
+    "Snote": "I studied hard for a math test but did poorly. Now I’m worried that even if I keep practicing, I won’t improve."
   }
 }

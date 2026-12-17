@@ -3,8 +3,6 @@
 const stories = [
   {
     id: 'F',
-    name: '友情',
-    subtitle: '那张没有我的合照',
     text: 'My two best friends went out without me. I saw their photo and now I’m scared I’m being replaced.',
     table: [
       '一张照片让你担心的，可能是自己在这段友谊里还有没有位置。',
@@ -19,8 +17,6 @@ const stories = [
   },
   {
     id: 'P',
-    name: '亲子',
-    subtitle: '分数背后的努力',
     text: 'My parent saw my low grade and assumed I didn’t try. I feel hurt because I did, and I don’t know how to explain it.',
     table: [
       '考得不理想已经很难受，努力还没有被看到，就更委屈了。',
@@ -35,8 +31,6 @@ const stories = [
   },
   {
     id: 'S',
-    name: '学业',
-    subtitle: '那场数学考试',
     text: 'I studied hard for a math test but did poorly. Now I’m worried that even if I keep practicing, I won’t improve.',
     table: [
       '投入了那么多时间，还是看不到进步，确实会让人泄气。',
