@@ -46,5 +46,13 @@
     "roomTitle": "Cartas a la luz de la lámpara",
     "inside": "Dentro de AnonCafe",
     "back": "De vuelta a la costa"
+  },
+  "guide": {
+    "title": "Una simulación local",
+    "controls": "Toca un lugar o usa las flechas para andar, E para entrar y Esc para volver. La evaluación no tiene sonido.",
+    "stations": "Busca botellas, mira el correo del faro o descansa frente al mar. En el buzón puedes escribir o probar la evaluación a ciegas.",
+    "privacy": "Solo ejemplos ficticios. No hay mensajes reales, IA en vivo, recogida de datos ni asesoría. Evita los datos personales.",
+    "retention": "Solo se guarda tu idioma. Al salir se borran textos y notas. Los CSV que descargues quedan en tu dispositivo.",
+    "ok": "Entendido"
   }
 }

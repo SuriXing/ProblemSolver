@@ -46,5 +46,13 @@
     "roomTitle": "Letters by lamplight",
     "inside": "Inside AnonCafe",
     "back": "Back to the shore"
+  },
+  "guide": {
+    "title": "A local simulation",
+    "controls": "Tap a place or use arrows to walk, E to interact and Esc to return. Ratings are silent.",
+    "stations": "Find bottles on the beach, check the lighthouse, or sit by the sea. At the milk box, write or try a blind rating.",
+    "privacy": "Fictional examples only. No real messages, live AI, research collection or counseling. Avoid private details.",
+    "retention": "Only your language preference is saved. Drafts and scores clear on exit. CSV files you download stay on your device.",
+    "ok": "Got it"
   }
 }

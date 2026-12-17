@@ -56,11 +56,8 @@ function dialog(title, content, actions) {
   box.showModal();
 }
 function info() {
-  dialog(
-    '一间离线的小店',
-    '在夜信岛上轻点地标，或用方向键行走、E 互动。进入杂货铺后可以在室内走动，按 Esc 或选出口离开。声音可随时关闭；盲评期间始终静音。<br><br>这里的故事、回信和圆桌台词都是预写的虚构样例。没有真人通信、实时 AI 或研究采集，也不是心理咨询。请不要填写真实隐私。<br><br>草稿和评分仅在本页暂存。离开流程清空；主动下载的演练分数留在设备上。写信是把信放入瓶中，拾瓶是读别人留下的信。只有标明愿收回信的瓶子可以试回一次，灯塔预览回信，牛奶箱可以写信，也可另外进入独立的研究演练。海边长椅可以坐下看海。经典咖啡馆是独立的 2D 版本。',
-    btn('我知道了', 'dismiss'),
-  );
+  const paragraphs = ['controls', 'stations', 'privacy', 'retention'].map((k) => t('guide.' + k));
+  dialog(t('guide.title'), paragraphs.join('<br><br>'), btn(t('guide.ok'), 'dismiss'));
 }
 function street() {
   const actions =
