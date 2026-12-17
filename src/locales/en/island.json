@@ -170,5 +170,13 @@
     "return": "Back to the island",
     "sample": "Sample reply: I remember you loved that walk after school. I hope next time you can walk together without rehearsing what to say.",
     "empty": "Waiting preview. No reply doesn’t mean your story doesn’t matter. You can leave whenever you like."
+  },
+  "bottles": {
+    "Ftitle": "Beyond the photo",
+    "Ptitle": "The unseen draft",
+    "Stitle": "One last page",
+    "F": "I zoomed in three times to see if their faces could tell me I didn’t belong. I put my phone down and realized I just missed the three of us walking home.",
+    "P": "Dad looked at my grade and said I hadn’t tried. I smoothed out three crumpled pages of notes. I didn’t want to argue. I just wanted him to know how much I wanted to do well.",
+    "S": "I missed the same problem again. I thought I’d wasted the week. Then I found my first draft. I couldn’t even start back then. Today I know which step to ask about."
   }
 }

@@ -200,37 +200,41 @@ async function showIsland() {
   }
   mount.innerHTML = `<div class="fallbackIsland"><div><h1>${t('shell.island')}</h1><p>${t('map.missing')}</p><div class="bar">${['shop', 'round', 'lookout', 'milkbox', 'beach', 'lighthouse', 'write'].map((id) => go(t('map.' + id), id)).join('')}</div></div></div>`;
 }
-const bottles = [
+const bottleTopics = [
   {
     accept: true,
-    title: '一张合照之外',
-    tag: '友情',
-    body: '我把合照放大了三次，想从她们的表情里找出我是不是多余的。后来我收起手机，才想明白：我其实是想念我们三个一起走回家的那段路。',
+    id: 'F',
     words: /朋友|友谊|合照|落单|疏远|孤独|忽略|friend|photo|left out|replace|lonely|invite/i,
   },
   {
     accept: false,
-    title: '没被看见的草稿',
-    tag: '亲子',
-    body: '爸爸只看了一眼分数，就说我没有用心。我把揉皱的三页草稿慢慢抹平。那晚我没想和他争论，只想告诉他，我也很想考好。',
+    id: 'P',
     words: /妈妈|爸爸|家长|家里|父母|误解|亲子|parent|mom|dad|mother|father|family/i,
   },
   {
     accept: true,
-    title: '练习本最后一页',
-    tag: '学业',
-    body: '我又做错了同一道题。我本来以为这周白练了。翻到第一天的草稿，才发现那天连第一步都写不出来。今天的我，至少知道要问哪一步了。',
+    id: 'S',
     words: /考试|学业|成绩|分数|努力|学习|数学|作业|test|grade|study|math|exam|school|homework/i,
   },
 ];
+function readBottle(i) {
+  const item = bottleTopics[i];
+  if (!item) return null;
+  return {
+    accept: item.accept,
+    tag: t('topics.' + item.id),
+    title: t('bottles.' + item.id + 'title'),
+    body: t('bottles.' + item.id),
+  };
+}
 function themeOf(txt) {
-  return [1, 0, 2].find((i) => bottles[i].words.test(txt)) ?? -1;
+  return [1, 0, 2].find((i) => bottleTopics[i].words.test(txt)) ?? -1;
 }
 const returned = new Set(); // Only simulated bottle IDs for this visit; never store the text.
 const bottleLabel = (i) =>
-  !bottles[i].accept ? '只读，不收回信' : returned.has(i) ? '已试回，旅程结束' : '愿收一封回信';
+  !bottleTopics[i].accept ? '只读，不收回信' : returned.has(i) ? '已试回，旅程结束' : '愿收一封回信';
 function beach(i = -1) {
-  const b = bottles[i];
+  const b = readBottle(i);
   ui.bottle = i;
   ui.replyDraft = '';
   const intro = '写信的人把信装进漂流瓶，你在这里捡起它。瓶签写着对方是否愿意收一封回信。';
@@ -239,14 +243,20 @@ function beach(i = -1) {
     : `<p>${intro}</p>`;
   const options = b
     ? ''
-    : `<div class="seaList">${bottles.map((v, j) => `<button data-action="bottle${j}"><strong>${v.tag} · ${v.title}</strong><small>${bottleLabel(j)}</small></button>`).join('')}</div>`;
+    : `<div class="seaList">${bottleTopics
+        .map((_, j) => readBottle(j))
+        .map(
+          (v, j) =>
+            `<button data-action="bottle${j}"><strong>${v.tag} · ${v.title}</strong><small>${bottleLabel(j)}</small></button>`,
+        )
+        .join('')}</div>`;
   render(
     `<section class="scene shore"><img class="art" src="${coast}" alt="码头边装着信的玻璃瓶"><div class="shade"></div><div class="shoreCard"><small>海滩拾瓶 / 虚构信件 · 不会真的寄出</small><h1>${b ? b.title : '读一封海上的信'}</h1>${body}${options}<div class="bar">${b?.accept && !returned.has(i) ? btn('试回一封', 'bottleReply') : ''}${b ? btn('放回海边', 'seaList', 'outline') : btn('随手捡一封', 'drift')}${go(lastWorld?.inside ? '回店内' : '回岛上', 'island', 'textlink')}${go('我也想投瓶', 'write', 'textlink')}</div></div></section>`,
   );
 }
 function respondBottle(preview = false) {
   const i = ui.bottle,
-    b = bottles[i];
+    b = readBottle(i);
   if (!b?.accept || returned.has(i)) return;
   render(
     `<section class="wrap focusSheet"><small class="notice">${b.tag} · 愿收一封回信 / 离线演练</small><h1 class="heading">${preview ? '把回信放回原瓶？' : '回给这封信的作者'}</h1><div class="paper"><small>${b.title}</small><p>${b.body}</p></div><p class="answerHint">${preview ? '模拟回信后会清空文字，不能继续聊天。' : '只用虚构内容，不留姓名或联系方式。对方没有义务再回信。'}</p>${preview ? '<div class="paper folded" id="replyCopy"></div>' : '<label for="replyText">你的回信（只在此页面预览）</label><textarea id="replyText" maxlength="500" autocomplete="off" placeholder="读到你写的那句话时……"></textarea>'}<div class="bar">${preview ? btn('模拟送回原瓶', 'bottleSend') + btn(t('desk.edit'), 'bottleReply', 'outline') : btn('预览回信', 'bottlePreview')}${btn('清空并返回', 'bottleCancel', 'textlink')}</div><p class="notice" id="replyWarning" role="status"></p></section>`,
@@ -325,7 +335,7 @@ function handleShore(a) {
     return true;
   }
   if (a === 'bottleSend') {
-    if (!bottles[ui.bottle]?.accept || returned.has(ui.bottle) || !ui.replyDraft) return true;
+    if (!bottleTopics[ui.bottle]?.accept || returned.has(ui.bottle) || !ui.replyDraft) return true;
     returned.add(ui.bottle);
     ui.replyDraft = '';
     render(

@@ -170,5 +170,13 @@
     "return": "Volver a la isla",
     "sample": "Ejemplo: Recuerdo cuánto te gustaba ese paseo al salir de clase. Ojalá la próxima vez puedan caminar juntos sin ensayar qué decir.",
     "empty": "Ejemplo de espera. No recibir respuesta no significa que tu historia no importe. Puedes irte cuando quieras."
+  },
+  "bottles": {
+    "Ftitle": "Más allá de la foto",
+    "Ptitle": "El borrador que nadie vio",
+    "Stitle": "La última página",
+    "F": "Amplié la foto tres veces buscando en sus caras si yo sobraba. Al dejar el móvil entendí que echaba de menos volver a casa los tres juntos.",
+    "P": "Papá vio la nota y dijo que no me había esforzado. Alisé tres hojas arrugadas. No quería discutir. Solo quería que supiera cuánto deseaba hacerlo bien.",
+    "S": "Volví a fallar el mismo ejercicio. Creí haber perdido la semana. Vi que el primer día ni siquiera sabía empezar. Ahora sé por qué paso preguntar."
   }
 }
