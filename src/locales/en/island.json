@@ -20,5 +20,18 @@
     "why": "Sound stays off during the blind ratings.",
     "disable": "Turn off ambience and sounds",
     "activate": "Turn on ambience and sounds"
+  },
+  "map": {
+    "shop": "Shop",
+    "milkbox": "Milk box",
+    "beach": "Bottles",
+    "lighthouse": "Lighthouse",
+    "lookout": "Seaside",
+    "write": "Write",
+    "round": "Mentor Table",
+    "exit": "Exit",
+    "aria": "Move with the arrow keys and press E to enter, or choose a place.",
+    "missing": "3D is unavailable. Choose a destination instead.",
+    "region": "Midnight Island. Pick a place or walk to it."
   }
 }

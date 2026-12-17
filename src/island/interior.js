@@ -581,10 +581,10 @@ export function createInterior(T, scene) {
   const halo = glow(fly, 0, 0, 0, 1.31, '#ffb32b', 0.83);
   const wing = [-1, 1].map((k) => ball(fly, '!#fff1bd', 0.102 * k, 0.087, 0, 0.065, 0.121, 0.024));
   const hotspots = [
-    { id: 'write', label: '柜台写信', x: -1.7, z: -0.99, h: 2.24 },
-    { id: 'round', label: 'Mentor Table', x: 2.18, z: 1.733, h: 2.13 },
-    { id: 'beach', label: '拾取漂流瓶', x: -3.48, z: 2.215, h: 1.57 },
-    { id: 'exit', label: '推门出店', x: 0, z: 3.25, h: 1.03 },
+    { id: 'write', x: -1.7, z: -0.99, h: 2.24 },
+    { id: 'round', x: 2.18, z: 1.733, h: 2.13 },
+    { id: 'beach', x: -3.48, z: 2.215, h: 1.57 },
+    { id: 'exit', x: 0, z: 3.25, h: 1.03 },
   ];
   function canWalk(x, z) {
     if (x < -5.08 || x > 5.57 || z > 3.62 || z < -3.5 || z < (x - 1) * 0.48 - 3.32) return false;

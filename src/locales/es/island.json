@@ -20,5 +20,18 @@
     "why": "Se silencia el audio durante la evaluación a ciegas.",
     "disable": "Desactivar el audio",
     "activate": "Activar el audio"
+  },
+  "map": {
+    "shop": "Tienda",
+    "milkbox": "Buzón",
+    "beach": "Botellas",
+    "lighthouse": "Faro",
+    "lookout": "Mirador",
+    "write": "Escribir",
+    "round": "Mentor Table",
+    "exit": "Salir",
+    "aria": "Usa las flechas y pulsa E para entrar o elige un lugar.",
+    "missing": "No se puede mostrar la isla en 3D. Elige un destino.",
+    "region": "Elige un lugar de la isla o acércate a pie."
   }
 }

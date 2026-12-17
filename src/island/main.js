@@ -181,7 +181,7 @@ function unmountWorld() {
   disposeWorld = null;
 }
 async function showIsland() {
-  render('<section id="islandMount" aria-label="夜信岛，选择目的地或走近建筑"></section>');
+  render(`<section id="islandMount" aria-label="${t('map.region')}"></section>`);
   const mount = $('islandMount');
   try {
     const { mountIsland } = await import('./world.js');
@@ -201,7 +201,7 @@ async function showIsland() {
     if (!mount.isConnected) return;
     mount.replaceChildren();
   }
-  mount.innerHTML = `<div class="fallbackIsland"><div><h1>夜信岛</h1><p>立体场景暂不可用，仍可以直接前往各个地点。</p><div class="bar">${go('夜信杂货铺', 'shop')}${go('Mentor Table', 'round') + go('看海', 'lookout')}${go('牛奶箱', 'milkbox')}${go('漂流瓶海滩', 'beach')}${go('灯塔', 'lighthouse')}</div></div></div>`;
+  mount.innerHTML = `<div class="fallbackIsland"><div><h1>${t('shell.island')}</h1><p>${t('map.missing')}</p><div class="bar">${['shop', 'round', 'lookout', 'milkbox', 'beach', 'lighthouse', 'write'].map((id) => go(t('map.' + id), id)).join('')}</div></div></div>`;
 }
 const bottles = [
   {

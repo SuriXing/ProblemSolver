@@ -1,12 +1,13 @@
+import { locale, t as tr } from './locale.js';
 import * as T from 'three';
 import { createInterior } from './interior.js';
 // All distances in island metres, +z faces the dock. No network assets.
 const outside = [
-  ['shop', '杂货铺 · 写信与圆桌', 3.15, 0.62, 2.55, 6.5, -2.9],
-  ['milkbox', '牛奶箱 · 写信 / 盲评', 7.16, -0.87, 6.51, 2.05, -1.85],
-  ['beach', '拾漂流瓶', -6.5, 4.25, -6.65, 1.58, 4.84],
-  ['lighthouse', '灯塔 · 取信', -8.85, -0.72, -9.6, 6.7, -2.65],
-  ['lookout', '看海', 5, 4.37, 4.94, 1.2, 5.12],
+  ['shop', 3.15, 0.62, 2.55, 6.5, -2.9],
+  ['milkbox', 7.16, -0.87, 6.51, 2.05, -1.85],
+  ['beach', -6.5, 4.25, -6.65, 1.58, 4.84],
+  ['lighthouse', -8.85, -0.72, -9.6, 6.7, -2.65],
+  ['lookout', 5, 4.37, 4.94, 1.2, 5.12],
 ];
 const PI = Math.PI,
   { sin, cos, hypot } = Math,
@@ -16,16 +17,17 @@ export function mountIsland(container, onEnter, resume = null) {
   root.className = 'ni-world';
   root.tabIndex = 0;
   root.setAttribute('role', 'region');
-  root.setAttribute('aria-label', '夜信岛。方向键移动，按 E 进入。可直接选择地点。');
+  root.setAttribute('aria-label', tr('map.aria'));
   container.append(root);
   const controller = new AbortController(),
     listen = (el, n, fn, opts = {}) =>
       el.addEventListener(n, fn, { ...opts, signal: controller.signal });
-  let places = outside,
+  let places = outside.map(([id, ...position]) => [id, tr('map.' + id), ...position]),
     inside = false,
     room = null,
     indoor = null,
     transition = null;
+  const exterior = places;
   const sound = (name) => window.CafeSound?.play(name);
   let disposed = false,
     renderer,
@@ -44,6 +46,20 @@ export function mountIsland(container, onEnter, resume = null) {
     listen(b, 'click', fn);
     return b;
   };
+  function relabel() {
+    root.setAttribute('aria-label', tr('map.aria'));
+    for (const place of [...exterior, ...places]) place[1] = tr('map.' + place[0]);
+    for (const b of root.querySelectorAll('[data-island-place]'))
+      b.textContent = tr('map.' + b.dataset.islandPlace);
+    const message = root.querySelector('.ni-list p');
+    if (message) {
+      message.textContent = tr('map.missing');
+      return;
+    }
+    lastStatus = '';
+    status();
+  }
+  locale.on('languageChanged', relabel);
   function release() {
     room?.dispose();
     room = null;
@@ -59,6 +75,7 @@ export function mountIsland(container, onEnter, resume = null) {
   function destroy() {
     if (disposed) return;
     disposed = true;
+    locale.off('languageChanged', relabel);
     controller.abort();
     release();
     renderer?.forceContextLoss();
@@ -73,12 +90,14 @@ export function mountIsland(container, onEnter, resume = null) {
     root.replaceChildren();
     const list = document.createElement('div');
     list.className = 'ni-list';
-    list.innerHTML = '<p>当前设备无法显示 3D 海岛。请选择想去的地方。</p>';
+    const message = document.createElement('p');
+    message.textContent = tr('map.missing');
+    list.append(message);
     root.append(list);
-    for (const [id, name] of [...outside, ['round', 'Mentor Table'], ['write', '柜台写信']]) {
+    for (const [id] of [...outside, ['round'], ['write']]) {
       const b = document.createElement('button');
       b.type = 'button';
-      b.textContent = name;
+      b.textContent = tr('map.' + id);
       b.dataset.islandPlace = id;
       b.onclick = () => onEnter(id);
       list.append(b);
@@ -1040,8 +1059,8 @@ export function mountIsland(container, onEnter, resume = null) {
       room = createInterior(T, indoor);
     }
     places = inside
-      ? room.hotspots.map(({ id, label, x, z, h }) => [id, label, x, z, x, h, z])
-      : outside;
+      ? room.hotspots.map(({ id, x, z, h }) => [id, tr('map.' + id), x, z, x, h, z])
+      : exterior;
     const dest = inside ? indoor : scene;
     dest.add(player, sprite, trailFX, ring, aura, ...footprints);
     for (let foot of footprints) foot.material.opacity = 0;
