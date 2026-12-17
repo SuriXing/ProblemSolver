@@ -61,21 +61,21 @@ function info() {
 }
 function street() {
   const actions =
-    go('走进小岛', 'island', 'solid') +
-    go('写信投瓶', 'write') +
-    go('海滩拾瓶', 'beach') +
+    go(t('shop.enter'), 'island', 'solid') +
+    go(t('shop.write'), 'write') +
+    go(t('shop.beach'), 'beach') +
     go('Mentor Table', 'round', 'textlink') +
-    go('看海', 'lookout', 'textlink') +
-    go('牛奶箱盲评', 'milkbox', 'textlink');
+    go(t('map.lookout'), 'lookout', 'textlink') +
+    go(t('shop.study'), 'milkbox', 'textlink');
   const links = [
-    ['shop', '店门口', '午夜投信'],
-    ['table', 'Mentor Table', '窗边圆桌'],
-    ['milkbox', '研究演练', '清晨回信'],
+    ['shop', t('shop.entrance'), t('shop.midnight')],
+    ['table', 'Mentor Table', t('shop.table')],
+    ['milkbox', t('shop.lab'), t('shop.morning')],
   ];
-  render(`<section class="scene scene--shop"><img class="art" src="${shop}" alt="海边旧店亮着灯，身穿黄色雨衣的孩子站在红色投信口前。"><div class="shade"></div>
- <div class="sceneText"><p class="kicker">Letters after midnight</p><h1>夜信杂货铺</h1><p>写信装进漂流瓶，或去海滩读一封。是否接收回信，由写信人决定。</p><div class="coverActions">${actions}</div></div>
+  render(`<section class="scene scene--shop"><img class="art" src="${shop}" alt="${t('shop.image')}"><div class="shade"></div>
+ <div class="sceneText"><p class="kicker">${t('shop.kicker')}</p><h1>${t('shell.title')}</h1><p>${t('shop.intro')}</p><div class="coverActions">${actions}</div></div>
  <div class="stageFoot">${links.map(([id, place, label]) => `<button data-page="${id}" class="sceneLink" ${id === 'shop' ? 'aria-current="page"' : ''}><img src="${images[id]}" alt=""><span><small>${place}</small>${label}</span></button>`).join('')}
- <div class="fine">本地模拟 · 不连真人 <br>草稿不上传 · 评分可自选导出</div></div></section>`);
+ <div class="fine">${t('shop.local')}<br>${t('shop.private')}</div></div></section>`);
 }
 function writing() {
   render(`<section class="wrap"><div class="between">${go('‹ 返回', '' + ui.returnTo, 'textlink')}<span class="notice">本地草稿 · 不保存、不发送</span></div><h1 class="heading">写一封漂流瓶来信</h1>
@@ -166,7 +166,7 @@ function readingLight() {
 }
 function lookout() {
   render(
-    `<section class="lookoutControls"><h1>看海</h1>${go('起身回岛', 'island', 'outline')}</section>`,
+    `<section class="lookoutControls"><h1>${t('map.lookout')}</h1>${go('起身回岛', 'island', 'outline')}</section>`,
   );
 }
 let disposeWorld,

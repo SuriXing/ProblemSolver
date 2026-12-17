@@ -54,5 +54,21 @@
     "privacy": "Solo ejemplos ficticios. No hay mensajes reales, IA en vivo, recogida de datos ni asesoría. Evita los datos personales.",
     "retention": "Solo se guarda tu idioma. Al salir se borran textos y notas. Los CSV que descargues quedan en tu dispositivo.",
     "ok": "Entendido"
+  },
+  "shop": {
+    "enter": "Explorar la isla",
+    "write": "Escribir una carta",
+    "beach": "Buscar una botella",
+    "study": "Evaluar cartas",
+    "entrance": "Entrada",
+    "midnight": "Correo nocturno",
+    "table": "Mesa junto al mar",
+    "lab": "Ensayo",
+    "morning": "Cartas al alba",
+    "image": "Un niño con impermeable amarillo espera ante el buzón rojo de una tienda junto al mar.",
+    "kicker": "Cartas de madrugada",
+    "intro": "Deja una carta en una botella o lee una en la playa. Quien escribe decide si quiere respuesta.",
+    "local": "Demo local",
+    "private": "No se suben borradores"
   }
 }

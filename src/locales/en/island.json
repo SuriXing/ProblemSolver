@@ -54,5 +54,21 @@
     "privacy": "Fictional examples only. No real messages, live AI, research collection or counseling. Avoid private details.",
     "retention": "Only your language preference is saved. Drafts and scores clear on exit. CSV files you download stay on your device.",
     "ok": "Got it"
+  },
+  "shop": {
+    "enter": "Explore the island",
+    "write": "Write a letter",
+    "beach": "Find a bottle",
+    "study": "Letter ratings",
+    "entrance": "Entrance",
+    "midnight": "Midnight post",
+    "table": "Window table",
+    "lab": "Rehearsal",
+    "morning": "Morning letters",
+    "image": "A child in a yellow raincoat stands by the red mail slot at a seaside shop.",
+    "kicker": "Letters after midnight",
+    "intro": "Write a message in a bottle or read one on the beach. The writer decides whether to invite a reply.",
+    "local": "Local demo",
+    "private": "No drafts uploaded"
   }
 }
