@@ -91,5 +91,16 @@
     "replaceText": "El ejemplo reemplazará lo que escribiste.",
     "keep": "Conservar",
     "replace": "Sustituir"
+  },
+  "confirm": {
+    "leave": "¿Salir de esta carta?",
+    "warning": "El texto se borrará al salir.",
+    "keep": "Seguir escribiendo",
+    "discard": "Borrar y salir",
+    "study": "Se borrará tu nota. El texto no se usa en la evaluación.",
+    "online": "¿Abrir otro sitio?",
+    "external": "Mentor Table es otro servicio en línea. No compartimos tus borradores ni puntuaciones.",
+    "stay": "Quedarme",
+    "open": "Abrir Mentor Table ↗"
   }
 }

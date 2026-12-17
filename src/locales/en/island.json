@@ -91,5 +91,16 @@
     "replaceText": "The example will replace what you wrote.",
     "keep": "Keep draft",
     "replace": "Replace"
+  },
+  "confirm": {
+    "leave": "Leave this letter?",
+    "warning": "Leaving clears your text.",
+    "keep": "Keep writing",
+    "discard": "Discard and leave",
+    "study": "This clears your note. Its text never enters the ratings.",
+    "online": "Open a separate website?",
+    "external": "Mentor Table is a separate online service. Your draft and scores stay here.",
+    "stay": "Stay here",
+    "open": "Open Mentor Table ↗"
   }
 }

@@ -506,9 +506,10 @@ document.addEventListener('click', (e) => {
   if (b.dataset.page) {
     if (ui.page === 'milkbox' && $('milkNote')?.value.trim()) {
       dialog(
-        '离开这张信纸？',
-        '未投出的文字会清空，不会出现在盲评中。',
-        btn('继续写', 'dismiss', 'outline') + btn('清空并离开', 'leave-' + b.dataset.page),
+        t('confirm.leave'),
+        t('confirm.study'),
+        btn(t('confirm.keep'), 'dismiss', 'outline') +
+          btn(t('confirm.discard'), 'leave-' + b.dataset.page),
       );
       return;
     }
@@ -519,10 +520,10 @@ document.addEventListener('click', (e) => {
   if (!a) return;
   if (a === 'mentorSite') {
     dialog(
-      '离开夜信岛？',
-      '原站是独立的在线服务。本站不会传递你的草稿或评分。',
-      btn('留在这里', 'dismiss', 'outline') +
-        '<a class="solid" href="https://mentor-table.vercel.app/" target="_blank" rel="noopener noreferrer">前往原站 ↗</a>',
+      t('confirm.online'),
+      t('confirm.external'),
+      btn(t('confirm.stay'), 'dismiss', 'outline') +
+        `<a class="solid" href="https://mentor-table.vercel.app/" target="_blank" rel="noopener noreferrer">${t('confirm.open')}</a>`,
     );
     return;
   }
@@ -615,9 +616,9 @@ document.addEventListener('keydown', (e) => {
     e.stopPropagation();
     if ($('milkNote')?.value.trim() || ui.draft || $('replyText')?.value.trim() || ui.replyDraft) {
       dialog(
-        '离开这张信纸？',
-        '离开后文字会清空。',
-        btn('继续写', 'dismiss', 'outline') + btn('清空并离开', 'leave-island'),
+        t('confirm.leave'),
+        t('confirm.warning'),
+        btn(t('confirm.keep'), 'dismiss', 'outline') + btn(t('confirm.discard'), 'leave-island'),
       );
       return;
     }
