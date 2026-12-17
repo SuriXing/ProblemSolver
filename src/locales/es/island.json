@@ -10,5 +10,15 @@
     "info": "Guía",
     "language": "Idioma",
     "demo": "Demo"
+  },
+  "audio": {
+    "muted": "En silencio",
+    "missing": "Sin audio",
+    "on": "Con sonido",
+    "off": "Sin sonido",
+    "start": "Sonido",
+    "why": "Se silencia el audio durante la evaluación a ciegas.",
+    "disable": "Desactivar el audio",
+    "activate": "Activar el audio"
   }
 }

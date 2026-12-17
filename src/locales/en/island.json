@@ -10,5 +10,15 @@
     "info": "Guide",
     "language": "Language",
     "demo": "Demo"
+  },
+  "audio": {
+    "muted": "Muted",
+    "missing": "No audio",
+    "on": "Sound on",
+    "off": "Sound off",
+    "start": "Sound",
+    "why": "Sound stays off during the blind ratings.",
+    "disable": "Turn off ambience and sounds",
+    "activate": "Turn on ambience and sounds"
   }
 }

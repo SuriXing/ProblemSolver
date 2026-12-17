@@ -1,3 +1,4 @@
+import { locale, t } from './locale.js';
 import './sound.js';
 
 // Playback only begins in a physical browser gesture. No network, recordings or preferences stored.
@@ -9,20 +10,17 @@ function audioLabel() {
   audioButton.setAttribute('aria-pressed', active);
   audioButton.disabled = blind || !score;
   audioButton.textContent = blind
-    ? '盲评静音'
+    ? t('audio.muted')
     : !score
-      ? '无音频'
+      ? t('audio.missing')
       : active
-        ? '声音开'
+        ? t('audio.on')
         : score.ready
-          ? '声音关'
-          : '开启声音';
-  audioButton.title = blind
-    ? '为避免干扰，盲评期间始终静音'
-    : active
-      ? '关闭环境声音和音效'
-      : '开启环境声音和音效';
+          ? t('audio.off')
+          : t('audio.start');
+  audioButton.title = blind ? t('audio.why') : active ? t('audio.disable') : t('audio.activate');
 }
+locale.on('languageChanged', audioLabel);
 function arm(e) {
   if (!e.isTrusted || e.target.closest?.('#sound') || blind || !score?.enabled) return;
   score.unlock();
