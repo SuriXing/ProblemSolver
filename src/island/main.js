@@ -160,13 +160,13 @@ function milkbox() {
 }
 function readingLight() {
   render(
-    `<section class="stationSheet"><div class="between">${go(t('milk.back'), 'island', 'textlink')}<small>灯塔信箱 · 模拟体验</small></div><h1>灯亮着，慢慢等。</h1><p>选择「愿收一封回信」后，可以在这里取信。这里不连接真人。</p><div class="beacon"><div class="strip">${btn('等信', 'empty', '')}${btn('拆开示例信', 'received', '')}</div><div class="paper" id="beaconState" aria-live="polite"></div></div><div class="bar">${go('去海边看海', 'lookout')}${go('去拾瓶', 'beach', 'textlink')}</div></section>`,
+    `<section class="stationSheet"><div class="between">${go(t('milk.back'), 'island', 'textlink')}<small>${t('beacon.label')}</small></div><h1>${t('beacon.title')}</h1><p>${t('beacon.intro')}</p><div class="beacon"><div class="strip">${btn(t('beacon.wait'), 'empty', '')}${btn(t('beacon.open'), 'received', '')}</div><div class="paper" id="beaconState" aria-live="polite"></div></div><div class="bar">${go(t('beacon.watch'), 'lookout')}${go(t('beacon.find'), 'beach', 'textlink')}</div></section>`,
   );
   beacon(false);
 }
 function lookout() {
   render(
-    `<section class="lookoutControls"><h1>${t('map.lookout')}</h1>${go('起身回岛', 'island', 'outline')}</section>`,
+    `<section class="lookoutControls"><h1>${t('map.lookout')}</h1>${go(t('beacon.return'), 'island', 'outline')}</section>`,
   );
 }
 let disposeWorld,
@@ -258,9 +258,7 @@ function respondBottle(preview = false) {
   }
 }
 function beacon(show) {
-  $('beaconState').textContent = show
-    ? '虚构回信示例：我记得你说过，放学后最喜欢走那条路。愿你下次不必先想好要说什么，也能和她们一起走。'
-    : '此处是等待状态预览。没有回信，不代表你的事不重要。你随时可以离开。';
+  $('beaconState').textContent = show ? t('beacon.sample') : t('beacon.empty');
   stage
     .querySelectorAll('.beacon .strip button')
     .forEach((b, j) => b.setAttribute('aria-pressed', j === Number(show)));

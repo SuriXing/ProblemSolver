@@ -158,5 +158,17 @@
     "window": "Volver a la mesa",
     "shop": "Entrada de la tienda",
     "unknown": "No encontré ese tema. Elige una historia; la primera trata de amistad."
+  },
+  "beacon": {
+    "label": "Correo del faro · Demo",
+    "title": "La luz sigue encendida.",
+    "intro": "Así sería recibir una respuesta. No hay un buzón real.",
+    "wait": "Esperar",
+    "open": "Abrir ejemplo",
+    "watch": "Mirar el mar",
+    "find": "Buscar botellas",
+    "return": "Volver a la isla",
+    "sample": "Ejemplo: Recuerdo cuánto te gustaba ese paseo al salir de clase. Ojalá la próxima vez puedan caminar juntos sin ensayar qué decir.",
+    "empty": "Ejemplo de espera. No recibir respuesta no significa que tu historia no importe. Puedes irte cuando quieras."
   }
 }

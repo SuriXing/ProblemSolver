@@ -158,5 +158,17 @@
     "window": "Return to table",
     "shop": "Shop entrance",
     "unknown": "No topic matched. Choose a story; the first example is about friendship."
+  },
+  "beacon": {
+    "label": "Lighthouse mail · Demo",
+    "title": "The light will stay on.",
+    "intro": "See what a reply could look like. There’s no real mailbox here.",
+    "wait": "Waiting",
+    "open": "Open sample",
+    "watch": "Watch the sea",
+    "find": "Find bottles",
+    "return": "Back to the island",
+    "sample": "Sample reply: I remember you loved that walk after school. I hope next time you can walk together without rehearsing what to say.",
+    "empty": "Waiting preview. No reply doesn’t mean your story doesn’t matter. You can leave whenever you like."
   }
 }
