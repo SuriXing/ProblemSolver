@@ -70,5 +70,26 @@
     "intro": "Deja una carta en una botella o lee una en la playa. Quien escribe decide si quiere respuesta.",
     "local": "Demo local",
     "private": "No se suben borradores"
+  },
+  "desk": {
+    "back": "‹ Volver",
+    "local": "Borrador local · No se guarda ni se envía",
+    "title": "Una carta en una botella",
+    "privacy": "Inventa una historia sin nombres, centros, cuentas ni datos personales. Tu texto no se usa en la mesa ni en la evaluación.",
+    "dear": "A la tienda de medianoche:",
+    "placeholder": "Escribe aquí o inserta un ejemplo…",
+    "sample": "Usar ejemplo",
+    "fold": "Doblar la carta",
+    "cancel": "Borrar y salir",
+    "empty": "Escribe algo o borra el borrador para salir.",
+    "preview": "Solo vista previa · No se envía",
+    "review": "Léela antes de decidir.",
+    "edit": "Seguir editando",
+    "label": "Elegir etiqueta",
+    "erase": "El texto se borra al salir o simular el envío. Nadie recibe esta carta.",
+    "replaceTitle": "¿Sustituir el borrador?",
+    "replaceText": "El ejemplo reemplazará lo que escribiste.",
+    "keep": "Conservar",
+    "replace": "Sustituir"
   }
 }

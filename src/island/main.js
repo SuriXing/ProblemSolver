@@ -78,10 +78,10 @@ function street() {
  <div class="fine">${t('shop.local')}<br>${t('shop.private')}</div></div></section>`);
 }
 function writing() {
-  render(`<section class="wrap"><div class="between">${go('‹ 返回', '' + ui.returnTo, 'textlink')}<span class="notice">本地草稿 · 不保存、不发送</span></div><h1 class="heading">写一封漂流瓶来信</h1>
-    <div class="write"><div><p class="fine">请使用虚构情境，不输入姓名、学校、账号或私人经历。文字不会交给圆桌，也不会进入研究演练。</p></div>
-    <div><div class="paper"><label for="draft">给深夜还亮着灯的小店：</label><textarea id="draft" maxlength="600" rows="6" autocomplete="off" spellcheck="false" autocorrect="off" placeholder="在这里试写，或放进一段示例……"></textarea><div class="between">${btn('放入示例', 'fill', 'textlink')}<small id="count"></small></div></div>
-    <div class="bar">${btn('折起信纸', 'fold')}${go('不发，清空离开', ui.returnTo, 'outline')}</div><p id="hint" class="status" role="status"></p></div></div></section>`);
+  render(`<section class="wrap"><div class="between">${go(t('desk.back'), '' + ui.returnTo, 'textlink')}<span class="notice">${t('desk.local')}</span></div><h1 class="heading">${t('desk.title')}</h1>
+    <div class="write"><div><p class="fine">${t('desk.privacy')}</p></div>
+    <div><div class="paper"><label for="draft">${t('desk.dear')}</label><textarea id="draft" maxlength="600" rows="6" autocomplete="off" spellcheck="false" autocorrect="off" placeholder="${t('desk.placeholder')}"></textarea><div class="between">${btn(t('desk.sample'), 'fill', 'textlink')}<small id="count"></small></div></div>
+    <div class="bar">${btn(t('desk.fold'), 'fold')}${go(t('desk.cancel'), ui.returnTo, 'outline')}</div><p id="hint" class="status" role="status"></p></div></div></section>`);
   const draft = $('draft');
   draft.value = ui.draft;
   draft.oninput = () => {
@@ -93,12 +93,12 @@ function writing() {
 }
 function folded() {
   if (!ui.draft.trim()) {
-    $('hint').textContent = '可以写一句，或者选「不发，清空离开」。';
+    $('hint').textContent = t('desk.empty');
     $('draft').focus();
     return;
   }
   render(
-    `<section class="wrap"><p class="notice">只有预览 · 不会寄出</p><h1 class="heading">看一眼，再决定。</h1><div class="paper folded"><p id="copy"></p></div><div class="bar">${btn('继续改写', 'edit', 'outline')}${go('不发，清空离开', ui.returnTo, 'outline')}${btn('选择瓶签', 'intent')}</div><p class="fine rule">确认模拟投递或离开后会清空正文。没有人会收到这封信。</p></section>`,
+    `<section class="wrap"><p class="notice">${t('desk.preview')}</p><h1 class="heading">${t('desk.review')}</h1><div class="paper folded"><p id="copy"></p></div><div class="bar">${btn(t('desk.edit'), 'edit', 'outline')}${go(t('desk.cancel'), ui.returnTo, 'outline')}${btn(t('desk.label'), 'intent')}</div><p class="fine rule">${t('desk.erase')}</p></section>`,
   );
   $('copy').textContent = ui.draft;
 }
@@ -249,7 +249,7 @@ function respondBottle(preview = false) {
     b = bottles[i];
   if (!b?.accept || returned.has(i)) return;
   render(
-    `<section class="wrap focusSheet"><small class="notice">${b.tag} · 愿收一封回信 / 离线演练</small><h1 class="heading">${preview ? '把回信放回原瓶？' : '回给这封信的作者'}</h1><div class="paper"><small>${b.title}</small><p>${b.body}</p></div><p class="answerHint">${preview ? '模拟回信后会清空文字，不能继续聊天。' : '只用虚构内容，不留姓名或联系方式。对方没有义务再回信。'}</p>${preview ? '<div class="paper folded" id="replyCopy"></div>' : '<label for="replyText">你的回信（只在此页面预览）</label><textarea id="replyText" maxlength="500" autocomplete="off" placeholder="读到你写的那句话时……"></textarea>'}<div class="bar">${preview ? btn('模拟送回原瓶', 'bottleSend') + btn('继续改写', 'bottleReply', 'outline') : btn('预览回信', 'bottlePreview')}${btn('清空并返回', 'bottleCancel', 'textlink')}</div><p class="notice" id="replyWarning" role="status"></p></section>`,
+    `<section class="wrap focusSheet"><small class="notice">${b.tag} · 愿收一封回信 / 离线演练</small><h1 class="heading">${preview ? '把回信放回原瓶？' : '回给这封信的作者'}</h1><div class="paper"><small>${b.title}</small><p>${b.body}</p></div><p class="answerHint">${preview ? '模拟回信后会清空文字，不能继续聊天。' : '只用虚构内容，不留姓名或联系方式。对方没有义务再回信。'}</p>${preview ? '<div class="paper folded" id="replyCopy"></div>' : '<label for="replyText">你的回信（只在此页面预览）</label><textarea id="replyText" maxlength="500" autocomplete="off" placeholder="读到你写的那句话时……"></textarea>'}<div class="bar">${preview ? btn('模拟送回原瓶', 'bottleSend') + btn(t('desk.edit'), 'bottleReply', 'outline') : btn('预览回信', 'bottlePreview')}${btn('清空并返回', 'bottleCancel', 'textlink')}</div><p class="notice" id="replyWarning" role="status"></p></section>`,
   );
   if (preview) $('replyCopy').textContent = ui.replyDraft;
   else {
@@ -277,7 +277,7 @@ function intent() {
       )
       .join(
         '',
-      )}</div><div class="bar">${btn('继续改写', 'edit', 'outline')}${go('不投，清空离开', ui.returnTo, 'textlink')}</div><details><summary>不投瓶，只想找故事或看看圆桌</summary><p>仅在本机按关键词选取虚构示例。点击后清空草稿。</p><div class="bar">${btn('找一封相似的信', 'send-bottle', 'outline')}${btn('听圆桌示例', 'send-invite', 'outline')}</div></details></section>`,
+      )}</div><div class="bar">${btn(t('desk.edit'), 'edit', 'outline')}${go('不投，清空离开', ui.returnTo, 'textlink')}</div><details><summary>不投瓶，只想找故事或看看圆桌</summary><p>仅在本机按关键词选取虚构示例。点击后清空草稿。</p><div class="bar">${btn('找一封相似的信', 'send-bottle', 'outline')}${btn('听圆桌示例', 'send-invite', 'outline')}</div></details></section>`,
   );
 }
 function handleShore(a) {
@@ -551,9 +551,9 @@ document.addEventListener('click', (e) => {
   if (a === 'fill') {
     if (ui.draft.trim())
       return dialog(
-        '替换草稿？',
-        '当前演示里的文字会被示例替换。',
-        btn('保留草稿', 'dismiss', 'outline') + btn('替换', 'replace'),
+        t('desk.replaceTitle'),
+        t('desk.replaceText'),
+        btn(t('desk.keep'), 'dismiss', 'outline') + btn(t('desk.replace'), 'replace'),
       );
     fill();
   }

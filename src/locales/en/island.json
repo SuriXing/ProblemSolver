@@ -70,5 +70,26 @@
     "intro": "Write a message in a bottle or read one on the beach. The writer decides whether to invite a reply.",
     "local": "Local demo",
     "private": "No drafts uploaded"
+  },
+  "desk": {
+    "back": "‹ Back",
+    "local": "Local draft · Not saved or sent",
+    "title": "A letter in a bottle",
+    "privacy": "Make up a story. No names, schools, accounts or personal details. Your words stay out of the roundtable and ratings.",
+    "dear": "Dear midnight shop,",
+    "placeholder": "Write here or insert an example…",
+    "sample": "Use an example",
+    "fold": "Fold the letter",
+    "cancel": "Discard and leave",
+    "empty": "Write a line or discard the draft to leave.",
+    "preview": "Preview only · Nothing is sent",
+    "review": "Take one last look.",
+    "edit": "Keep editing",
+    "label": "Choose a label",
+    "erase": "Simulating delivery or leaving clears the text. Nobody receives this letter.",
+    "replaceTitle": "Replace your draft?",
+    "replaceText": "The example will replace what you wrote.",
+    "keep": "Keep draft",
+    "replace": "Replace"
   }
 }
