@@ -1,0 +1,14 @@
+{
+  "shell": {
+    "title": "Midnight Letter Shop",
+    "description": "Explore a fictional island. Practice letters are never sent.",
+    "island": "Island",
+    "shop": "Shop",
+    "inside": "Inside",
+    "nav": "Island navigation",
+    "logo": "AnonCafe, return to the shop",
+    "info": "Guide",
+    "language": "Language",
+    "demo": "Demo"
+  }
+}

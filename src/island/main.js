@@ -1,3 +1,4 @@
+import { locale, t } from './locale.js';
 import { stories, questions, scales, sources } from './letters.js';
 import { setAmbience } from './cinema.js';
 import { makeOrderDeck } from './order';
@@ -11,6 +12,14 @@ const $ = (id) => document.getElementById(id);
 const stage = $('stage'),
   box = $('box');
 const destinations = ['shop', 'table', 'milkbox'];
+function localizeHeader() {
+  $('logo').setAttribute('aria-label', t('shell.logo'));
+  document.querySelector('nav').setAttribute('aria-label', t('shell.nav'));
+  $('night').textContent = t('shell.shop');
+  $('info').textContent = t('shell.info');
+}
+localizeHeader();
+locale.on('languageChanged', localizeHeader);
 const ui = { page: '', returnTo: 'shop', roundTopic: 0, voice: 0, draft: '', exercise: null };
 const btn = (text, action, cls = 'solid') =>
   `<button class="${cls}" data-action="${action}">${text}</button>`;
@@ -24,7 +33,7 @@ function render(html, moveFocus = true) {
   surface.innerHTML = html;
   surface.scrollTop = 0;
   document.querySelector('nav [data-page=island]').textContent =
-    lastWorld?.inside && ui.page !== 'island' ? '回店内' : '夜信岛';
+    lastWorld?.inside && ui.page !== 'island' ? t('shell.inside') : t('shell.island');
   $('night').setAttribute(
     'aria-pressed',
     !['classic', 'island', 'beach', 'lighthouse', 'lookout'].includes(ui.page),

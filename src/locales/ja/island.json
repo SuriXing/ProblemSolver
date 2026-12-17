@@ -1,0 +1,14 @@
+{
+  "shell": {
+    "title": "真夜中の手紙屋",
+    "description": "手紙を送信せずに楽しめる架空の島です。",
+    "island": "島",
+    "shop": "お店",
+    "inside": "店内へ",
+    "nav": "島の案内",
+    "logo": "AnonCafe、お店に戻る",
+    "info": "案内",
+    "language": "言語",
+    "demo": "体験版"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "shell": {
+    "title": "El buzón de medianoche",
+    "description": "Explora una isla ficticia. Las cartas de práctica no se envían.",
+    "island": "Isla",
+    "shop": "Tienda",
+    "inside": "Interior",
+    "nav": "Navegación por la isla",
+    "logo": "AnonCafe, volver a la tienda",
+    "info": "Guía",
+    "language": "Idioma",
+    "demo": "Demo"
+  }
+}

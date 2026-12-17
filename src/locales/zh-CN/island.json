@@ -1,0 +1,14 @@
+{
+  "shell": {
+    "title": "夜信杂货铺",
+    "description": "夜信岛本机模拟体验，无真人投递。",
+    "island": "夜信岛",
+    "shop": "小店",
+    "inside": "回店内",
+    "nav": "岛屿导航",
+    "logo": "AnonCafe，回到店门口",
+    "info": "说明",
+    "language": "语言",
+    "demo": "模拟体验"
+  }
+}

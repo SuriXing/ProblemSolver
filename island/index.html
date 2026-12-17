@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#0b1724" />
     <meta
       name="description"
-      content="AnonCafe 夜信杂货铺离线体验：在窗边写下虚构信件，探索三个视角，在牛奶箱试读三封模拟回信。"
+      content="Explore a fictional island. Practice letters are never sent."
     />
     <meta
       http-equiv="Content-Security-Policy"
@@ -14,7 +14,7 @@
     />
     <meta name="referrer" content="no-referrer" />
     <link rel="icon" href="../src/island/assets/icon.png" />
-    <title>AnonCafe · 夜信杂货铺</title>
+    <title>AnonCafe · Midnight Letter Shop</title>
     <link rel="stylesheet" href="../src/island/cafe.css" />
     <link rel="stylesheet" href="../src/island/world.css" />
     <link rel="stylesheet" href="../src/island/shore.css" />
@@ -24,17 +24,17 @@
   </head>
   <body>
     <header>
-      <button id="logo" data-page="shop" aria-label="AnonCafe，回到店门口">AnonCafe</button>
-      <nav aria-label="岛屿导航">
-        <button data-page="island">夜信岛</button><button data-page="shop" id="night">夜信杂货铺</button>
+      <button id="logo" data-page="shop" aria-label="AnonCafe">AnonCafe</button>
+      <nav aria-label="Island navigation">
+        <button data-page="island">Island</button><button data-page="shop" id="night">Shop</button>
       </nav>
       <div class="utilities">
         <button id="sound" aria-pressed="false" title="切换环境声与动作音效">开启声音</button
-        ><button id="info" class="textlink">体验说明</button>
+        ><button id="info" class="textlink">Guide</button>
       </div>
     </header>
     <main id="stage"></main>
     <dialog id="box" aria-labelledby="dialogTitle"></dialog>
-    <noscript>请用启用 JavaScript 的浏览器打开。本地演示不联网，不收集研究数据。</noscript>
+    <noscript><p lang="en">Enable JavaScript to visit the island.</p><p lang="zh-CN">请启用 JavaScript 进入夜信岛。</p><p lang="ja">JavaScript を有効にしてください。</p><p lang="ko">JavaScript를 켜 주세요.</p><p lang="es">Activa JavaScript para visitar la isla.</p></noscript>
   </body>
 </html>

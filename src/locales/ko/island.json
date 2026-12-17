@@ -1,0 +1,14 @@
+{
+  "shell": {
+    "title": "한밤의 편지 가게",
+    "description": "가상의 섬을 둘러보세요. 연습 편지는 발송되지 않아요.",
+    "island": "섬",
+    "shop": "가게",
+    "inside": "가게 안",
+    "nav": "섬 탐색",
+    "logo": "AnonCafe 가게로 돌아가기",
+    "info": "안내",
+    "language": "언어",
+    "demo": "체험판"
+  }
+}
