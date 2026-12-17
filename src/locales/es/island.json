@@ -33,5 +33,18 @@
     "aria": "Usa las flechas y pulsa E para entrar o elige un lugar.",
     "missing": "No se puede mostrar la isla en 3D. Elige un destino.",
     "region": "Elige un lugar de la isla o acércate a pie."
+  },
+  "control": {
+    "zoom": "Acercar",
+    "room": "Ver sala",
+    "island": "Ver isla",
+    "dock": "Muelle",
+    "leave": "Salir",
+    "moving": "Rumbo a {{place}} · Toca el suelo para cambiar de ruta",
+    "keys": "WASD o flechas para caminar · E para entrar · Haz clic para ir",
+    "touch": "Arrastra para caminar o toca un lugar",
+    "roomTitle": "Cartas a la luz de la lámpara",
+    "inside": "Dentro de AnonCafe",
+    "back": "De vuelta a la costa"
   }
 }

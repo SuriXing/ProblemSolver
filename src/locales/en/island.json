@@ -33,5 +33,18 @@
     "aria": "Move with the arrow keys and press E to enter, or choose a place.",
     "missing": "3D is unavailable. Choose a destination instead.",
     "region": "Midnight Island. Pick a place or walk to it."
+  },
+  "control": {
+    "zoom": "Zoom in",
+    "room": "Full room",
+    "island": "Full island",
+    "dock": "Dock",
+    "leave": "Go outside",
+    "moving": "Walking to {{place}} · Tap the ground to turn",
+    "keys": "WASD or arrows to walk · E to enter · Click a place to go there",
+    "touch": "Drag to walk or tap a place",
+    "roomTitle": "Letters by lamplight",
+    "inside": "Inside AnonCafe",
+    "back": "Back to the shore"
   }
 }

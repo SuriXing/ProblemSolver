@@ -56,6 +56,9 @@ export function mountIsland(container, onEnter, resume = null) {
       message.textContent = tr('map.missing');
       return;
     }
+    mode.textContent = zoom ? tr(inside ? 'control.room' : 'control.island') : tr('control.zoom');
+    reset.textContent = tr(inside ? 'control.leave' : 'control.dock');
+    opening.replaceChildren();
     lastStatus = '';
     status();
   }
@@ -862,13 +865,13 @@ export function mountIsland(container, onEnter, resume = null) {
   const tools = document.createElement('div');
   tools.className = 'ni-tools';
   root.append(tools);
-  const mode = button(tools, '拉近', '', () => {
+  const mode = button(tools, tr('control.zoom'), '', () => {
     if (transition) return;
     zoom = !zoom;
-    mode.textContent = zoom ? (inside ? '全屋' : '全岛') : '拉近';
+    mode.textContent = zoom ? (inside ? tr('control.room') : tr('control.island')) : tr('control.zoom');
     adjust();
   });
-  const reset = button(tools, '回码头', '', () => {
+  const reset = button(tools, tr('control.dock'), '', () => {
     if (transition) return;
     if (inside) {
       navigate(0, 3.25, 'exit');
@@ -879,7 +882,7 @@ export function mountIsland(container, onEnter, resume = null) {
     pos.set(0, 0.11, 8.15);
     player.rotation.y = PI;
     zoom = false;
-    mode.textContent = '拉近';
+    mode.textContent = tr('control.zoom');
     adjust();
   });
   const help = document.createElement('div');
@@ -905,8 +908,8 @@ export function mountIsland(container, onEnter, resume = null) {
     if (near && !goal) action.textContent = tag[1] + '  ·  E';
     else
       help.innerHTML = goal
-        ? '正在前往' + tag[1] + '，点击地面改道'
-        : '<span class="ni-kbd">WASD / 方向键移动　·　靠近按 E　·　点击地点自动前往</span><span class="ni-mobi">拖动行走，轻点地点自动前往</span>';
+        ? tr('control.moving', { place: tag[1] })
+        : `<span class="ni-kbd">${tr('control.keys')}</span><span class="ni-mobi">${tr('control.touch')}</span>`;
     pins.forEach((b, j) => b.classList.toggle('ni-here', places[j][0] === (goal || near)));
   }
   let framing = 0;
@@ -1071,8 +1074,8 @@ export function mountIsland(container, onEnter, resume = null) {
     lastStatus = '';
     near = null;
     zoom = restore?.zoom ?? false;
-    mode.textContent = zoom ? (inside ? '全屋' : '全岛') : '拉近';
-    reset.textContent = inside ? '走出店门' : '回码头';
+    mode.textContent = zoom ? (inside ? tr('control.room') : tr('control.island')) : tr('control.zoom');
+    reset.textContent = inside ? tr('control.leave') : tr('control.dock');
     root.dataset.room = inside ? 'interior' : 'island';
     window.CafeSound?.setScene(root.dataset.room);
     camX = zoom ? pos.x : 0;
@@ -1084,7 +1087,10 @@ export function mountIsland(container, onEnter, resume = null) {
     root.focus({ preventScroll: true });
     if (!inside && !restore) sound('close');
     if (!restore)
-      announce(inside ? '灯下的信纸' : '夜信岛', inside ? 'Inside AnonCafe' : 'Back to the shore');
+      announce(
+        inside ? tr('control.roomTitle') : tr('shell.island'),
+        inside ? tr('control.inside') : tr('control.back'),
+      );
   }
   root.dataset.room = 'island';
   let step = 0,
@@ -1094,7 +1100,7 @@ export function mountIsland(container, onEnter, resume = null) {
     nearTime = 0,
     arrival = 0;
   if (resume) changeRoom(resume.inside, resume);
-  else announce('夜信岛', 'The Midnight Letter Shop');
+  else announce(tr('shell.island'), tr('shell.title'));
   const reduce = matchMedia('(prefers-reduced-motion:reduce)');
   let prev = 0,
     distance = 0;
