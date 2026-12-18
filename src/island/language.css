@@ -1,0 +1,95 @@
+/* The header owns its space; the canvas must never extend beneath a second row. */
+header {
+  gap: 10px;
+  padding-inline: clamp(12px, 3vw, 50px);
+}
+header nav {
+  position: static;
+  transform: none;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+header .utilities {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+#demoBadge {
+  font: 600 12px system-ui;
+  letter-spacing: 0;
+  color: var(--gold);
+  white-space: nowrap;
+}
+#islandLanguage {
+  font: 500 14px system-ui;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--paper);
+  min-height: 40px;
+  cursor: pointer;
+  padding: 0 6px;
+}
+header #info {
+  font-size: 14px;
+}
+header #info:after {
+  content: none;
+}
+@media (max-width: 940px) {
+  header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+    gap: 0 6px;
+    height: auto;
+    min-height: 96px;
+    padding: 3px 10px;
+  }
+  header nav {
+    grid-column: 1/-1;
+    grid-row: 2;
+    justify-self: stretch;
+    padding: 1px;
+    gap: 0;
+    align-self: stretch;
+  }
+  header nav button {
+    flex: 1;
+    padding: 4px 6px;
+    min-height: 38px;
+  }
+  #logo {
+    font-size: 20px;
+    text-align: left;
+    line-height: 1.05;
+  }
+  #demoBadge {
+    display: block;
+    font-size: 11px;
+  }
+  header .utilities {
+    gap: 8px;
+  }
+  #islandLanguage {
+    font-size: 13px;
+    max-width: 94px;
+  }
+  #sound:before {
+    display: none;
+  }
+  header #sound,
+  header #info {
+    font-size: 12px;
+    line-height: 1.2;
+  }
+  #islandMount {
+    height: calc(100dvh - var(--header-height, 96px));
+  }
+  #liveSet {
+    top: var(--header-height, 96px);
+  }
+  .station {
+    min-height: calc(100dvh - var(--header-height, 96px));
+  }
+}

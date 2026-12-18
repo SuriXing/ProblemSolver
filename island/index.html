@@ -20,15 +20,17 @@
     <link rel="stylesheet" href="../src/island/shore.css" />
     <link rel="stylesheet" href="../src/island/cinema.css" />
     <link rel="stylesheet" href="../src/island/stations.css" />
+    <link rel="stylesheet" href="../src/island/language.css" />
     <script type="module" src="../src/island/main.js"></script>
   </head>
   <body>
     <header>
-      <button id="logo" data-page="shop" aria-label="AnonCafe">AnonCafe</button>
+      <button id="logo" data-page="shop" aria-label="AnonCafe">AnonCafe <small id="demoBadge">Demo</small></button>
       <nav aria-label="Island navigation">
         <button data-page="island">Island</button><button data-page="shop" id="night">Shop</button>
       </nav>
       <div class="utilities">
+        <select id="islandLanguage" aria-label="Language"></select>
         <button id="sound" aria-pressed="false" title="Sound">Sound</button
         ><button id="info" class="textlink">Guide</button>
       </div>
