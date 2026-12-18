@@ -275,13 +275,9 @@ function beacon(show) {
 }
 function intent() {
   render(
-    `<section class="wrap focusSheet"><small class="notice">写信投瓶 / 离线模拟，不传给任何人</small><h1 class="heading">想让捡到瓶子的人怎么做？</h1><p>两种瓶签都允许别人读信。区别只在能不能回信。</p><div class="options">${[
-      ['read', '只想被听见', '捡到的人只能读。不会收到回信。'],
-      [
-        'wait',
-        t('beach.invited'),
-        '捡到的人可以匿名回一次。到灯塔取信，不交换联系方式，也不保证有人回。',
-      ],
+    `<section class="wrap focusSheet"><small class="notice">${t('label.notice')}</small><h1 class="heading">${t('label.title')}</h1><p>${t('label.help')}</p><div class="options">${[
+      ['read', t('label.listen'), t('label.none')],
+      ['wait', t('beach.invited'), t('label.once')],
     ]
       .map(
         ([k, t, d]) =>
@@ -289,7 +285,7 @@ function intent() {
       )
       .join(
         '',
-      )}</div><div class="bar">${btn(t('desk.edit'), 'edit', 'outline')}${go('不投，清空离开', ui.returnTo, 'textlink')}</div><details><summary>不投瓶，只想找故事或看看圆桌</summary><p>仅在本机按关键词选取虚构示例。点击后清空草稿。</p><div class="bar">${btn('找一封相似的信', 'send-bottle', 'outline')}${btn('听圆桌示例', 'send-invite', 'outline')}</div></details></section>`,
+      )}</div><div class="bar">${btn(t('desk.edit'), 'edit', 'outline')}${go(t('label.cancel'), ui.returnTo, 'textlink')}</div><details><summary>${t('label.alternatives')}</summary><p>${t('label.keywords')}</p><div class="bar">${btn(t('label.find'), 'send-bottle', 'outline')}${btn(t('label.mentors'), 'send-invite', 'outline')}</div></details></section>`,
   );
 }
 function handleShore(a) {
@@ -300,11 +296,10 @@ function handleShore(a) {
   if (a === 'tag-read' || a === 'tag-wait') {
     const yes = a === 'tag-wait';
     dialog(
-      yes ? '愿意接收一封回信' : t('beach.read'),
-      yes
-        ? '捡瓶人可以读信并回一次。这里仅演示流程，不会真的发送或收到回复。确认后清空正文。'
-        : '捡瓶人只读，不能回信。此处仅为模拟，确认后清空正文。',
-      btn('重新选', 'dismiss', 'outline') + btn('确认模拟投瓶', yes ? 'send-wait' : 'send-read'),
+      yes ? t('label.confirm') : t('beach.read'),
+      yes ? t('label.yes') : t('label.no'),
+      btn(t('label.again'), 'dismiss', 'outline') +
+        btn(t('label.send'), yes ? 'send-wait' : 'send-read'),
     );
     return true;
   }
@@ -313,7 +308,7 @@ function handleShore(a) {
     box.close();
     ui.draft = '';
     render(
-      `<section class="wrap focusSheet"><small class="notice">投瓶演示完成 · 正文已清空，没有发出</small><h1 class="heading">${yes ? t('beach.invited') : '只想被听见'}</h1><p>${yes ? '捡到这只瓶子的人可以回一封信。去灯塔看看取信的样子，或继续散步。' : '写信到这里就结束了。捡瓶人只能阅读，不会给你回信。'}</p><div class="bar">${yes ? go('去灯塔看示例', 'lighthouse', 'solid') : ''}${go('去捡一只瓶子', 'beach')}${go(t('beach.island'), 'island', 'textlink')}</div></section>`,
+      `<section class="wrap focusSheet"><small class="notice">${t('label.done')}</small><h1 class="heading">${yes ? t('beach.invited') : t('label.listen')}</h1><p>${yes ? t('label.waiting') : t('label.finish')}</p><div class="bar">${yes ? go(t('label.visit'), 'lighthouse', 'solid') : ''}${go(t('label.pick'), 'beach')}${go(t('beach.island'), 'island', 'textlink')}</div></section>`,
     );
     return true;
   }

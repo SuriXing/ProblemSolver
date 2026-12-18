@@ -213,5 +213,28 @@
     "journey": "In the story, your reply returns to the lighthouse mailbox. No more replies or chats.",
     "beach": "Back to beach",
     "walk": "Keep walking"
+  },
+  "label": {
+    "notice": "Practice only · No real recipient",
+    "title": "What should the finder do?",
+    "help": "Both labels allow reading. Only one invites a reply.",
+    "listen": "Just listen",
+    "none": "Read only. No reply.",
+    "once": "One anonymous reply, collected at the lighthouse. No contact details or promise of a reply.",
+    "cancel": "Discard and leave",
+    "alternatives": "Instead, explore a story or the table",
+    "keywords": "Keywords select a fictional example on this device. This clears your draft.",
+    "find": "Find a similar letter",
+    "mentors": "Try the table",
+    "confirm": "Allow one reply?",
+    "yes": "Simulate allowing one reply. This clears your text without sending or receiving anything.",
+    "no": "Read only. Confirm to clear your text without sending it.",
+    "again": "Choose again",
+    "send": "Simulate sending",
+    "done": "Simulation complete · Text erased, not sent",
+    "waiting": "In this story, one reply is possible. Visit the lighthouse for a preview or keep exploring.",
+    "finish": "This is the end of the letter. The reader can’t reply.",
+    "visit": "Lighthouse preview",
+    "pick": "Pick up a bottle"
   }
 }

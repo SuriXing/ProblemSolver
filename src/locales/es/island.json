@@ -213,5 +213,28 @@
     "journey": "En la historia, la respuesta vuelve al faro. No hay más respuestas ni chat.",
     "beach": "Volver a la playa",
     "walk": "Seguir paseando"
+  },
+  "label": {
+    "notice": "Simulación · Sin destinatario real",
+    "title": "¿Qué quieres que haga quien la encuentre?",
+    "help": "Ambas etiquetas permiten leer. Solo una permite responder.",
+    "listen": "Solo quiero que me lean",
+    "none": "Solo lectura, sin respuesta.",
+    "once": "Una respuesta anónima en el faro. Sin datos de contacto ni garantía de respuesta.",
+    "cancel": "Borrar y salir",
+    "alternatives": "Ver historias o la mesa sin enviar",
+    "keywords": "Se elige un ejemplo ficticio con palabras clave locales y se borra el borrador.",
+    "find": "Buscar una carta similar",
+    "mentors": "Probar la mesa",
+    "confirm": "¿Aceptar una respuesta?",
+    "yes": "Simula permitir una respuesta. El texto se borra sin enviar ni recibir nada.",
+    "no": "Solo lectura. Al confirmar se borra el texto sin enviarlo.",
+    "again": "Volver a elegir",
+    "send": "Simular envío",
+    "done": "Simulación completa · Borrado sin envío",
+    "waiting": "En la historia cabe una respuesta. Visita el faro para ver un ejemplo o sigue explorando.",
+    "finish": "Aquí termina la carta. Quien lee no puede responder.",
+    "visit": "Ver el faro",
+    "pick": "Recoger una botella"
   }
 }
