@@ -236,5 +236,15 @@
     "finish": "This is the end of the letter. The reader can’t reply.",
     "visit": "Lighthouse preview",
     "pick": "Pick up a bottle"
+  },
+  "study": {
+    "demo": "Practice only · Fictional replies, not study data",
+    "back": "‹ Milk box",
+    "exit": "Clear and exit",
+    "choose": "Choose a story without explaining why. Rate three letters on five questions each. Skip any item or exit. Lock scores before the reveal.",
+    "explain": "The notes and replies stay in English so everyone reads the same wording. Examples imitate a classmate, one AI and three AI roles. No live AI or real writers.",
+    "letter": "Letter {{number}}",
+    "progress": "{{number}} of 3",
+    "imagine": "Imagine you’re the student."
   }
 }

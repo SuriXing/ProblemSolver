@@ -236,5 +236,15 @@
     "finish": "Aquí termina la carta. Quien lee no puede responder.",
     "visit": "Ver el faro",
     "pick": "Recoger una botella"
+  },
+  "study": {
+    "demo": "Ensayo · Respuestas ficticias, no son datos de investigación",
+    "back": "‹ Buzón",
+    "exit": "Borrar y salir",
+    "choose": "Elige una historia sin explicar por qué. Evalúa tres cartas con cinco preguntas cada una. Puedes omitir o salir. Confirma antes de ver el origen.",
+    "explain": "Las notas y respuestas siguen en inglés para que todos lean el mismo texto. Simulan a un compañero, una IA y tres roles de IA. No hay autores reales ni IA en vivo.",
+    "letter": "Carta {{number}}",
+    "progress": "{{number}} de 3",
+    "imagine": "Imagina que estás en su lugar."
   }
 }

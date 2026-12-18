@@ -25,7 +25,7 @@ const btn = (text, action, cls = 'solid') =>
   `<button class="${cls}" data-action="${action}">${text}</button>`;
 const go = (text, page, cls = 'outline') =>
   `<button class="${cls}" data-page="${page}">${text}</button>`;
-const rehearsal = '离线演练 · 模拟回信，非研究数据';
+
 const note = (i) => `<p class="scenario" lang="en">${stories[i].text}</p>`;
 const letter = (text) => `<div class="letter" lang="en"><p>${text}</p></div>`;
 function render(html, moveFocus = true) {
@@ -379,9 +379,9 @@ function handleShore(a) {
 
 const nextOrder = makeOrderDeck(stories.length);
 function choose() {
-  render(`<section class="wrap"><div class="between">${go('‹ 返回后巷', 'milkbox', 'textlink')}<span class="notice">${rehearsal}</span></div><h1 class="heading" lang="en">Three Letters, One Worry</h1>
- <p>选一个容易代入的情境，不必说原因。读三封信，每封按五项打分。可跳过或退出，锁分后再揭晓。</p>
- <p class="fine">同龄人、单个助手、三角色综合各有一种模拟风格。没有真人作者，也不实时调用 AI。每个情境在本页内独立轮换六种顺序；刷新重置。</p>
+  render(`<section class="wrap"><div class="between">${go(t('study.back'), 'milkbox', 'textlink')}<span class="notice">${t('study.demo')}</span></div><h1 class="heading" >${t('milk.name')}</h1>
+ <p>${t('study.choose')}</p>
+ <p class="fine">${t('study.explain')}</p>
  <div class="options">${stories.map((story, i) => `<button class="option" data-action="story${i}"><strong>${t('topics.' + story.id)} / ${t('topics.' + story.id + 'title')}</strong><span lang="en">${story.text}</span></button>`).join('')}</div></section>`);
 }
 function start(topic) {
@@ -392,10 +392,10 @@ function grade() {
   const x = ui.exercise;
   if (!x || x.phase !== 'reading') return;
   const { topic, order, scores, index } = x;
-  render(`<section class="wrap study"><div class="between"><span class="notice">${rehearsal}</span>${go('退出并清空', 'milkbox', 'textlink')}</div>
- <div class="stepper" lang="en">Three Letters, One Worry / ${index + 1} of 3</div><h1>Letter ${index + 1}</h1>${note(topic)}
+  render(`<section class="wrap study"><div class="between"><span class="notice">${t('study.demo')}</span>${go(t('study.exit'), 'milkbox', 'textlink')}</div>
+ <div class="stepper" >${t('milk.name')} / ${t('study.progress', { number: index + 1 })}</div><h1>${t('study.letter', { number: index + 1 })}</h1>${note(topic)}
  <div class="columns"><div class="paper">${letter(stories[topic].letters[order[index]])}</div>
- <div class="rating"><h2 lang="en">Imagine you’re the student.</h2><span class="anchor">${scales.map((t, i) => `<span lang="en">${i + 1} ${t}</span>`).join(' ')}<br>1 完全没有，5 非常强。阅读负担分数越高，表示越累。</span>
+ <div class="rating"><h2>${t('study.imagine')}</h2><span class="anchor">${scales.map((t, i) => `<span lang="en">${i + 1} ${t}</span>`).join(' ')}<br>1 完全没有，5 非常强。阅读负担分数越高，表示越累。</span>
  ${questions.map(([zh, en], q) => `<fieldset class="grade"><legend><strong>${zh}</strong><span lang="en">${en}</span></legend><div class="scores">${[1, 2, 3, 4, 5, '跳过'].map((v, j) => `<label><input type="radio" name="q${q}" value="${v}" ${v === scores[index][q] ? 'checked' : ''} aria-label="${v}${j === 5 ? '' : ' ' + scales[j]}"><span>${v}</span></label>`).join('')}</div></fieldset>`).join('')}
  <div class="bar">${index ? btn('上一封', 'previous', 'outline') : ''}${btn(index < 2 ? '下一封' : '锁定评分', 'advance')}${btn('跳过余项', 'skip', 'textlink')}</div><p class="status" id="error" role="status"></p></div></div></section>`);
   for (const input of stage.querySelectorAll('input'))
@@ -422,7 +422,7 @@ function advance() {
   x.scores.forEach((row) => Object.freeze(row));
   Object.freeze(x.scores);
   render(
-    `<section class="wrap focusSheet"><div class="between"><small class="notice">评分已锁定 · 来源仍隐藏</small>${go('退出并清空', 'milkbox', 'textlink')}</div><h1 class="heading">哪一句留在你心里？</h1><p lang="en">Was there a line that stood out to you, positively or negatively? Why?</p><p>只评价回信本身。没有也可以，不必讲自己的经历。</p><details><summary>再看一次三封信</summary>${x.order.map((r, j) => `<h3>Letter ${j + 1}</h3>${letter(stories[x.topic].letters[r])}`).join('')}</details><label for="feedback">演练留言（选填，最多 240 字）</label><textarea id="feedback" rows="3" maxlength="240" spellcheck="false" autocomplete="off" placeholder="第几封、哪句话、为什么……"></textarea><small>留言只供演练，揭晓时清空，不写入 CSV。</small><div class="bar">${btn('揭晓模拟来源', 'reveal')}${btn('跳过并揭晓', 'noComment', 'outline')}</div></section>`,
+    `<section class="wrap focusSheet"><div class="between"><small class="notice">评分已锁定 · 来源仍隐藏</small>${go(t('study.exit'), 'milkbox', 'textlink')}</div><h1 class="heading">哪一句留在你心里？</h1><p lang="en">Was there a line that stood out to you, positively or negatively? Why?</p><p>只评价回信本身。没有也可以，不必讲自己的经历。</p><details><summary>再看一次三封信</summary>${x.order.map((r, j) => `<h3>${t('study.letter', { number: j + 1 })}</h3>${letter(stories[x.topic].letters[r])}`).join('')}</details><label for="feedback">演练留言（选填，最多 240 字）</label><textarea id="feedback" rows="3" maxlength="240" spellcheck="false" autocomplete="off" placeholder="第几封、哪句话、为什么……"></textarea><small>留言只供演练，揭晓时清空，不写入 CSV。</small><div class="bar">${btn('揭晓模拟来源', 'reveal')}${btn('跳过并揭晓', 'noComment', 'outline')}</div></section>`,
   );
 }
 function reveal() {
@@ -431,8 +431,8 @@ function reveal() {
   const { topic, order, scores } = x;
   x.phase = 'revealed';
   $('feedback').value = '';
-  render(`<section class="wrap"><p class="notice">${rehearsal}</p><h1 class="heading">三封信的模拟来源</h1><p>点击展开重读。五项分别看，不合计。阅读负担越高表示越累。</p>
- <div class="summary">${order.map((role, j) => `<details><summary><b>Letter ${j + 1}</b> ${sources[role]}<small>${questions.map(([label], q) => label + ' ' + scores[j][q]).join(' ')}</small></summary><div class="paper">${letter(stories[topic].letters[role])}</div></details>`).join('')}</div>
+  render(`<section class="wrap"><p class="notice">${t('study.demo')}</p><h1 class="heading">三封信的模拟来源</h1><p>点击展开重读。五项分别看，不合计。阅读负担越高表示越累。</p>
+ <div class="summary">${order.map((role, j) => `<details><summary><b>${t('study.letter', { number: j + 1 })}</b> ${sources[role]}<small>${questions.map(([label], q) => label + ' ' + scores[j][q]).join(' ')}</small></summary><div class="paper">${letter(stories[topic].letters[role])}</div></details>`).join('')}</div>
  <p>这里只演示三种写法，并非已收集的真人信件或实测 AI 输出。正式计划中，单助手拟稿后自修，三角色分别思考，再由综合助手写成一封信。</p><div class="bar">${btn('换个情境', 'another')}${go('清空并回店', 'shop', 'outline')}${btn('导出演练 CSV', 'exportTrial', 'textlink')}</div><small>仅导出当前三封信的模拟顺序与分数。无姓名、无留言，不上传。文件带 SIMULATION 标记，不可用于论文结果。</small><p role="status" id="saved"></p></section>`);
 }
 function exportTrial() {
