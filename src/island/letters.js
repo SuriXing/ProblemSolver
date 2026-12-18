@@ -30,6 +30,4 @@ const stories = [
   },
 ];
 const questions = ['understood', 'comfort', 'genuine', 'perspective', 'burden'];
-const sources = ['同龄人风格样例', '单 AI 风格样例', '三角色综合回信样例'];
-
-export { stories, questions, sources };
+export { stories, questions };

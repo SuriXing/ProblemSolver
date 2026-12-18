@@ -270,5 +270,28 @@
     "lock": "Confirmar",
     "rest": "Omitir el resto",
     "missing": "Puntúa u omite: {{item}}."
+  },
+  "reveal": {
+    "locked": "Puntuación confirmada · Origen oculto",
+    "line": "¿Qué frase recuerdas?",
+    "reason": "¿Hubo alguna frase que te llamó la atención, para bien o para mal? ¿Por qué?",
+    "privacy": "Comenta solo las cartas, sin experiencias personales.",
+    "review": "Volver a leer",
+    "comment": "Comentario opcional (240 caracteres)",
+    "placeholder": "Qué carta, qué frase, por qué…",
+    "erase": "Se borra al revelar el origen y no figura en el CSV.",
+    "reveal": "Ver el origen",
+    "without": "Omitir y ver",
+    "title": "Tres orígenes simulados",
+    "summary": "Abre para releer. No se suman las puntuaciones. Más esfuerzo indica mayor cansancio.",
+    "source0": "Ejemplo de un compañero",
+    "source1": "Ejemplo de una IA",
+    "source2": "Ejemplo de tres roles de IA",
+    "note": "Son estilos ficticios, no cartas reales ni respuestas en vivo. Una IA revisa su texto; tres roles aportan ideas a una sola respuesta.",
+    "another": "Otra historia",
+    "exit": "Borrar y volver",
+    "export": "Descargar CSV de ensayo",
+    "csv": "Solo se descargan orden y notas. Sin nombres, comentarios ni subidas. SIMULATION no indica resultados de investigación.",
+    "saved": "Descarga solicitada. Al salir se borra la página, no el archivo."
   }
 }

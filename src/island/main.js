@@ -1,5 +1,5 @@
 import { locale, t } from './locale.js';
-import { stories, questions, sources } from './letters.js';
+import { stories, questions } from './letters.js';
 import { setAmbience } from './cinema.js';
 import { makeOrderDeck } from './order';
 import shop from './assets/shop.jpg';
@@ -423,7 +423,7 @@ function advance() {
   x.scores.forEach((row) => Object.freeze(row));
   Object.freeze(x.scores);
   render(
-    `<section class="wrap focusSheet"><div class="between"><small class="notice">评分已锁定 · 来源仍隐藏</small>${go(t('study.exit'), 'milkbox', 'textlink')}</div><h1 class="heading">哪一句留在你心里？</h1><p lang="en">Was there a line that stood out to you, positively or negatively? Why?</p><p>只评价回信本身。没有也可以，不必讲自己的经历。</p><details><summary>再看一次三封信</summary>${x.order.map((r, j) => `<h3>${t('study.letter', { number: j + 1 })}</h3>${letter(stories[x.topic].letters[r])}`).join('')}</details><label for="feedback">演练留言（选填，最多 240 字）</label><textarea id="feedback" rows="3" maxlength="240" spellcheck="false" autocomplete="off" placeholder="第几封、哪句话、为什么……"></textarea><small>留言只供演练，揭晓时清空，不写入 CSV。</small><div class="bar">${btn('揭晓模拟来源', 'reveal')}${btn('跳过并揭晓', 'noComment', 'outline')}</div></section>`,
+    `<section class="wrap focusSheet"><div class="between"><small class="notice">${t('reveal.locked')}</small>${go(t('study.exit'), 'milkbox', 'textlink')}</div><h1 class="heading">${t('reveal.line')}</h1><p>${t('reveal.reason')}</p><p>${t('reveal.privacy')}</p><details><summary>${t('reveal.review')}</summary>${x.order.map((r, j) => `<h3>${t('study.letter', { number: j + 1 })}</h3>${letter(stories[x.topic].letters[r])}`).join('')}</details><label for="feedback">${t('reveal.comment')}</label><textarea id="feedback" rows="3" maxlength="240" spellcheck="false" autocomplete="off" placeholder="${t('reveal.placeholder')}"></textarea><small>${t('reveal.erase')}</small><div class="bar">${btn(t('reveal.reveal'), 'reveal')}${btn(t('reveal.without'), 'noComment', 'outline')}</div></section>`,
   );
 }
 function reveal() {
@@ -432,9 +432,9 @@ function reveal() {
   const { topic, order, scores } = x;
   x.phase = 'revealed';
   $('feedback').value = '';
-  render(`<section class="wrap"><p class="notice">${t('study.demo')}</p><h1 class="heading">三封信的模拟来源</h1><p>点击展开重读。五项分别看，不合计。阅读负担越高表示越累。</p>
- <div class="summary">${order.map((role, j) => `<details><summary><b>${t('study.letter', { number: j + 1 })}</b> ${sources[role]}<small>${questions.map((label, q) => t('rating.' + label) + ' ' + showScore(scores[j][q])).join(' ')}</small></summary><div class="paper">${letter(stories[topic].letters[role])}</div></details>`).join('')}</div>
- <p>这里只演示三种写法，并非已收集的真人信件或实测 AI 输出。正式计划中，单助手拟稿后自修，三角色分别思考，再由综合助手写成一封信。</p><div class="bar">${btn('换个情境', 'another')}${go('清空并回店', 'shop', 'outline')}${btn('导出演练 CSV', 'exportTrial', 'textlink')}</div><small>仅导出当前三封信的模拟顺序与分数。无姓名、无留言，不上传。文件带 SIMULATION 标记，不可用于论文结果。</small><p role="status" id="saved"></p></section>`);
+  render(`<section class="wrap"><p class="notice">${t('study.demo')}</p><h1 class="heading">${t('reveal.title')}</h1><p>${t('reveal.summary')}</p>
+ <div class="summary">${order.map((role, j) => `<details><summary><b>${t('study.letter', { number: j + 1 })}</b> ${t('reveal.source' + role)}<small>${questions.map((label, q) => t('rating.' + label) + ' ' + showScore(scores[j][q])).join(' ')}</small></summary><div class="paper">${letter(stories[topic].letters[role])}</div></details>`).join('')}</div>
+ <p>${t('reveal.note')}</p><div class="bar">${btn(t('reveal.another'), 'another')}${go(t('reveal.exit'), 'shop', 'outline')}${btn(t('reveal.export'), 'exportTrial', 'textlink')}</div><small>${t('reveal.csv')}</small><p role="status" id="saved"></p></section>`);
 }
 function exportTrial() {
   const x = ui.exercise;
@@ -454,7 +454,7 @@ function exportTrial() {
   a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-  $('saved').textContent = '已请求下载演练记录。退出后页面清空，下载副本仍在设备上。';
+  $('saved').textContent = t('reveal.saved');
 }
 
 function visit(next, updateURL = true) {

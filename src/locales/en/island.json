@@ -270,5 +270,28 @@
     "lock": "Lock scores",
     "rest": "Skip remaining",
     "missing": "Rate or skip: {{item}}."
+  },
+  "reveal": {
+    "locked": "Scores locked · Sources hidden",
+    "line": "Which line stayed with you?",
+    "reason": "Was there a line that stood out to you, positively or negatively? Why?",
+    "privacy": "Comment only on the replies. No personal stories needed.",
+    "review": "Read the letters again",
+    "comment": "Practice comment (optional, 240 characters)",
+    "placeholder": "Which letter, which line, why…",
+    "erase": "Comments clear on reveal and stay out of the CSV.",
+    "reveal": "Reveal sources",
+    "without": "Skip and reveal",
+    "title": "Three simulated sources",
+    "summary": "Expand to reread. Scores are separate. More effort means more tiring.",
+    "source0": "A classmate · example",
+    "source1": "One AI · example",
+    "source2": "Three AI roles · example",
+    "note": "These are fictional styles, not real student letters or live AI outputs. One AI revises its draft; three roles contribute to one combined reply.",
+    "another": "Try another",
+    "exit": "Clear and return",
+    "export": "Save practice CSV",
+    "csv": "Only the simulated order and scores are downloaded. No names, comments or uploads. SIMULATION files are not research results.",
+    "saved": "Download requested. Leaving clears this page, not your file."
   }
 }
