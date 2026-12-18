@@ -204,17 +204,20 @@ const bottleTopics = [
   {
     accept: true,
     id: 'F',
-    words: /朋友|友谊|合照|落单|疏远|孤独|忽略|friend|photo|left out|replace|lonely|invite/i,
+    words:
+      /朋友|友谊|合照|落单|疏远|孤独|忽略|friend|photo|left out|replace|lonely|invite|友達|友だち|仲間|写真|친구|사진|소외|amig|amistad|foto|soledad/i,
   },
   {
     accept: false,
     id: 'P',
-    words: /妈妈|爸爸|家长|家里|父母|误解|亲子|parent|mom|dad|mother|father|family/i,
+    words:
+      /妈妈|爸爸|家长|家里|父母|误解|亲子|parent|mom|dad|mother|father|family|家族|両親|母|父|부모|엄마|아빠|가족|familia|madre|padre|mamá|papá/i,
   },
   {
     accept: true,
     id: 'S',
-    words: /考试|学业|成绩|分数|努力|学习|数学|作业|test|grade|study|math|exam|school|homework/i,
+    words:
+      /考试|学业|成绩|分数|努力|学习|数学|作业|test|grade|study|math|exam|school|homework|試験|テスト|勉強|成績|시험|공부|수학|학교|nota|escuela|clase|estudi|matemática/i,
   },
 ];
 function readBottle(i) {
