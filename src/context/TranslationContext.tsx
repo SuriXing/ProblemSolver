@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useCallback, useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { SupportedLanguages } from '../types/i18n.types';
-import { savedLanguage, rememberLanguage } from '../utils/languagePreference';
+import { savedLanguage, rememberLanguage, languageKey } from '../utils/languagePreference';
 import { withLocalSuffix } from '../utils/environmentLabel';
 
 interface TranslationContextType {
@@ -16,11 +16,21 @@ export const TranslationProvider: React.FC<{ children: React.ReactNode }> = ({ c
   const { i18n } = useTranslation();
 
   useEffect(() => {
-    // 初始化时从 localStorage 读取语言设置
-    const preference = savedLanguage();
-    if (preference) {
-      i18n.changeLanguage(preference);
-    }
+    // A visitor can switch language in a second tab or return via the back cache.
+    const refresh = () => {
+      const preference = savedLanguage();
+      if (preference && i18n.language !== preference) void i18n.changeLanguage(preference);
+    };
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === languageKey) refresh();
+    };
+    refresh();
+    window.addEventListener('pageshow', refresh);
+    window.addEventListener('storage', onStorage);
+    return () => {
+      window.removeEventListener('pageshow', refresh);
+      window.removeEventListener('storage', onStorage);
+    };
   }, [i18n]);
 
   const changeLanguage = useCallback(async (lang: SupportedLanguages) => {
