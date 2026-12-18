@@ -31,7 +31,18 @@ const letter = (text) => `<div class="letter" lang="en"><p>${text}</p></div>`;
 function render(html, moveFocus = true) {
   const surface = document.getElementById('stationPanel') || stage;
   surface.innerHTML = html;
-  surface.scrollTop = 0;
+  if (!ui.repainting) surface.scrollTop = 0;
+  refreshNav();
+  if (moveFocus && !ui.repainting) {
+    window.scrollTo(0, 0);
+    const title = stage.querySelector('h1');
+    if (title) {
+      title.tabIndex = -1;
+      title.focus({ preventScroll: true });
+    }
+  }
+}
+function refreshNav() {
   document.querySelector('nav [data-page=island]').textContent =
     lastWorld?.inside && ui.page !== 'island' ? t('shell.inside') : t('shell.island');
   $('night').setAttribute(
@@ -41,15 +52,6 @@ function render(html, moveFocus = true) {
   document
     .querySelector('nav [data-page=island]')
     .setAttribute('aria-pressed', ['island', 'beach', 'lighthouse', 'lookout'].includes(ui.page));
-
-  if (moveFocus) {
-    window.scrollTo(0, 0);
-    const title = stage.querySelector('h1');
-    if (title) {
-      title.tabIndex = -1;
-      title.focus({ preventScroll: true });
-    }
-  }
 }
 function dialog(title, content, actions) {
   box.innerHTML = `<h2 id="dialogTitle">${title}</h2><p>${content}</p><div class="bar">${actions}</div>`;
@@ -72,12 +74,14 @@ function street() {
     ['table', 'Mentor Table', t('shop.table')],
     ['milkbox', t('shop.lab'), t('shop.morning')],
   ];
+  ui.redraw = street;
   render(`<section class="scene scene--shop"><img class="art" src="${shop}" alt="${t('shop.image')}"><div class="shade"></div>
  <div class="sceneText"><p class="kicker">${t('shop.kicker')}</p><h1>${t('shell.title')}</h1><p>${t('shop.intro')}</p><div class="coverActions">${actions}</div></div>
  <div class="stageFoot">${links.map(([id, place, label]) => `<button data-page="${id}" class="sceneLink" ${id === 'shop' ? 'aria-current="page"' : ''}><img src="${images[id]}" alt=""><span><small>${place}</small>${label}</span></button>`).join('')}
  <div class="fine">${t('shop.local')}<br>${t('shop.private')}</div></div></section>`);
 }
 function writing() {
+  ui.redraw = writing;
   render(`<section class="wrap"><div class="between">${go(t('desk.back'), '' + ui.returnTo, 'textlink')}<span class="notice">${t('desk.local')}</span></div><h1 class="heading">${t('desk.title')}</h1>
     <div class="write"><div><p class="fine">${t('desk.privacy')}</p></div>
     <div><div class="paper"><label for="draft">${t('desk.dear')}</label><textarea id="draft" maxlength="600" rows="6" autocomplete="off" spellcheck="false" autocorrect="off" placeholder="${t('desk.placeholder')}"></textarea><div class="between">${btn(t('desk.sample'), 'fill', 'textlink')}<small id="count"></small></div></div>
@@ -97,12 +101,14 @@ function folded() {
     $('draft').focus();
     return;
   }
+  ui.redraw = folded;
   render(
     `<section class="wrap"><p class="notice">${t('desk.preview')}</p><h1 class="heading">${t('desk.review')}</h1><div class="paper folded"><p id="copy"></p></div><div class="bar">${btn(t('desk.edit'), 'edit', 'outline')}${go(t('desk.cancel'), ui.returnTo, 'outline')}${btn(t('desk.label'), 'intent')}</div><p class="fine rule">${t('desk.erase')}</p></section>`,
   );
   $('copy').textContent = ui.draft;
 }
 function round() {
+  ui.redraw = round;
   render(`<section class="stationSheet"><div class="between">${go(lastWorld?.inside ? t('mentor.back') : t('milk.back'), 'island', 'textlink')}<small>${t('mentor.mock')}</small></div>
     <h1>Mentor Table</h1><p>${t('mentor.intro')}</p>
     <div class="strip" id="topics">${stories.map((a, i) => btn(t('topics.' + a.id), 'topic' + i, '')).join('')}</div>
@@ -151,6 +157,7 @@ function setupStation(next) {
     });
 }
 function milkbox() {
+  ui.redraw = milkbox;
   render(`<section class="stationSheet"><div class="between">${go(t('milk.back'), 'island', 'textlink')}<small>${t('milk.label')}</small></div>
  <h1>${t('milk.title')}</h1><p>${t('milk.hint')}</p>
  <label for="milkNote" class="srOnly">${t('milk.body')}</label><textarea spellcheck="false" autocomplete="off" id="milkNote" rows="5" maxlength="600" placeholder="${t('milk.placeholder')}"></textarea>
@@ -158,13 +165,14 @@ function milkbox() {
  <div class="bar">${btn(t('milk.fold'), 'sealMilk')}${btn(t('milk.clear'), 'cleanMilk', 'textlink')}</div><p id="milkHint" role="status"></p>
  <div class="labDoor"><strong>${t('milk.name')}</strong><p>${t('milk.notice')}</p>${go(t('milk.start'), 'choose', 'outline')}</div></section>`);
 }
-function readingLight() {
+function readingLight(received = false) {
   render(
     `<section class="stationSheet"><div class="between">${go(t('milk.back'), 'island', 'textlink')}<small>${t('beacon.label')}</small></div><h1>${t('beacon.title')}</h1><p>${t('beacon.intro')}</p><div class="beacon"><div class="strip">${btn(t('beacon.wait'), 'empty', '')}${btn(t('beacon.open'), 'received', '')}</div><div class="paper" id="beaconState" aria-live="polite"></div></div><div class="bar">${go(t('beacon.watch'), 'lookout')}${go(t('beacon.find'), 'beach', 'textlink')}</div></section>`,
   );
-  beacon(false);
+  beacon(received);
 }
 function lookout() {
+  ui.redraw = lookout;
   render(
     `<section class="lookoutControls"><h1>${t('map.lookout')}</h1>${go(t('beacon.return'), 'island', 'outline')}</section>`,
   );
@@ -253,6 +261,7 @@ function beach(i = -1) {
             `<button data-action="bottle${j}"><strong>${v.tag} · ${v.title}</strong><small>${bottleLabel(j)}</small></button>`,
         )
         .join('')}</div>`;
+  ui.redraw = () => beach(i);
   render(
     `<section class="scene shore"><img class="art" src="${coast}" alt="${t('beach.image')}"><div class="shade"></div><div class="shoreCard"><small>${t('beach.notice')}</small><h1>${b ? b.title : t('beach.title')}</h1>${body}${options}<div class="bar">${b?.accept && !returned.has(i) ? btn(t('beach.reply'), 'bottleReply') : ''}${b ? btn(t('beach.return'), 'seaList', 'outline') : btn(t('beach.drift'), 'drift')}${go(lastWorld?.inside ? t('beach.room') : t('beach.island'), 'island', 'textlink')}${go(t('beach.write'), 'write', 'textlink')}</div></div></section>`,
   );
@@ -261,6 +270,7 @@ function respondBottle(preview = false) {
   const i = ui.bottle,
     b = readBottle(i);
   if (!b?.accept || returned.has(i)) return;
+  ui.redraw = () => respondBottle(preview);
   render(
     `<section class="wrap focusSheet"><small class="notice">${b.tag} · ${t('beach.invited')} / ${t('shell.demo')}</small><h1 class="heading">${preview ? t('reply.confirm') : t('reply.title')}</h1><div class="paper"><small>${b.title}</small><p>${b.body}</p></div><p class="answerHint">${preview ? t('reply.warning') : t('reply.help')}</p>${preview ? '<div class="paper folded" id="replyCopy"></div>' : `<label for="replyText">${t('reply.label')}</label><textarea id="replyText" maxlength="500" autocomplete="off" placeholder="${t('reply.placeholder')}"></textarea>`}<div class="bar">${preview ? btn(t('reply.send'), 'bottleSend') + btn(t('desk.edit'), 'bottleReply', 'outline') : btn(t('reply.preview'), 'bottlePreview')}${btn(t('reply.cancel'), 'bottleCancel', 'textlink')}</div><p class="notice" id="replyWarning" role="status"></p></section>`,
   );
@@ -271,12 +281,14 @@ function respondBottle(preview = false) {
   }
 }
 function beacon(show) {
+  ui.redraw = () => readingLight(show);
   $('beaconState').textContent = show ? t('beacon.sample') : t('beacon.empty');
   stage
     .querySelectorAll('.beacon .strip button')
     .forEach((b, j) => b.setAttribute('aria-pressed', j === Number(show)));
 }
 function intent() {
+  ui.redraw = intent;
   render(
     `<section class="wrap focusSheet"><small class="notice">${t('label.notice')}</small><h1 class="heading">${t('label.title')}</h1><p>${t('label.help')}</p><div class="options">${[
       ['read', t('label.listen'), t('label.none')],
@@ -310,9 +322,7 @@ function handleShore(a) {
     const yes = a === 'send-wait';
     box.close();
     ui.draft = '';
-    render(
-      `<section class="wrap focusSheet"><small class="notice">${t('label.done')}</small><h1 class="heading">${yes ? t('beach.invited') : t('label.listen')}</h1><p>${yes ? t('label.waiting') : t('label.finish')}</p><div class="bar">${yes ? go(t('label.visit'), 'lighthouse', 'solid') : ''}${go(t('label.pick'), 'beach')}${go(t('beach.island'), 'island', 'textlink')}</div></section>`,
-    );
+    delivery(yes);
     return true;
   }
   if (a === 'seaList') {
@@ -340,9 +350,7 @@ function handleShore(a) {
     if (!bottleTopics[ui.bottle]?.accept || returned.has(ui.bottle) || !ui.replyDraft) return true;
     returned.add(ui.bottle);
     ui.replyDraft = '';
-    render(
-      `<section class="wrap focusSheet"><small class="notice">${t('reply.receipt')}</small><h1 class="heading">${t('reply.end')}</h1><p>${t('reply.journey')}</p><div class="bar">${btn(t('reply.beach'), 'seaList')}${go(t('reply.walk'), 'island', 'outline')}</div></section>`,
-    );
+    receipt();
     return true;
   }
   if (a === 'empty' || a === 'received') {
@@ -379,6 +387,7 @@ function handleShore(a) {
 
 const nextOrder = makeOrderDeck(stories.length);
 function choose() {
+  ui.redraw = choose;
   render(`<section class="wrap"><div class="between">${go(t('study.back'), 'milkbox', 'textlink')}<span class="notice">${t('study.demo')}</span></div><h1 class="heading" >${t('milk.name')}</h1>
  <p>${t('study.choose')}</p>
  <p class="fine">${t('study.explain')}</p>
@@ -393,6 +402,7 @@ function grade() {
   const x = ui.exercise;
   if (!x || x.phase !== 'reading') return;
   const { topic, order, scores, index } = x;
+  ui.redraw = grade;
   render(`<section class="wrap study"><div class="between"><span class="notice">${t('study.demo')}</span>${go(t('study.exit'), 'milkbox', 'textlink')}</div>
  <div class="stepper" >${t('milk.name')} / ${t('study.progress', { number: index + 1 })}</div><h1>${t('study.letter', { number: index + 1 })}</h1>${note(topic)}
  <div class="columns"><div class="paper">${letter(stories[topic].letters[order[index]])}</div>
@@ -422,19 +432,14 @@ function advance() {
   x.phase = 'locked';
   x.scores.forEach((row) => Object.freeze(row));
   Object.freeze(x.scores);
-  render(
-    `<section class="wrap focusSheet"><div class="between"><small class="notice">${t('reveal.locked')}</small>${go(t('study.exit'), 'milkbox', 'textlink')}</div><h1 class="heading">${t('reveal.line')}</h1><p>${t('reveal.reason')}</p><p>${t('reveal.privacy')}</p><details><summary>${t('reveal.review')}</summary>${x.order.map((r, j) => `<h3>${t('study.letter', { number: j + 1 })}</h3>${letter(stories[x.topic].letters[r])}`).join('')}</details><label for="feedback">${t('reveal.comment')}</label><textarea id="feedback" rows="3" maxlength="240" spellcheck="false" autocomplete="off" placeholder="${t('reveal.placeholder')}"></textarea><small>${t('reveal.erase')}</small><div class="bar">${btn(t('reveal.reveal'), 'reveal')}${btn(t('reveal.without'), 'noComment', 'outline')}</div></section>`,
-  );
+  locked();
 }
 function reveal() {
   const x = ui.exercise;
   if (!x || x.phase !== 'locked') return;
-  const { topic, order, scores } = x;
   x.phase = 'revealed';
   $('feedback').value = '';
-  render(`<section class="wrap"><p class="notice">${t('study.demo')}</p><h1 class="heading">${t('reveal.title')}</h1><p>${t('reveal.summary')}</p>
- <div class="summary">${order.map((role, j) => `<details><summary><b>${t('study.letter', { number: j + 1 })}</b> ${t('reveal.source' + role)}<small>${questions.map((label, q) => t('rating.' + label) + ' ' + showScore(scores[j][q])).join(' ')}</small></summary><div class="paper">${letter(stories[topic].letters[role])}</div></details>`).join('')}</div>
- <p>${t('reveal.note')}</p><div class="bar">${btn(t('reveal.another'), 'another')}${go(t('reveal.exit'), 'shop', 'outline')}${btn(t('reveal.export'), 'exportTrial', 'textlink')}</div><small>${t('reveal.csv')}</small><p role="status" id="saved"></p></section>`);
+  results();
 }
 function exportTrial() {
   const x = ui.exercise;
@@ -457,6 +462,32 @@ function exportTrial() {
   $('saved').textContent = t('reveal.saved');
 }
 
+function locked() {
+  const x = ui.exercise;
+  ui.redraw = locked;
+  render(
+    `<section class="wrap focusSheet"><div class="between"><small class="notice">${t('reveal.locked')}</small>${go(t('study.exit'), 'milkbox', 'textlink')}</div><h1 class="heading">${t('reveal.line')}</h1><p>${t('reveal.reason')}</p><p>${t('reveal.privacy')}</p><details><summary>${t('reveal.review')}</summary>${x.order.map((r, j) => `<h3>${t('study.letter', { number: j + 1 })}</h3>${letter(stories[x.topic].letters[r])}`).join('')}</details><label for="feedback">${t('reveal.comment')}</label><textarea id="feedback" rows="3" maxlength="240" spellcheck="false" autocomplete="off" placeholder="${t('reveal.placeholder')}"></textarea><small>${t('reveal.erase')}</small><div class="bar">${btn(t('reveal.reveal'), 'reveal')}${btn(t('reveal.without'), 'noComment', 'outline')}</div></section>`,
+  );
+}
+function results() {
+  const { topic, order, scores } = ui.exercise;
+  ui.redraw = results;
+  render(`<section class="wrap"><p class="notice">${t('study.demo')}</p><h1 class="heading">${t('reveal.title')}</h1><p>${t('reveal.summary')}</p>
+ <div class="summary">${order.map((role, j) => `<details><summary><b>${t('study.letter', { number: j + 1 })}</b> ${t('reveal.source' + role)}<small>${questions.map((label, q) => t('rating.' + label) + ' ' + showScore(scores[j][q])).join(' ')}</small></summary><div class="paper">${letter(stories[topic].letters[role])}</div></details>`).join('')}</div>
+ <p>${t('reveal.note')}</p><div class="bar">${btn(t('reveal.another'), 'another')}${go(t('reveal.exit'), 'shop', 'outline')}${btn(t('reveal.export'), 'exportTrial', 'textlink')}</div><small>${t('reveal.csv')}</small><p role="status" id="saved"></p></section>`);
+}
+function delivery(yes) {
+  ui.redraw = () => delivery(yes);
+  render(
+    `<section class="wrap focusSheet"><small class="notice">${t('label.done')}</small><h1 class="heading">${yes ? t('beach.invited') : t('label.listen')}</h1><p>${yes ? t('label.waiting') : t('label.finish')}</p><div class="bar">${yes ? go(t('label.visit'), 'lighthouse', 'solid') : ''}${go(t('label.pick'), 'beach')}${go(t('beach.island'), 'island', 'textlink')}</div></section>`,
+  );
+}
+function receipt() {
+  ui.redraw = receipt;
+  render(
+    `<section class="wrap focusSheet"><small class="notice">${t('reply.receipt')}</small><h1 class="heading">${t('reply.end')}</h1><p>${t('reply.journey')}</p><div class="bar">${btn(t('reply.beach'), 'seaList')}${go(t('reply.walk'), 'island', 'outline')}</div></section>`,
+  );
+}
 function visit(next, updateURL = true) {
   if (
     ![
@@ -475,6 +506,7 @@ function visit(next, updateURL = true) {
   const old = ui.page;
   setAmbience(next, old);
   unmountWorld();
+  ui.redraw = null;
   ui.page = next;
   ui.exercise = null;
   ui.draft = '';
@@ -497,12 +529,53 @@ function visit(next, updateURL = true) {
     ui.returnTo = old === 'island' ? 'island' : 'shop';
     writing();
   } else if (next === 'round') round();
-  else if (next === 'quiet')
-    render(
-      `<section class="scene scene--table rest"><img class="art" alt="${t('mentor.view')}" src="${table}"><div class="shade"></div><div class="sceneText"><h1>${t('mentor.rest')}</h1><div class="bar">${go(t('mentor.window'), 'table')}${go(t('mentor.shop'), 'shop', 'textlink')}</div></div></section>`,
-    );
+  else if (next === 'quiet') quiet();
   else choose();
 }
+function quiet() {
+  ui.redraw = quiet;
+  render(
+    `<section class="scene scene--table rest"><img class="art" alt="${t('mentor.view')}" src="${table}"><div class="shade"></div><div class="sceneText"><h1>${t('mentor.rest')}</h1><div class="bar">${go(t('mentor.window'), 'table')}${go(t('mentor.shop'), 'shop', 'textlink')}</div></div></section>`,
+  );
+}
+// Redraw just the active sheet. Never navigate, roll a new order, retransmit
+// actions, or put drafts into a persistent store on a preference change.
+locale.on('languageChanged', () => {
+  refreshNav();
+  if ($('islandMount')) {
+    $('islandMount').setAttribute('aria-label', t('map.region'));
+    if (stage.querySelector('.fallbackIsland')) showIsland();
+    return;
+  }
+  if (!ui.redraw) return;
+  const fields = [...stage.querySelectorAll('textarea')].map((el) => [
+    el.id,
+    el.value,
+    el.selectionStart,
+    el.selectionEnd,
+  ]);
+  const details = [...stage.querySelectorAll('details')].map((el) => el.open);
+  const focus = document.activeElement;
+  const scroll = window.scrollY;
+  ui.repainting = true;
+  try {
+    ui.redraw();
+  } finally {
+    ui.repainting = false;
+  }
+  for (const [id, value, start, end] of fields) {
+    const el = $(id);
+    if (!el) continue;
+    el.value = value;
+    el.setSelectionRange(start, end);
+    if (el.id === 'draft') el.oninput();
+    if (focus?.id === id) el.focus({ preventScroll: true });
+  }
+  stage.querySelectorAll('details').forEach((el, i) => {
+    el.open = !!details[i];
+  });
+  window.scrollTo(0, scroll);
+});
 $('info').onclick = info;
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button');
