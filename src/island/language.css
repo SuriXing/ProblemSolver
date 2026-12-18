@@ -93,3 +93,54 @@ header #info:after {
     min-height: calc(100dvh - var(--header-height, 96px));
   }
 }
+
+/* The rating scale must fit five numbers and a localized Skip target. */
+#stationPanel .grade .scores {
+  grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(68px, 1.4fr);
+  gap: 4px;
+}
+#stationPanel .grade .scores span {
+  min-height: 44px;
+  height: auto;
+  line-height: 1.25;
+  text-align: center;
+}
+#stationPanel .grade .scores label:last-child span {
+  font-size: 14px;
+}
+#stationPanel .study .bar button {
+  white-space: normal;
+}
+#stationPanel .study .columns > *,
+#stationPanel .grade {
+  min-width: 0;
+}
+#stationPanel .study .grade legend {
+  max-width: 100%;
+  line-height: 1.45;
+}
+.sceneLink {
+  white-space: normal;
+  min-width: 0;
+}
+@media (max-width: 1020px) {
+  body[data-view='choose'] #stationPanel .study .columns {
+    display: block;
+  }
+}
+@media (max-width: 440px) {
+  .stageFoot .sceneLink {
+    flex: 1;
+    line-height: 1.35;
+  }
+  .stageFoot .sceneLink img {
+    display: none;
+  }
+  .study .between,
+  #stationPanel .between {
+    flex-wrap: wrap;
+  }
+  .study .between .notice {
+    max-width: 100%;
+  }
+}

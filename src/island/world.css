@@ -209,3 +209,15 @@
     padding: 6px 8px;
   }
 }
+
+.ni-world .ni-help,
+.ni-world .ni-action {
+  width: max-content;
+  max-width: calc(100% - 20px);
+  white-space: normal;
+}
+.ni-world .ni-list {
+  padding: 12px;
+  align-content: safe center;
+  touch-action: pan-y;
+}
