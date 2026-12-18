@@ -16,6 +16,7 @@ function localizeHeader() {
   $('logo').setAttribute('aria-label', t('shell.logo'));
   document.querySelector('nav').setAttribute('aria-label', t('shell.nav'));
   $('night').textContent = t('shell.shop');
+  $('classic').textContent = t('classic.label');
   $('info').textContent = t('shell.info');
 }
 localizeHeader();
@@ -576,6 +577,14 @@ locale.on('languageChanged', () => {
   });
   window.scrollTo(0, scroll);
 });
+$('classic').onclick = () => {
+  dialog(
+    t('classic.leave'),
+    t('classic.warning'),
+    btn(t('confirm.stay'), 'dismiss', 'outline') +
+      `<a class="solid" id="openClassic" href="${import.meta.env.BASE_URL}#/" rel="noreferrer">${t('classic.enter')}</a>`,
+  );
+};
 $('info').onclick = info;
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button');

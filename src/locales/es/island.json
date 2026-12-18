@@ -293,5 +293,11 @@
     "export": "Descargar CSV de ensayo",
     "csv": "Solo se descargan orden y notas. Sin nombres, comentarios ni subidas. SIMULATION no indica resultados de investigación.",
     "saved": "Descarga solicitada. Al salir se borra la página, no el archivo."
+  },
+  "classic": {
+    "label": "Clásico",
+    "leave": "¿Entrar en AnonCafe Clásico?",
+    "warning": "En Clásico las publicaciones y respuestas son reales. Al salir se borran los borradores y las puntuaciones. No se transfieren a Clásico.",
+    "enter": "Ir a Clásico"
   }
 }

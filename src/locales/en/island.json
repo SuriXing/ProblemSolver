@@ -293,5 +293,11 @@
     "export": "Save practice CSV",
     "csv": "Only the simulated order and scores are downloaded. No names, comments or uploads. SIMULATION files are not research results.",
     "saved": "Download requested. Leaving clears this page, not your file."
+  },
+  "classic": {
+    "label": "Classic",
+    "leave": "Open AnonCafe Classic?",
+    "warning": "Classic is for real posts and replies, not practice. Leaving clears your drafts and ratings. They won’t be copied to Classic.",
+    "enter": "Go to Classic"
   }
 }
