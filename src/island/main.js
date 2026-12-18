@@ -1,5 +1,5 @@
 import { locale, t } from './locale.js';
-import { stories, questions, scales, sources } from './letters.js';
+import { stories, questions, sources } from './letters.js';
 import { setAmbience } from './cinema.js';
 import { makeOrderDeck } from './order';
 import shop from './assets/shop.jpg';
@@ -388,6 +388,7 @@ function start(topic) {
   ui.exercise = { topic, order: nextOrder(topic), scores: [[], [], []], index: 0, phase: 'reading' };
   grade();
 }
+const showScore = (value) => (value === 'SKIP' ? t('rating.skip') : value);
 function grade() {
   const x = ui.exercise;
   if (!x || x.phase !== 'reading') return;
@@ -395,12 +396,12 @@ function grade() {
   render(`<section class="wrap study"><div class="between"><span class="notice">${t('study.demo')}</span>${go(t('study.exit'), 'milkbox', 'textlink')}</div>
  <div class="stepper" >${t('milk.name')} / ${t('study.progress', { number: index + 1 })}</div><h1>${t('study.letter', { number: index + 1 })}</h1>${note(topic)}
  <div class="columns"><div class="paper">${letter(stories[topic].letters[order[index]])}</div>
- <div class="rating"><h2>${t('study.imagine')}</h2><span class="anchor">${scales.map((t, i) => `<span lang="en">${i + 1} ${t}</span>`).join(' ')}<br>1 完全没有，5 非常强。阅读负担分数越高，表示越累。</span>
- ${questions.map(([zh, en], q) => `<fieldset class="grade"><legend><strong>${zh}</strong><span lang="en">${en}</span></legend><div class="scores">${[1, 2, 3, 4, 5, '跳过'].map((v, j) => `<label><input type="radio" name="q${q}" value="${v}" ${v === scores[index][q] ? 'checked' : ''} aria-label="${v}${j === 5 ? '' : ' ' + scales[j]}"><span>${v}</span></label>`).join('')}</div></fieldset>`).join('')}
- <div class="bar">${index ? btn('上一封', 'previous', 'outline') : ''}${btn(index < 2 ? '下一封' : '锁定评分', 'advance')}${btn('跳过余项', 'skip', 'textlink')}</div><p class="status" id="error" role="status"></p></div></div></section>`);
+ <div class="rating"><h2>${t('study.imagine')}</h2><span class="anchor">${[1, 2, 3, 4, 5].map((v) => `${v} ${t('rating.s' + v)}`).join(' · ')}<br>${t('rating.hint')}</span>
+ ${questions.map((key, q) => `<fieldset class="grade"><legend><strong>${t('rating.' + key)}</strong><span>${t('rating.q' + q)}</span></legend><div class="scores">${[1, 2, 3, 4, 5, 'SKIP'].map((v) => `<label><input type="radio" name="q${q}" value="${v}" ${v === scores[index][q] ? 'checked' : ''} aria-label="${v === 'SKIP' ? showScore(v) : v + ' ' + t('rating.s' + v)}"><span>${showScore(v)}</span></label>`).join('')}</div></fieldset>`).join('')}
+ <div class="bar">${index ? btn(t('rating.previous'), 'previous', 'outline') : ''}${btn(index < 2 ? t('rating.next') : t('rating.lock'), 'advance')}${btn(t('rating.rest'), 'skip', 'textlink')}</div><p class="status" id="error" role="status"></p></div></div></section>`);
   for (const input of stage.querySelectorAll('input'))
     input.onchange = () => {
-      scores[index][+input.name.slice(1)] = input.value === '跳过' ? '跳过' : +input.value;
+      scores[index][+input.name.slice(1)] = input.value === 'SKIP' ? 'SKIP' : +input.value;
       $('error').textContent = '';
     };
 }
@@ -409,7 +410,7 @@ function advance() {
   if (!x || x.phase !== 'reading') return;
   for (let i = 0; i < questions.length; i++)
     if (!x.scores[x.index][i]) {
-      $('error').textContent = '还有「' + questions[i][0] + '」未选。也可以跳过。';
+      $('error').textContent = t('rating.missing', { item: t('rating.' + questions[i]) });
       stage.querySelector(`[name=q${i}]`).focus();
       return;
     }
@@ -432,7 +433,7 @@ function reveal() {
   x.phase = 'revealed';
   $('feedback').value = '';
   render(`<section class="wrap"><p class="notice">${t('study.demo')}</p><h1 class="heading">三封信的模拟来源</h1><p>点击展开重读。五项分别看，不合计。阅读负担越高表示越累。</p>
- <div class="summary">${order.map((role, j) => `<details><summary><b>${t('study.letter', { number: j + 1 })}</b> ${sources[role]}<small>${questions.map(([label], q) => label + ' ' + scores[j][q]).join(' ')}</small></summary><div class="paper">${letter(stories[topic].letters[role])}</div></details>`).join('')}</div>
+ <div class="summary">${order.map((role, j) => `<details><summary><b>${t('study.letter', { number: j + 1 })}</b> ${sources[role]}<small>${questions.map((label, q) => t('rating.' + label) + ' ' + showScore(scores[j][q])).join(' ')}</small></summary><div class="paper">${letter(stories[topic].letters[role])}</div></details>`).join('')}</div>
  <p>这里只演示三种写法，并非已收集的真人信件或实测 AI 输出。正式计划中，单助手拟稿后自修，三角色分别思考，再由综合助手写成一封信。</p><div class="bar">${btn('换个情境', 'another')}${go('清空并回店', 'shop', 'outline')}${btn('导出演练 CSV', 'exportTrial', 'textlink')}</div><small>仅导出当前三封信的模拟顺序与分数。无姓名、无留言，不上传。文件带 SIMULATION 标记，不可用于论文结果。</small><p role="status" id="saved"></p></section>`);
 }
 function exportTrial() {
@@ -442,14 +443,7 @@ function exportTrial() {
     id = stories[x.topic].id,
     seq = x.order.map((i) => key[i]).join('');
   const rows = x.order.map((r, i) =>
-    [
-      'SIMULATION_ONLY',
-      id,
-      seq,
-      i + 1,
-      key[r],
-      ...x.scores[i].map((v) => (v === '跳过' ? 'SKIP' : v)),
-    ].join(','),
+    ['SIMULATION_ONLY', id, seq, i + 1, key[r], ...x.scores[i]].join(','),
   );
   const csv = [
     'mode,case_id,order,position,simulated_source,understood,comfort,genuine,perspective,burden',
@@ -600,8 +594,8 @@ document.addEventListener('click', (e) => {
     let x = ui.exercise;
     for (let i = 0; i < 5; i++)
       if (!x.scores[x.index][i]) {
-        x.scores[x.index][i] = '跳过';
-        stage.querySelector(`[name=q${i}][value=跳过]`).checked = true;
+        x.scores[x.index][i] = 'SKIP';
+        stage.querySelector(`[name=q${i}][value=SKIP]`).checked = true;
       }
     $('error').textContent = '';
     stage.querySelector('[data-action=advance]').focus();

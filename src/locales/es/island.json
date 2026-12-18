@@ -246,5 +246,29 @@
     "letter": "Carta {{number}}",
     "progress": "{{number}} de 3",
     "imagine": "Imagina que estás en su lugar."
+  },
+  "rating": {
+    "understood": "Comprensión",
+    "comfort": "Consuelo",
+    "genuine": "Sinceridad",
+    "perspective": "Otra perspectiva",
+    "burden": "Esfuerzo",
+    "q0": "¿Hasta qué punto sentiste que te comprendían?",
+    "q1": "¿Cuánto consuelo te dio la respuesta?",
+    "q2": "¿Qué tan sincera te pareció la respuesta?",
+    "q3": "¿Cuánto te ayudó a ver otro punto de vista?",
+    "q4": "¿Cuánto te cansó leer la respuesta?",
+    "s1": "Nada",
+    "s2": "Un poco",
+    "s3": "Algo",
+    "s4": "Mucho",
+    "s5": "Muchísimo",
+    "hint": "Más esfuerzo significa más cansancio.",
+    "skip": "Omitir",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "lock": "Confirmar",
+    "rest": "Omitir el resto",
+    "missing": "Puntúa u omite: {{item}}."
   }
 }

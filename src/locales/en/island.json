@@ -246,5 +246,29 @@
     "letter": "Letter {{number}}",
     "progress": "{{number}} of 3",
     "imagine": "Imagine you’re the student."
+  },
+  "rating": {
+    "understood": "Understood",
+    "comfort": "Comfort",
+    "genuine": "Sincerity",
+    "perspective": "New perspective",
+    "burden": "Reading effort",
+    "q0": "How understood did you feel?",
+    "q1": "How comforting was this reply?",
+    "q2": "How genuine did this reply feel?",
+    "q3": "How much did this reply help you see a new perspective?",
+    "q4": "How tiring was this reply to read?",
+    "s1": "Not at all",
+    "s2": "A little",
+    "s3": "Somewhat",
+    "s4": "Very",
+    "s5": "Extremely",
+    "hint": "Higher effort means more tiring.",
+    "skip": "Skip",
+    "previous": "Previous",
+    "next": "Next",
+    "lock": "Lock scores",
+    "rest": "Skip remaining",
+    "missing": "Rate or skip: {{item}}."
   }
 }

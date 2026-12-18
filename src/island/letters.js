@@ -29,14 +29,7 @@ const stories = [
     ],
   },
 ];
-const questions = [
-  ['被理解', 'How understood did you feel?'],
-  ['安慰', 'How comforting was this reply?'],
-  ['真诚', 'How genuine did this reply feel?'],
-  ['新视角', 'How much did this reply help you see a new perspective?'],
-  ['阅读负担', 'How tiring was this reply to read?'],
-];
-const scales = ['Not at all', 'A little', 'Somewhat', 'Very', 'Extremely'];
+const questions = ['understood', 'comfort', 'genuine', 'perspective', 'burden'];
 const sources = ['同龄人风格样例', '单 AI 风格样例', '三角色综合回信样例'];
 
-export { stories, questions, scales, sources };
+export { stories, questions, sources };
