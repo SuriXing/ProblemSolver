@@ -147,7 +147,7 @@ const views = {
 function setupStation(next) {
   const kind = views[next];
   if (!kind) return;
-  stage.innerHTML = `<div class="station" data-kind="${kind}"><div id="liveSet" aria-hidden="true"></div><div id="stationPanel"></div></div>`;
+  stage.innerHTML = `<div class="station" data-kind="${kind}"><div id="liveSet" aria-hidden="true" data-fallback="${t('shell.island')}"></div><div id="stationPanel"></div></div>`;
   const host = $('liveSet');
   import('./station.js')
     .then(({ mountStation }) => {
@@ -548,6 +548,7 @@ locale.on('languageChanged', () => {
     if (stage.querySelector('.fallbackIsland')) showIsland();
     return;
   }
+  if ($('liveSet')) $('liveSet').dataset.fallback = t('shell.island');
   if (!ui.redraw) return;
   const fields = [...stage.querySelectorAll('textarea')].map((el) => [
     el.id,

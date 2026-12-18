@@ -133,13 +133,6 @@
   }
 }
 @media (max-width: 365px) {
-  #info {
-    font-size: 0;
-  }
-  #info:after {
-    content: '说明';
-    font-size: 12px;
-  }
   nav button {
     padding-inline: 4px;
   }

@@ -206,13 +206,6 @@ body:not([data-view='choose']) #responses p {
     font-size: 12px;
     padding: 0 5px;
   }
-  #info {
-    font-size: 0;
-  }
-  #info:after {
-    content: '说明';
-    font-size: 12px;
-  }
   #sound {
     gap: 3px;
   }
@@ -237,8 +230,7 @@ body:not([data-view='choose']) #responses p {
   .utilities {
     gap: 4px;
   }
-  #sound,
-  #info:after {
+  #sound {
     font-size: 11px;
   }
 }

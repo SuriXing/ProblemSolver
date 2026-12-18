@@ -252,7 +252,7 @@ body[data-view='milkbox'] .station #stationPanel .bar {
 }
 #liveSet.fallback:before,
 #liveSet:not(:has(canvas)):before {
-  content: '夜信岛';
+  content: attr(data-fallback);
   position: absolute;
   left: 12%;
   top: 42%;
