@@ -196,5 +196,22 @@
     "room": "Inside",
     "island": "Back to island",
     "write": "Write my own"
+  },
+  "reply": {
+    "confirm": "Put the reply in the bottle?",
+    "title": "Reply to the writer",
+    "warning": "The simulation clears your text. No ongoing chat.",
+    "help": "Use fictional details. No names or contact information. This is a single reply.",
+    "label": "Your reply (local preview only)",
+    "placeholder": "When I read that line…",
+    "send": "Simulate reply",
+    "preview": "Preview reply",
+    "cancel": "Clear and return",
+    "empty": "Write a line or go back.",
+    "receipt": "Practice complete · Text cleared, nothing sent",
+    "end": "One letter is enough.",
+    "journey": "In the story, your reply returns to the lighthouse mailbox. No more replies or chats.",
+    "beach": "Back to beach",
+    "walk": "Keep walking"
   }
 }

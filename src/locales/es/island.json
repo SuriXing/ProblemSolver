@@ -196,5 +196,22 @@
     "room": "Interior",
     "island": "Volver a la isla",
     "write": "Escribir mi carta"
+  },
+  "reply": {
+    "confirm": "¿Dejar la respuesta en la botella?",
+    "title": "Responder a quien escribió",
+    "warning": "La simulación borra el texto. No hay chat.",
+    "help": "Usa solo datos ficticios. No incluyas nombres ni contacto. Solo hay una respuesta.",
+    "label": "Tu respuesta (solo vista previa)",
+    "placeholder": "Al leer esa frase…",
+    "send": "Simular respuesta",
+    "preview": "Vista previa",
+    "cancel": "Borrar y volver",
+    "empty": "Escribe algo o vuelve atrás.",
+    "receipt": "Fin del ensayo · Texto borrado, nada enviado",
+    "end": "Una carta basta.",
+    "journey": "En la historia, la respuesta vuelve al faro. No hay más respuestas ni chat.",
+    "beach": "Volver a la playa",
+    "walk": "Seguir paseando"
   }
 }

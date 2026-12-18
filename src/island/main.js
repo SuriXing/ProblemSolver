@@ -259,7 +259,7 @@ function respondBottle(preview = false) {
     b = readBottle(i);
   if (!b?.accept || returned.has(i)) return;
   render(
-    `<section class="wrap focusSheet"><small class="notice">${b.tag} · 愿收一封回信 / 离线演练</small><h1 class="heading">${preview ? '把回信放回原瓶？' : '回给这封信的作者'}</h1><div class="paper"><small>${b.title}</small><p>${b.body}</p></div><p class="answerHint">${preview ? '模拟回信后会清空文字，不能继续聊天。' : '只用虚构内容，不留姓名或联系方式。对方没有义务再回信。'}</p>${preview ? '<div class="paper folded" id="replyCopy"></div>' : '<label for="replyText">你的回信（只在此页面预览）</label><textarea id="replyText" maxlength="500" autocomplete="off" placeholder="读到你写的那句话时……"></textarea>'}<div class="bar">${preview ? btn('模拟送回原瓶', 'bottleSend') + btn(t('desk.edit'), 'bottleReply', 'outline') : btn('预览回信', 'bottlePreview')}${btn('清空并返回', 'bottleCancel', 'textlink')}</div><p class="notice" id="replyWarning" role="status"></p></section>`,
+    `<section class="wrap focusSheet"><small class="notice">${b.tag} · ${t('beach.invited')} / ${t('shell.demo')}</small><h1 class="heading">${preview ? t('reply.confirm') : t('reply.title')}</h1><div class="paper"><small>${b.title}</small><p>${b.body}</p></div><p class="answerHint">${preview ? t('reply.warning') : t('reply.help')}</p>${preview ? '<div class="paper folded" id="replyCopy"></div>' : `<label for="replyText">${t('reply.label')}</label><textarea id="replyText" maxlength="500" autocomplete="off" placeholder="${t('reply.placeholder')}"></textarea>`}<div class="bar">${preview ? btn(t('reply.send'), 'bottleSend') + btn(t('desk.edit'), 'bottleReply', 'outline') : btn(t('reply.preview'), 'bottlePreview')}${btn(t('reply.cancel'), 'bottleCancel', 'textlink')}</div><p class="notice" id="replyWarning" role="status"></p></section>`,
   );
   if (preview) $('replyCopy').textContent = ui.replyDraft;
   else {
@@ -332,7 +332,7 @@ function handleShore(a) {
   if (a === 'bottlePreview') {
     ui.replyDraft = $('replyText').value.trim();
     if (!ui.replyDraft) {
-      $('replyWarning').textContent = '请先写一句话，或直接返回。';
+      $('replyWarning').textContent = t('reply.empty');
       return true;
     }
     respondBottle(true);
@@ -343,7 +343,7 @@ function handleShore(a) {
     returned.add(ui.bottle);
     ui.replyDraft = '';
     render(
-      `<section class="wrap focusSheet"><small class="notice">模拟结束 · 回信已清空，没有真实收件人</small><h1 class="heading">一封回信，到这里就好。</h1><p>回信沿原路回到写信人的灯塔信箱。这只瓶子不再接收回信，也不会开启私聊。</p><div class="bar">${btn('回到海滩', 'seaList')}${go('继续散步', 'island', 'outline')}</div></section>`,
+      `<section class="wrap focusSheet"><small class="notice">${t('reply.receipt')}</small><h1 class="heading">${t('reply.end')}</h1><p>${t('reply.journey')}</p><div class="bar">${btn(t('reply.beach'), 'seaList')}${go(t('reply.walk'), 'island', 'outline')}</div></section>`,
     );
     return true;
   }
