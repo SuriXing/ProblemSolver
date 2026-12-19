@@ -13,9 +13,6 @@ const stage = $('stage'),
   box = $('box');
 const destinations = ['shop', 'table', 'milkbox'];
 function localizeHeader() {
-  $('logo').setAttribute('aria-label', t('shell.logo'));
-  document.querySelector('nav').setAttribute('aria-label', t('shell.nav'));
-  $('night').textContent = t('shell.shop');
   $('classic').textContent = t('classic.label');
   $('info').textContent = t('shell.info');
 }
@@ -24,8 +21,8 @@ locale.on('languageChanged', localizeHeader);
 const ui = { page: '', returnTo: 'shop', roundTopic: 0, voice: 0, draft: '', exercise: null };
 const btn = (text, action, cls = 'solid') =>
   `<button class="${cls}" data-action="${action}">${text}</button>`;
-const go = (text, page, cls = 'outline') =>
-  `<button class="${cls}" data-page="${page}">${text}</button>`;
+const go = (text, page, cls = 'outline', discard = false) =>
+  `<button class="${cls}" data-page="${page}"${discard ? ' data-discard' : ''}>${text}</button>`;
 
 const note = (i) => `<p class="scenario" lang="en">${stories[i].text}</p>`;
 const letter = (text) => `<div class="letter" lang="en"><p>${text}</p></div>`;
@@ -33,7 +30,6 @@ function render(html, moveFocus = true) {
   const surface = document.getElementById('stationPanel') || stage;
   surface.innerHTML = html;
   if (!ui.repainting) surface.scrollTop = 0;
-  refreshNav();
   if (moveFocus && !ui.repainting) {
     window.scrollTo(0, 0);
     const title = stage.querySelector('h1');
@@ -42,17 +38,6 @@ function render(html, moveFocus = true) {
       title.focus({ preventScroll: true });
     }
   }
-}
-function refreshNav() {
-  document.querySelector('nav [data-page=island]').textContent =
-    lastWorld?.inside && ui.page !== 'island' ? t('shell.inside') : t('shell.island');
-  $('night').setAttribute(
-    'aria-pressed',
-    !['classic', 'island', 'beach', 'lighthouse', 'lookout'].includes(ui.page),
-  );
-  document
-    .querySelector('nav [data-page=island]')
-    .setAttribute('aria-pressed', ['island', 'beach', 'lighthouse', 'lookout'].includes(ui.page));
 }
 function dialog(title, content, actions) {
   box.innerHTML = `<h2 id="dialogTitle">${title}</h2><p>${content}</p><div class="bar">${actions}</div>`;
@@ -86,7 +71,7 @@ function writing() {
   render(`<section class="wrap"><div class="between">${go(t('desk.back'), '' + ui.returnTo, 'textlink')}<span class="notice">${t('desk.local')}</span></div><h1 class="heading">${t('desk.title')}</h1>
     <div class="write"><div><p class="fine">${t('desk.privacy')}</p></div>
     <div><div class="paper"><label for="draft">${t('desk.dear')}</label><textarea id="draft" maxlength="600" rows="6" autocomplete="off" spellcheck="false" autocorrect="off" placeholder="${t('desk.placeholder')}"></textarea><div class="between">${btn(t('desk.sample'), 'fill', 'textlink')}<small id="count"></small></div></div>
-    <div class="bar">${btn(t('desk.fold'), 'fold')}${go(t('desk.cancel'), ui.returnTo, 'outline')}</div><p id="hint" class="status" role="status"></p></div></div></section>`);
+    <div class="bar">${btn(t('desk.fold'), 'fold')}${go(t('desk.cancel'), ui.returnTo, 'outline', true)}</div><p id="hint" class="status" role="status"></p></div></div></section>`);
   const draft = $('draft');
   draft.value = ui.draft;
   draft.oninput = () => {
@@ -104,7 +89,7 @@ function folded() {
   }
   ui.redraw = folded;
   render(
-    `<section class="wrap"><p class="notice">${t('desk.preview')}</p><h1 class="heading">${t('desk.review')}</h1><div class="paper folded"><p id="copy"></p></div><div class="bar">${btn(t('desk.edit'), 'edit', 'outline')}${go(t('desk.cancel'), ui.returnTo, 'outline')}${btn(t('desk.label'), 'intent')}</div><p class="fine rule">${t('desk.erase')}</p></section>`,
+    `<section class="wrap"><p class="notice">${t('desk.preview')}</p><h1 class="heading">${t('desk.review')}</h1><div class="paper folded"><p id="copy"></p></div><div class="bar">${btn(t('desk.edit'), 'edit', 'outline')}${go(t('desk.cancel'), ui.returnTo, 'outline', true)}${btn(t('desk.label'), 'intent')}</div><p class="fine rule">${t('desk.erase')}</p></section>`,
   );
   $('copy').textContent = ui.draft;
 }
@@ -301,7 +286,7 @@ function intent() {
       )
       .join(
         '',
-      )}</div><div class="bar">${btn(t('desk.edit'), 'edit', 'outline')}${go(t('label.cancel'), ui.returnTo, 'textlink')}</div><details><summary>${t('label.alternatives')}</summary><p>${t('label.keywords')}</p><div class="bar">${btn(t('label.find'), 'send-bottle', 'outline')}${btn(t('label.mentors'), 'send-invite', 'outline')}</div></details></section>`,
+      )}</div><div class="bar">${btn(t('desk.edit'), 'edit', 'outline')}${go(t('label.cancel'), ui.returnTo, 'textlink', true)}</div><details><summary>${t('label.alternatives')}</summary><p>${t('label.keywords')}</p><div class="bar">${btn(t('label.find'), 'send-bottle', 'outline')}${btn(t('label.mentors'), 'send-invite', 'outline')}</div></details></section>`,
   );
 }
 function handleShore(a) {
@@ -404,7 +389,7 @@ function grade() {
   if (!x || x.phase !== 'reading') return;
   const { topic, order, scores, index } = x;
   ui.redraw = grade;
-  render(`<section class="wrap study"><div class="between"><span class="notice">${t('study.demo')}</span>${go(t('study.exit'), 'milkbox', 'textlink')}</div>
+  render(`<section class="wrap study"><div class="between"><span class="notice">${t('study.demo')}</span>${go(t('study.exit'), 'milkbox', 'textlink', true)}</div>
  <div class="stepper" >${t('milk.name')} / ${t('study.progress', { number: index + 1 })}</div><h1>${t('study.letter', { number: index + 1 })}</h1>${note(topic)}
  <div class="columns"><div class="paper">${letter(stories[topic].letters[order[index]])}</div>
  <div class="rating"><h2>${t('study.imagine')}</h2><span class="anchor">${[1, 2, 3, 4, 5].map((v) => `${v} ${t('rating.s' + v)}`).join(' · ')}<br>${t('rating.hint')}</span>
@@ -467,7 +452,7 @@ function locked() {
   const x = ui.exercise;
   ui.redraw = locked;
   render(
-    `<section class="wrap focusSheet"><div class="between"><small class="notice">${t('reveal.locked')}</small>${go(t('study.exit'), 'milkbox', 'textlink')}</div><h1 class="heading">${t('reveal.line')}</h1><p>${t('reveal.reason')}</p><p>${t('reveal.privacy')}</p><details><summary>${t('reveal.review')}</summary>${x.order.map((r, j) => `<h3>${t('study.letter', { number: j + 1 })}</h3>${letter(stories[x.topic].letters[r])}`).join('')}</details><label for="feedback">${t('reveal.comment')}</label><textarea id="feedback" rows="3" maxlength="240" spellcheck="false" autocomplete="off" placeholder="${t('reveal.placeholder')}"></textarea><small>${t('reveal.erase')}</small><div class="bar">${btn(t('reveal.reveal'), 'reveal')}${btn(t('reveal.without'), 'noComment', 'outline')}</div></section>`,
+    `<section class="wrap focusSheet"><div class="between"><small class="notice">${t('reveal.locked')}</small>${go(t('study.exit'), 'milkbox', 'textlink', true)}</div><h1 class="heading">${t('reveal.line')}</h1><p>${t('reveal.reason')}</p><p>${t('reveal.privacy')}</p><details><summary>${t('reveal.review')}</summary>${x.order.map((r, j) => `<h3>${t('study.letter', { number: j + 1 })}</h3>${letter(stories[x.topic].letters[r])}`).join('')}</details><label for="feedback">${t('reveal.comment')}</label><textarea id="feedback" rows="3" maxlength="240" spellcheck="false" autocomplete="off" placeholder="${t('reveal.placeholder')}"></textarea><small>${t('reveal.erase')}</small><div class="bar">${btn(t('reveal.reveal'), 'reveal')}${btn(t('reveal.without'), 'noComment', 'outline')}</div></section>`,
   );
 }
 function results() {
@@ -475,7 +460,7 @@ function results() {
   ui.redraw = results;
   render(`<section class="wrap"><p class="notice">${t('study.demo')}</p><h1 class="heading">${t('reveal.title')}</h1><p>${t('reveal.summary')}</p>
  <div class="summary">${order.map((role, j) => `<details><summary><b>${t('study.letter', { number: j + 1 })}</b> ${t('reveal.source' + role)}<small>${questions.map((label, q) => t('rating.' + label) + ' ' + showScore(scores[j][q])).join(' ')}</small></summary><div class="paper">${letter(stories[topic].letters[role])}</div></details>`).join('')}</div>
- <p>${t('reveal.note')}</p><div class="bar">${btn(t('reveal.another'), 'another')}${go(t('reveal.exit'), 'shop', 'outline')}${btn(t('reveal.export'), 'exportTrial', 'textlink')}</div><small>${t('reveal.csv')}</small><p role="status" id="saved"></p></section>`);
+ <p>${t('reveal.note')}</p><div class="bar">${btn(t('reveal.another'), 'another')}${go(t('reveal.exit'), 'island', 'outline', true)}${btn(t('reveal.export'), 'exportTrial', 'textlink')}</div><small>${t('reveal.csv')}</small><p role="status" id="saved"></p></section>`);
 }
 function delivery(yes) {
   ui.redraw = () => delivery(yes);
@@ -527,7 +512,7 @@ function visit(next, updateURL = true) {
   else if (next === 'lighthouse') readingLight();
   else if (next === 'shop') street();
   else if (next === 'write') {
-    ui.returnTo = old === 'island' ? 'island' : 'shop';
+    ui.returnTo = old === 'shop' ? 'shop' : 'island';
     writing();
   } else if (next === 'round') round();
   else if (next === 'quiet') quiet();
@@ -536,13 +521,12 @@ function visit(next, updateURL = true) {
 function quiet() {
   ui.redraw = quiet;
   render(
-    `<section class="scene scene--table rest"><img class="art" alt="${t('mentor.view')}" src="${table}"><div class="shade"></div><div class="sceneText"><h1>${t('mentor.rest')}</h1><div class="bar">${go(t('mentor.window'), 'table')}${go(t('mentor.shop'), 'shop', 'textlink')}</div></div></section>`,
+    `<section class="scene scene--table rest"><img class="art" alt="${t('mentor.view')}" src="${table}"><div class="shade"></div><div class="sceneText"><h1>${t('mentor.rest')}</h1><div class="bar">${go(t('mentor.window'), 'table')}${go(t('beach.island'), 'island', 'textlink')}</div></div></section>`,
   );
 }
 // Redraw just the active sheet. Never navigate, roll a new order, retransmit
 // actions, or put drafts into a persistent store on a preference change.
 locale.on('languageChanged', () => {
-  refreshNav();
   if ($('islandMount')) {
     $('islandMount').setAttribute('aria-label', t('map.region'));
     if (stage.querySelector('.fallbackIsland')) showIsland();
@@ -578,26 +562,45 @@ locale.on('languageChanged', () => {
   });
   window.scrollTo(0, scroll);
 });
-$('classic').onclick = () => {
+// A clean session can cross directly to Classic. Never pass private content in
+// the URL or persist it to make a transition work.
+function hasPrivateState() {
+  return Boolean(
+    ui.draft ||
+      ui.replyDraft ||
+      ui.exercise ||
+      [...stage.querySelectorAll('textarea')].some((el) => el.value.trim()),
+  );
+}
+let confirmedExit = false;
+$('classic').onclick = (event) => {
+  if (!hasPrivateState() || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
   dialog(
     t('classic.leave'),
     t('classic.warning'),
-    btn(t('confirm.stay'), 'dismiss', 'outline') +
-      `<a class="solid" id="openClassic" href="${import.meta.env.BASE_URL}#/" rel="noreferrer">${t('classic.enter')}</a>`,
+    btn(t('confirm.stay'), 'dismiss', 'outline') + btn(t('classic.enter'), 'goClassic'),
   );
 };
+window.addEventListener('beforeunload', (event) => {
+  if (confirmedExit || !hasPrivateState()) return;
+  event.preventDefault();
+  event.returnValue = true;
+});
+function askToDiscard(next) {
+  dialog(
+    t('confirm.leave'),
+    t(ui.page === 'milkbox' ? 'confirm.study' : 'confirm.warning'),
+    btn(t('confirm.keep'), 'dismiss', 'outline') + btn(t('confirm.discard'), 'leave-' + next),
+  );
+}
 $('info').onclick = info;
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (!b) return;
   if (b.dataset.page) {
-    if (ui.page === 'milkbox' && $('milkNote')?.value.trim()) {
-      dialog(
-        t('confirm.leave'),
-        t('confirm.study'),
-        btn(t('confirm.keep'), 'dismiss', 'outline') +
-          btn(t('confirm.discard'), 'leave-' + b.dataset.page),
-      );
+    if (hasPrivateState() && !b.hasAttribute('data-discard')) {
+      askToDiscard(b.dataset.page);
       return;
     }
     visit(b.dataset.page);
@@ -605,6 +608,12 @@ document.addEventListener('click', (e) => {
   }
   const a = b.dataset.action;
   if (!a) return;
+  if (a === 'goClassic') {
+    confirmedExit = true;
+    box.close();
+    location.assign($('classic').href);
+    return;
+  }
   if (a === 'mentorSite') {
     dialog(
       t('confirm.online'),
@@ -701,19 +710,20 @@ document.addEventListener('keydown', (e) => {
   ) {
     e.preventDefault();
     e.stopPropagation();
-    if ($('milkNote')?.value.trim() || ui.draft || $('replyText')?.value.trim() || ui.replyDraft) {
-      dialog(
-        t('confirm.leave'),
-        t('confirm.warning'),
-        btn(t('confirm.keep'), 'dismiss', 'outline') + btn(t('confirm.discard'), 'leave-island'),
-      );
-      return;
-    }
+    if (hasPrivateState()) return askToDiscard('island');
     visit('island');
   }
 });
 window.addEventListener('hashchange', () => {
-  if ((location.hash.slice(1) || 'island') !== ui.page) visit(location.hash.slice(1) || 'island', false);
+  const next = location.hash.slice(1) || 'island';
+  if (next === ui.page) return;
+  if (hasPrivateState()) {
+    // Restore the active pane before asking; arbitrary fragments never enter markup.
+    history.replaceState(null, '', '#' + ui.page);
+    if (!box.open) askToDiscard('island');
+    return;
+  }
+  visit(next, false);
 });
 window.addEventListener('pagehide', () => {
   unmountWorld();
@@ -723,6 +733,7 @@ window.addEventListener('pagehide', () => {
   ui.replyDraft = '';
 });
 window.addEventListener('pageshow', (e) => {
+  confirmedExit = false;
   if (e.persisted) visit(location.hash.slice(1) || 'island', false);
 });
 visit(location.hash.slice(1) || 'island', false);

@@ -3,10 +3,6 @@
     "title": "El buzón de medianoche",
     "description": "Explora una isla ficticia. Las cartas de práctica no se envían.",
     "island": "Isla",
-    "shop": "Tienda",
-    "inside": "Interior",
-    "nav": "Navegación por la isla",
-    "logo": "AnonCafe, volver a la tienda",
     "info": "Guía",
     "language": "Idioma",
     "demo": "Demo"
@@ -93,9 +89,9 @@
     "replace": "Sustituir"
   },
   "confirm": {
-    "leave": "¿Salir de esta carta?",
-    "warning": "El texto se borrará al salir.",
-    "keep": "Seguir escribiendo",
+    "leave": "¿Salir de esta página?",
+    "warning": "Se borrará el borrador o la evaluación.",
+    "keep": "Quedarme",
     "discard": "Borrar y salir",
     "study": "Se borrará tu nota. El texto no se usa en la evaluación.",
     "online": "¿Abrir otro sitio?",
@@ -289,7 +285,7 @@
     "source2": "Ejemplo de tres roles de IA",
     "note": "Son estilos ficticios, no cartas reales ni respuestas en vivo. Una IA revisa su texto; tres roles aportan ideas a una sola respuesta.",
     "another": "Otra historia",
-    "exit": "Borrar y volver",
+    "exit": "Borrar y volver a la isla",
     "export": "Descargar CSV de ensayo",
     "csv": "Solo se descargan orden y notas. Sin nombres, comentarios ni subidas. SIMULATION no indica resultados de investigación.",
     "saved": "Descarga solicitada. Al salir se borra la página, no el archivo."
@@ -297,7 +293,7 @@
   "classic": {
     "label": "Clásico",
     "leave": "¿Entrar en AnonCafe Clásico?",
-    "warning": "En Clásico las publicaciones y respuestas son reales. Al salir se borran los borradores y las puntuaciones. No se transfieren a Clásico.",
+    "warning": "Se borrarán tus borradores y puntuaciones de la isla. No se copiarán a Clásico.",
     "enter": "Ir a Clásico"
   }
 }

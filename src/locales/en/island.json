@@ -3,10 +3,6 @@
     "title": "Midnight Letter Shop",
     "description": "Explore a fictional island. Practice letters are never sent.",
     "island": "Island",
-    "shop": "Shop",
-    "inside": "Inside",
-    "nav": "Island navigation",
-    "logo": "AnonCafe, return to the shop",
     "info": "Guide",
     "language": "Language",
     "demo": "Demo"
@@ -93,9 +89,9 @@
     "replace": "Replace"
   },
   "confirm": {
-    "leave": "Leave this letter?",
-    "warning": "Leaving clears your text.",
-    "keep": "Keep writing",
+    "leave": "Leave this page?",
+    "warning": "This clears your draft or ratings.",
+    "keep": "Stay",
     "discard": "Discard and leave",
     "study": "This clears your note. Its text never enters the ratings.",
     "online": "Open a separate website?",
@@ -289,7 +285,7 @@
     "source2": "Three AI roles · example",
     "note": "These are fictional styles, not real student letters or live AI outputs. One AI revises its draft; three roles contribute to one combined reply.",
     "another": "Try another",
-    "exit": "Clear and return",
+    "exit": "Clear and return to the island",
     "export": "Save practice CSV",
     "csv": "Only the simulated order and scores are downloaded. No names, comments or uploads. SIMULATION files are not research results.",
     "saved": "Download requested. Leaving clears this page, not your file."
@@ -297,7 +293,7 @@
   "classic": {
     "label": "Classic",
     "leave": "Open AnonCafe Classic?",
-    "warning": "Classic is for real posts and replies, not practice. Leaving clears your drafts and ratings. They won’t be copied to Classic.",
+    "warning": "Leaving will clear your island drafts and ratings. They won’t be copied to Classic.",
     "enter": "Go to Classic"
   }
 }

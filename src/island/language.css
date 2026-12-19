@@ -3,11 +3,25 @@ header {
   gap: 10px;
   padding-inline: clamp(12px, 3vw, 50px);
 }
-header nav {
-  position: static;
-  transform: none;
-  flex-wrap: wrap;
-  justify-content: center;
+#classic {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 0 12px;
+  font-size: 14px;
+  margin-right: auto;
+  text-decoration: none;
+  color: var(--hint);
+}
+#classic::before {
+  content: '';
+  height: 1.1em;
+  border-inline-start: 1px solid var(--edge);
+  padding-inline-start: 16px;
+}
+#classic:hover {
+  color: var(--gold);
+  text-decoration: underline;
 }
 header .utilities {
   display: flex;
@@ -36,7 +50,19 @@ header #info {
 header #info:after {
   content: none;
 }
-@media (max-width: 940px) {
+@media (max-width: 740px) {
+  #classic {
+    padding-inline: 0;
+    font-size: 13px;
+  }
+  #classic::before {
+    padding-inline-start: 10px;
+  }
+  header #sound:before {
+    display: none;
+  }
+}
+@media (max-width: 540px) {
   header {
     display: grid;
     grid-template-columns: 1fr auto;
@@ -46,29 +72,25 @@ header #info:after {
     min-height: 96px;
     padding: 3px 10px;
   }
-  header nav {
-    grid-column: 1/-1;
-    grid-row: 2;
-    justify-self: stretch;
-    padding: 1px;
-    gap: 0;
-    align-self: stretch;
-  }
-  header nav button {
-    flex: 1;
-    padding: 4px 6px;
-    min-height: 38px;
-  }
   #logo {
     font-size: 20px;
     text-align: left;
     line-height: 1.05;
   }
   #demoBadge {
-    display: block;
     font-size: 11px;
   }
+  #classic {
+    margin: 0;
+    grid-column: 2;
+    grid-row: 1;
+  }
+  #classic::before {
+    content: none;
+  }
   header .utilities {
+    grid-column: 1/-1;
+    justify-content: space-between;
     gap: 8px;
   }
   #islandLanguage {

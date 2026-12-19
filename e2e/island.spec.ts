@@ -14,7 +14,7 @@ test('3D island: walk into the shop and return to the same room', async ({ page 
   await page.locator('#draft').fill('A fictional practice note.');
   await page.locator('[data-action=fold]').click();
   await expect(page.locator('#copy')).toHaveText('A fictional practice note.');
-  await page.locator('nav [data-page=island]').click();
+  await page.locator('#stationPanel [data-discard]').click();
   await expect(page.locator('[data-room=interior]')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.locator('[data-room=island]')).toBeVisible({ timeout: 10000 });
@@ -127,7 +127,7 @@ test('lighthouse and sea bench open in 3D on touch screens', async ({ browser, b
       await page.locator(`[data-island-place=${id}]`).tap();
       await expect(page.locator(`[data-kind=${id}] canvas`)).toBeVisible({ timeout: 10000 });
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
-      await page.locator('nav [data-page=island]').tap();
+      await page.locator('#stationPanel [data-page=island]').first().tap();
     }
   } finally {
     await page.close();

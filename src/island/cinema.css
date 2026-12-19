@@ -202,10 +202,6 @@ body:not([data-view='choose']) #responses p {
     padding-inline: 8px;
     gap: 4px;
   }
-  nav button {
-    font-size: 12px;
-    padding: 0 5px;
-  }
   #sound {
     gap: 3px;
   }
@@ -220,10 +216,6 @@ body:not([data-view='choose']) #responses p {
   }
 }
 @media (max-width: 365px) {
-  nav button {
-    padding: 0 3px;
-    font-size: 11px;
-  }
   #logo {
     font-size: 14px;
   }

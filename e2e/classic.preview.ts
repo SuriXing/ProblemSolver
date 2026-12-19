@@ -34,7 +34,6 @@ test('cold start without Supabase: Classic → island → Classic and reload', a
   await page.locator('.island-invite a').click();
   await expect(page.locator('#islandMount canvas')).toBeVisible();
   await page.locator('#classic').click();
-  await page.locator('#openClassic').click();
   await expect(preview).toBeVisible();
   await page.reload();
   await expect(preview).toBeVisible();

@@ -99,7 +99,6 @@ header,
 .stageFoot,
 .sceneLink,
 .coverActions,
-nav,
 .columns,
 .strip,
 .stepper {
@@ -120,28 +119,6 @@ header {
   font: bold 28px var(--serif);
   letter-spacing: -1px;
 }
-nav {
-  border: 1px solid var(--edge);
-  gap: 0;
-  border-radius: 5px;
-  padding: 3px;
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-}
-nav button {
-  min-height: 36px;
-  font-size: 14px;
-  line-height: 1.2;
-  padding: 0 20px;
-  border-radius: 3px;
-  color: var(--hint);
-}
-nav button[aria-pressed='true'] {
-  background: #293544;
-  color: var(--paper);
-  font-weight: 650;
-}
 .textlink {
   color: var(--hint);
   font-size: 14px;
@@ -149,9 +126,7 @@ nav button[aria-pressed='true'] {
   text-underline-offset: 5px;
   text-decoration-color: #ffffff70;
 }
-.textlink:hover,
-nav button:hover,
-#logo:hover {
+.textlink:hover {
   color: var(--gold);
 }
 .scene {
@@ -678,16 +653,6 @@ dialog .bar {
   #logo {
     font-size: 22px;
   }
-  nav {
-    position: static;
-    transform: none;
-    padding: 2px;
-  }
-  nav button {
-    padding: 0 10px;
-    min-height: 36px;
-    font-size: 13px;
-  }
   #info {
     font-size: 13px;
   }
@@ -853,10 +818,6 @@ dialog .bar {
   }
   #logo {
     font-size: 19px;
-  }
-  nav button {
-    padding: 0 6px;
-    font-size: 12px;
   }
   #info {
     font-size: 12px;

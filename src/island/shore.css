@@ -106,9 +106,6 @@
     aspect-ratio: 2.4;
     object-position: 0 30%;
   }
-  nav button {
-    padding-inline: 8px;
-  }
   #logo {
     font-size: 19px;
   }
@@ -121,10 +118,6 @@
   #info {
     font-size: 12px;
   }
-  nav button {
-    padding-inline: 5px;
-    font-size: 12px;
-  }
   #logo {
     font-size: 17px;
   }
@@ -133,9 +126,6 @@
   }
 }
 @media (max-width: 365px) {
-  nav button {
-    padding-inline: 4px;
-  }
   #logo {
     font-size: 16px;
   }

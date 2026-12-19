@@ -18,10 +18,7 @@ test('Classic and demo exchange only the language preference', async ({ page }) 
   await page.selectOption('#islandLanguage', 'ko');
   await expect(page.locator('[data-island-place=beach]')).toHaveText('유리병');
   await page.locator('#classic').click();
-  await page.locator('#box [data-action=dismiss]').click();
-  await expect(page.locator('#islandMount canvas')).toBeVisible();
-  await page.locator('#classic').click();
-  await page.locator('#openClassic').click();
+  await expect(page).toHaveURL(/\/#\/$/);
   await expect(enter).toContainText('한밤의 편지 섬');
   await expect(page.locator('html')).toHaveAttribute('lang', 'ko');
 });
