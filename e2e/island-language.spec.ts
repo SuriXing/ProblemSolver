@@ -57,7 +57,7 @@ test('narrow screens keep blind scores, comments and English stimuli across loca
   await page.locator('[data-action=story0]').click();
   const letter = page.locator('.letter p');
   const first = await letter.innerText();
-  await page.locator('input[name=q0][value="4"]+span').click();
+  await page.locator('input[name=q0][value="4"]').check();
   for (const { code } of languages) {
     await page.selectOption('#islandLanguage', code);
     await expect(page.locator('.letter')).toHaveAttribute('lang', 'en');
