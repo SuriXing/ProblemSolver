@@ -75,6 +75,9 @@ if (!failed) {
       { PLAYWRIGHT_CHANNEL: 'chrome' },
     );
     if (!e2e) failed = true;
+    if (e2e && !run('Classic without Supabase', 'npm run test:preview', {
+      PLAYWRIGHT_CHANNEL: 'chrome',
+    })) failed = true;
   } else {
     console.log(
       `${YELLOW}! pre-push: no drivable Playwright/Chrome browser found — skipping local e2e. CI still runs e2e in its own job.${RESET}`

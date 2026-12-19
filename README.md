@@ -29,9 +29,10 @@ back. No account, no profile; the whole exchange stays anonymous.
 
 ```bash
 npm install
-cp .env.example .env.local   # fill VITE_SUPABASE_URL + VITE_SUPABASE_ANON_KEY
 npm run dev                  # http://localhost:3000
 ```
+
+One Vite process serves both `/` (Classic) and `/island/` (3D). With no valid Supabase URL/key pair, Classic opens a clearly labeled preview: the writing and reading cards open fictional island activities. Real posting, lookup, the notebook and admin are unavailable. To use the connected Classic app, configure `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` for your own development project in `.env.local` and restart Vite. `npm run test:preview` starts a fresh server with both values explicitly empty, even on a configured machine.
 
 Optional, server-side only (reply emails): set `RESEND_API_KEY` and
 `RESEND_FROM_ADDRESS`. `SUPABASE_SERVICE_ROLE_KEY` belongs in `api/**` against
@@ -44,7 +45,7 @@ No Supabase configuration, API tokens, accounts or external model calls are need
 
 - Click a landmark or walk with WASD / arrow keys and press E. Esc leaves the shop. Touch works by dragging or tapping a destination. If WebGL 2 is unavailable, use the destination list.
 - Inside the shop click the tabletop, use its Mentor Table label or press E near a chair. The three examples are local; the optional online Mentor Table link requires confirmation. At the waterfront bench, choose 看海 for the ocean view. The lighthouse and milk box open as live 3D scenes. The milk-box notepad is temporary and separate from the rehearsal. Bottle tags distinguish read-only notes from one simulated reply per visit. The lighthouse previews the inbox; the milk box is a separate research rehearsal (`/island/#milkbox`).
-- The island uses fictional, prewritten materials. Drafts and ratings live in memory. Only an explicit download creates a local `SIMULATION_ONLY` CSV; it excludes the comment. Do not use this for real submissions or participant data. The UI is in Chinese with English reading materials and bilingual rating items.
+- The island uses fictional, prewritten materials. Drafts and ratings live in memory. Only an explicit download creates a local `SIMULATION_ONLY` CSV; it excludes the comment. Do not use this for real submissions or participant data. The shell and island support English, Simplified Chinese, Japanese, Korean and Spanish; study stimuli remain in English.
 - `src/island/` contains the scene, original AI-assisted illustrations, synthesized audio, prompts and interaction code. The development server is loopback-only for this shortcut. To run the island tests with system Chrome: `BROWSER=none PLAYWRIGHT_CHANNEL=chrome npx playwright test e2e/island.spec.ts`.
 
 ## Scripts
