@@ -69,6 +69,14 @@ const HomePage: React.FC = () => {
           </div>
         </div>
 
+        {/* A separate document, never a Classic route or a Three.js import. */}
+        <div className="island-invite">
+          <a href={`${import.meta.env.BASE_URL}island/`} referrerPolicy="no-referrer" aria-describedby="island-preview">
+            {t('islandVisit')} <span aria-hidden="true">→</span>
+          </a>
+          <span id="island-preview">{t('islandPreview')}</span>
+        </div>
+
         <div className="container options-container">
           {!BACKEND_CONFIGURED ? (
             <div className="option-cards" data-testid="classic-preview">
@@ -152,14 +160,6 @@ const HomePage: React.FC = () => {
             )}
           </div>
           )}
-        </div>
-
-        {/* A separate document, never a Classic route or a Three.js import. */}
-        <div className="island-invite">
-          <a href={`${import.meta.env.BASE_URL}island/`} referrerPolicy="no-referrer" aria-describedby="island-preview">
-            {t('islandVisit')} <span aria-hidden="true">→</span>
-          </a>
-          <span id="island-preview">{t('islandPreview')}</span>
         </div>
 
         {/* Admin access link */}
