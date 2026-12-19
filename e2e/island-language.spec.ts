@@ -48,3 +48,42 @@ test('translations keep a note in memory, never in HTML, URL or storage', async 
   await expect(page.locator('#milkNote')).toHaveValue('');
   await expect(page.locator('#islandLanguage')).toHaveValue('ja');
 });
+
+test('narrow screens keep blind scores, comments and English stimuli across locale switches', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/island/#choose');
+  await page.locator('[data-action=story0]').click();
+  const letter = page.locator('.letter p');
+  const first = await letter.innerText();
+  await page.locator('input[name=q0][value="4"]+span').click();
+  for (const { code } of languages) {
+    await page.selectOption('#islandLanguage', code);
+    await expect(page.locator('.letter')).toHaveAttribute('lang', 'en');
+    await expect(letter).toHaveText(first);
+    await expect(page.locator('input[name=q0][value="4"]')).toBeChecked();
+    await expect(page.locator('#sound')).toBeDisabled();
+    await page.locator('[data-action=advance]').click();
+    await expect(page.locator('#error')).not.toBeEmpty();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
+  }
+  for (let i = 0; i < 3; i++) {
+    await page.locator('[data-action=skip]').click();
+    await page.locator('[data-action=advance]').click();
+  }
+  await page.locator('#feedback').fill('Never export this');
+  await page.selectOption('#islandLanguage', 'zh-CN');
+  await expect(page.locator('#feedback')).toHaveValue('Never export this');
+  await page.locator('[data-action=reveal]').click();
+  await page.selectOption('#islandLanguage', 'en');
+  await expect(page.locator('.summary details')).toHaveCount(3);
+  const download = page.waitForEvent('download');
+  await page.locator('[data-action=exportTrial]').click();
+  const output = await download;
+  const csv = (await import('node:fs')).readFileSync(await output.path(), 'utf8');
+  const rows = csv.split('\r\n');
+  expect(rows).toHaveLength(4);
+  expect(rows[1]).toMatch(/^SIMULATION_ONLY,F,[HSM]{3},1,[HSM],4,SKIP,SKIP,SKIP,SKIP$/);
+  expect(csv).not.toContain('Never export this');
+});
