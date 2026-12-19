@@ -75,3 +75,37 @@ test('both preview cards work at phone width in every language', async ({ page }
   await page.locator('a[href$="#beach"]').click();
   await expect(page.locator('[data-action=bottle0]')).toBeVisible();
 });
+
+test('bare root starts 3D, Classic stays on its own hash across refresh and Back', async ({ page }) => {
+  const requests: string[] = [];
+  page.on('request', (request) => requests.push(request.url()));
+  await page.goto('/?private=example');
+  await expect(page).toHaveURL(/\/island\/$/);
+  await expect(page.locator('[data-island-place=shop]')).toBeVisible();
+  expect(requests.some((url) => /src\/main\.tsx|supabase|App\.tsx/i.test(url))).toBe(false);
+  await expect(page.locator('header [data-page]')).toHaveCount(0);
+  await expect(page.locator('header a')).toHaveCount(1);
+  await page.locator('#classic').click();
+  await expect(page).toHaveURL(/\/#\/$/);
+  await expect(page.getByTestId('classic-preview')).toBeVisible();
+  await page.reload();
+  await expect(page.getByTestId('classic-preview')).toBeVisible();
+  await page.goBack();
+  await expect(page.locator('[data-island-place=shop]')).toBeVisible();
+  await page.reload();
+  await expect(page.locator('#islandMount canvas')).toBeVisible();
+});
+
+test('Classic switch asks before discarding a private island draft', async ({ page }) => {
+  await page.goto('/island/#write');
+  await page.locator('#draft').fill('Fictional sample');
+  await page.locator('#classic').click();
+  await page.locator('#box [data-action=dismiss]').click();
+  await expect(page.locator('#draft')).toHaveValue('Fictional sample');
+  await page.locator('#classic').click();
+  await page.locator('#box [data-action=goClassic]').click();
+  await expect(page.getByTestId('classic-preview')).toBeVisible();
+  await expect(page).toHaveURL(/\/#\/$/);
+  await page.goBack();
+  await expect(page.locator('#draft')).toHaveValue('');
+});
