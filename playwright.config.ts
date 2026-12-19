@@ -1,5 +1,11 @@
 import { defineConfig, devices } from '@playwright/test';
 
+// Local verification may run beside an existing development server. Accept only
+// a port, never a remote URL or shell fragment. CI keeps the existing default.
+const port = Number(process.env.ANONCAFE_E2E_PORT || 3000);
+if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Invalid local e2e port');
+const baseURL = `http://localhost:${port}`;
+
 export default defineConfig({
   testDir: './e2e',
   fullyParallel: true,
@@ -8,7 +14,7 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,
   reporter: 'html',
   use: {
-    baseURL: 'http://localhost:3000',
+    baseURL,
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
     // When PLAYWRIGHT_CHANNEL is set (e.g. "chrome"), drive the system browser
@@ -24,8 +30,9 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'npm run dev',
-    url: 'http://localhost:3000',
+    command: `npm run dev -- --strictPort --port ${port}`,
+    env: { BROWSER: 'none' },
+    url: baseURL,
     reuseExistingServer: !process.env.CI,
     timeout: 30000,
   },
