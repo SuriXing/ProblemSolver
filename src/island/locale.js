@@ -42,7 +42,6 @@ for (const { code, name } of languages) {
 function syncPicker() {
   picker.value = locale.language;
   picker.setAttribute('aria-label', t('shell.language'));
-  document.querySelector('#demoBadge').textContent = t('shell.demo');
 }
 syncPicker();
 locale.on('languageChanged', syncPicker);

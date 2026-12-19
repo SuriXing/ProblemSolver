@@ -14,7 +14,6 @@ const stage = $('stage'),
 const destinations = ['shop', 'table', 'milkbox'];
 function localizeHeader() {
   $('classic').textContent = t('classic.label');
-  $('info').textContent = t('shell.info');
 }
 localizeHeader();
 locale.on('languageChanged', localizeHeader);
@@ -42,10 +41,6 @@ function render(html, moveFocus = true) {
 function dialog(title, content, actions) {
   box.innerHTML = `<h2 id="dialogTitle">${title}</h2><p>${content}</p><div class="bar">${actions}</div>`;
   box.showModal();
-}
-function info() {
-  const paragraphs = ['controls', 'stations', 'privacy', 'retention'].map((k) => t('guide.' + k));
-  dialog(t('guide.title'), paragraphs.join('<br><br>'), btn(t('guide.ok'), 'dismiss'));
 }
 function street() {
   const actions =
@@ -594,7 +589,6 @@ function askToDiscard(next) {
     btn(t('confirm.keep'), 'dismiss', 'outline') + btn(t('confirm.discard'), 'leave-' + next),
   );
 }
-$('info').onclick = info;
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (!b) return;
