@@ -26,7 +26,7 @@ test.afterEach(async ({ page }) => {
 });
 
 test('cold start without Supabase: Classic → island → Classic and reload', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/#/');
   const preview = page.getByTestId('classic-preview');
   await expect(preview).toBeVisible();
   await expect(page.locator('.hero-subtitle')).toContainText('Supabase');
@@ -62,7 +62,7 @@ test('no online data pages or phantom submission success when unconfigured', asy
 
 test('both preview cards work at phone width in every language', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 });
-  await page.goto('/');
+  await page.goto('/#/');
   for (const { code } of languages) {
     await page.evaluate((lang) => localStorage.setItem('language', lang), code);
     await page.reload();

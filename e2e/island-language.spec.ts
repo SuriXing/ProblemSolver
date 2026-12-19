@@ -6,7 +6,7 @@ test.use({ reducedMotion: 'reduce' });
 test('Classic and demo exchange only the language preference', async ({ page }) => {
   const requests: string[] = [];
   page.on('request', (request) => requests.push(request.url()));
-  await page.goto('/');
+  await page.goto('/#/');
   const enter = page.locator('.island-invite a');
   await expect(enter).toBeVisible();
   expect(requests.some((url) => /\bthree\b|\/island\//i.test(url))).toBeFalsy();

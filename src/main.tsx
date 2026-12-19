@@ -10,9 +10,12 @@ import { installGlobalErrorHandlers } from './utils/errorLog';
 // Add the loaded class to body once the DOM is ready. The old CRA entry
 // (src/index.tsx) used to do this; global.css and index.css both key their
 // entrance transitions off body.loaded, so it must survive the entry merge.
-document.addEventListener('DOMContentLoaded', () => {
-  document.body.classList.add('loaded');
-});
+const markLoaded = () => document.body.classList.add('loaded');
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', markLoaded, { once: true });
+} else {
+  markLoaded();
+}
 
 installGlobalErrorHandlers();
 
