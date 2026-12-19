@@ -1,4 +1,7 @@
 {
+  "classicPreview": "Preview only. Supabase isn’t configured, so you can’t post or retrieve real letters. Try the island instead.",
+  "previewWrite": "Write a practice letter",
+  "previewRead": "Read a fictional letter",
   "islandVisit": "Visit Midnight Island",
   "islandPreview": "Optional 3D demo · Fictional letters only. Nothing posts here.",
   "pageNotFound": "Page Not Found",

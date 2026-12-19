@@ -1,4 +1,7 @@
 {
+  "classicPreview": "プレビュー版です。Supabase が未設定のため、実際の手紙の投稿や検索はできません。島でお試しください。",
+  "previewWrite": "島で手紙を書いてみる",
+  "previewRead": "架空の手紙を読む",
   "islandVisit": "夜の手紙島へ",
   "islandPreview": "3D 体験版。架空の手紙のみで、ここには投稿されません。",
   "pageNotFound": "ページが見つかりません",

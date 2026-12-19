@@ -1,7 +1,7 @@
 import { useState, Suspense, useEffect, lazy } from 'react';
-import { HashRouter, Routes, Route } from 'react-router-dom';
+import { HashRouter, Routes, Route, Outlet } from 'react-router-dom';
 import './i18n'; // Import i18n setup
-import { IS_PROD } from './utils/environment';
+import { BACKEND_CONFIGURED, IS_PROD } from './utils/environment';
 import { TranslationProvider } from './context/TranslationContext';
 import { NavigationLockProvider } from './context/NavigationLockContext';
 import { useTranslation } from 'react-i18next';
@@ -12,7 +12,7 @@ import './styles/transitions.css';
 // LoadingPage is eager because it's the Suspense fallback itself.
 import LoadingPage from './components/pages/LoadingPage';
 import { ToastContainer } from './components/ui/Toast';
-import ProtectedRoute from './components/ProtectedRoute';
+const ProtectedRoute = lazy(() => import('./components/ProtectedRoute'));
 import ErrorBoundary from './components/ErrorBoundary';
 
 const HomePage = lazy(() => import('./components/pages/HomePage'));
@@ -64,32 +64,34 @@ function App() {
               <Routes>
                 <Route path="/" element={<HomePage />} />
                 <Route path="/landing" element={<LandingPage />} />
-                <Route path="/help" element={<HelpPage />} />
-                <Route path="/help/:accessCode" element={<HelpDetailPage />} />
-                <Route path="/help-success" element={<HelpSuccessPage />} />
-                <Route path="/confession" element={<ConfessionPage />} />
-                <Route path="/success" element={<SuccessPage />} />
-                <Route 
-                  path="/past-questions" 
-                  element={<PastQuestionsPage />} 
-                />
-                <Route path="/topics/:topicId" element={<TopicDetailPage />} />
-                <Route path="/share/:accessCode" element={<SharePage />} />
-                {/* Admin routes */}
-                <Route path="/admin/login" element={<AdminLoginPage />} />
-                <Route 
-                  path="/admin/dashboard" 
-                  element={
-                    <ProtectedRoute>
-                      <AdminDashboardPage />
-                    </ProtectedRoute>
-                  } 
-                />
-                
+                {/* Never mount data routes (including admin and success) in local preview. */}
+                <Route element={BACKEND_CONFIGURED ? <Outlet /> : <HomePage />}>
+                  <Route path="/help" element={<HelpPage />} />
+                  <Route path="/help/:accessCode" element={<HelpDetailPage />} />
+                  <Route path="/help-success" element={<HelpSuccessPage />} />
+                  <Route path="/confession" element={<ConfessionPage />} />
+                  <Route path="/success" element={<SuccessPage />} />
+                  <Route
+                    path="/past-questions"
+                    element={<PastQuestionsPage />}
+                  />
+                  <Route path="/topics/:topicId" element={<TopicDetailPage />} />
+                  <Route path="/share/:accessCode" element={<SharePage />} />
+                  {/* Admin routes */}
+                  <Route path="/admin/login" element={<AdminLoginPage />} />
+                  <Route
+                    path="/admin/dashboard"
+                    element={
+                      <ProtectedRoute>
+                        <AdminDashboardPage />
+                      </ProtectedRoute>
+                    }
+                  />
+                </Route>
                 <Route path="*" element={<NotFoundPage />} />
               </Routes>
               {showTest && <SupabaseTest />}
-              {!IS_PROD && (
+              {BACKEND_CONFIGURED && !IS_PROD && (
                 <DebugMenu 
                   showTest={showTest}
                   setShowTest={setShowTest}

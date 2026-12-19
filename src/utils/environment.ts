@@ -26,6 +26,21 @@ const env: ImportMetaEnv = import.meta.env;
 export const SUPABASE_URL = env.VITE_SUPABASE_URL || '';
 export const SUPABASE_ANON_KEY = env.VITE_SUPABASE_ANON_KEY || '';
 
+// The Classic shell and island need no database. Keep the real client strict:
+// missing or malformed configuration must never select a fallback project.
+export function hasBackendConfig(url: string, key: string): boolean {
+  if (!url.trim() || !key.trim()) return false;
+  try {
+    const parsed = new URL(url);
+    return (parsed.protocol === 'https:' || parsed.protocol === 'http:') &&
+      !parsed.username && !parsed.password;
+  } catch {
+    return false;
+  }
+}
+
+export const BACKEND_CONFIGURED = hasBackendConfig(SUPABASE_URL, SUPABASE_ANON_KEY);
+
 export const NODE_ENV = env.MODE || 'development';
 export const IS_PROD = env.PROD || NODE_ENV === 'production';
 export const IS_DEV = env.DEV || NODE_ENV === 'development';

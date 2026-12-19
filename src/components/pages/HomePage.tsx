@@ -3,6 +3,7 @@ import { useTypeSafeTranslation } from '../../utils/translationHelper';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faHandsHelping, faComments, faCrown, faClockRotateLeft } from '@fortawesome/free-solid-svg-icons';
 import Layout from '../layout/Layout';
+import { BACKEND_CONFIGURED } from '../../utils/environment';
 import { withLocalSuffix } from '../../utils/environmentLabel';
 import { useExitNavigate } from '../../context/NavigationLockContext';
 import { prefersReducedMotion } from '../../utils/transitions';
@@ -64,11 +65,23 @@ const HomePage: React.FC = () => {
         <div className="hero">
           <div className="container">
             <h1 className="hero-title">{t('homeTitle')}</h1>
-            <p className="hero-subtitle">{t('homeSubtitle')}</p>
+            <p className="hero-subtitle">{BACKEND_CONFIGURED ? t('homeSubtitle') : t('classicPreview')}</p>
           </div>
         </div>
 
         <div className="container options-container">
+          {!BACKEND_CONFIGURED ? (
+            <div className="option-cards" data-testid="classic-preview">
+              <a className="option-card" href={`${import.meta.env.BASE_URL}island/#write`} referrerPolicy="no-referrer">
+                <div className="option-icon"><FontAwesomeIcon icon={faComments} /></div>
+                <h2>{t('previewWrite')}</h2>
+              </a>
+              <a className="option-card" href={`${import.meta.env.BASE_URL}island/#beach`} referrerPolicy="no-referrer">
+                <div className="option-icon"><FontAwesomeIcon icon={faHandsHelping} /></div>
+                <h2>{t('previewRead')}</h2>
+              </a>
+            </div>
+          ) : (
           <div className="option-cards">
             <div
               className={`option-card${clickedCard === 'confess' ? ' clicked' : ''}`}
@@ -138,6 +151,7 @@ const HomePage: React.FC = () => {
               </div>
             )}
           </div>
+          )}
         </div>
 
         {/* A separate document, never a Classic route or a Three.js import. */}
@@ -149,7 +163,7 @@ const HomePage: React.FC = () => {
         </div>
 
         {/* Admin access link */}
-        <div style={{
+        {BACKEND_CONFIGURED && <div style={{
           position: 'fixed',
           bottom: 20,
           right: 80,
@@ -193,7 +207,7 @@ const HomePage: React.FC = () => {
           >
             <FontAwesomeIcon icon={faCrown} aria-hidden="true" />
           </button>
-        </div>
+        </div>}
       </section>
     </Layout>
   );

@@ -1,4 +1,4 @@
-import { supabase } from '../lib/supabase';
+import { BACKEND_CONFIGURED } from './environment';
 
 interface LogErrorOpts {
   source: 'client' | 'api' | 'cron';
@@ -21,6 +21,8 @@ function simpleFingerprint(message: string, stack?: string): string {
 
 export async function logError(opts: LogErrorOpts): Promise<void> {
   try {
+    if (!BACKEND_CONFIGURED) return;
+    const { supabase } = await import('../lib/supabase');
     const route = opts.route ?? (typeof window !== 'undefined' ? window.location.hash : undefined);
     const userAgent = typeof navigator !== 'undefined' ? navigator.userAgent : undefined;
 

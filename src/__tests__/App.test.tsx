@@ -26,6 +26,7 @@ vi.mock('../context/TranslationContext', () => ({
   TranslationProvider: ({ children }: any) => <div data-testid="translation-provider">{children}</div>,
 }));
 vi.mock('../utils/environment', () => ({
+  BACKEND_CONFIGURED: false,
   IS_PROD: true,
   IS_DEV: false,
   SUPABASE_URL: '',

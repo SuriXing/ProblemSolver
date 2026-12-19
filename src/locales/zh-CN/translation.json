@@ -1,4 +1,7 @@
 {
+  "classicPreview": "本地预览：未配置 Supabase，暂不能发布或查询真实信件。可以先去夜信岛体验。",
+  "previewWrite": "去岛上试写一封信",
+  "previewRead": "读一封虚构来信",
   "islandVisit": "探索夜信岛",
   "islandPreview": "独立 3D 体验 · 虚构信件，不会发布到这里",
   "pageNotFound": "页面未找到",

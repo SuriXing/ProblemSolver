@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { BACKEND_CONFIGURED } from '../../utils/environment';
 import { languages } from '../../utils/languagePreference';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -69,11 +70,11 @@ const Header: React.FC = () => {
           </Link>
         </div>
         <div className="nav-actions" style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-          <Link to="/past-questions" className="nav-link">
+          {BACKEND_CONFIGURED && <Link to="/past-questions" className="nav-link">
             <FontAwesomeIcon icon={faHistory} />
             <span>{t('goToPastQuestions')}</span>
-          </Link>
-          {localStorage.getItem('hideInstruction') !== '1' && (
+          </Link>}
+          {BACKEND_CONFIGURED && localStorage.getItem('hideInstruction') !== '1' && (
             <div
               className="instruction-container"
               style={{ position: 'relative', display: 'flex', alignItems: 'center' }}

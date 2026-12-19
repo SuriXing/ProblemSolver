@@ -3,12 +3,14 @@ import { useLocation } from 'react-router-dom';
 import Header from './Header';
 import Footer from './Footer';
 import CrisisBanner from '../shared/CrisisBanner';
-import AccessCodeNotebook from '../pages/AccessCodeNotebook';
+import { BACKEND_CONFIGURED } from '../../utils/environment';
 import Aurora from '../shared/Aurora';
 import ThemePicker from '../shared/ThemePicker';
 import ThemeModeToggle from '../shared/ThemeModeToggle';
 import { useTheme } from '../../hooks/useTheme';
 import '../../styles/Layout.css';
+
+const AccessCodeNotebook = React.lazy(() => import('../pages/AccessCodeNotebook'));
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -102,7 +104,9 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
       />
       <Footer />
       <CrisisBanner />
-      <AccessCodeNotebook />
+      {BACKEND_CONFIGURED && (
+        <React.Suspense fallback={null}><AccessCodeNotebook /></React.Suspense>
+      )}
       <ThemePicker />
       <ThemeModeToggle />
     </div>
